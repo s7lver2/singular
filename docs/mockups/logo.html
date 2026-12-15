@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Singular · logo, ronda 2</title>
+<title>Singular · logo A+B</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600&family=Martian+Mono:wght@300;400&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@ header h1{font-size:20px;font-weight:500}
 header .sp{flex:1}
 .btn{height:30px;padding:0 12px;border-radius:6px;box-shadow:inset 0 0 0 1px oklch(1 0 0 / .14)}
 .btn:hover{background:var(--raised)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grid{display:grid;grid-template-columns:minmax(0,620px);justify-content:center;gap:20px}
 .dir{background:var(--surface);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
 .dir .hd{padding:14px 16px 4px;display:flex;justify-content:space-between;align-items:baseline}
 .dir .hd b{font-weight:500}
@@ -44,13 +44,15 @@ header .sp{flex:1}
 
 /* Construcción: 1 guías se trazan, 2 piezas aparecen con radios, 3 guías se van y la marca se revela */
 .g{stroke:var(--guide);stroke-width:.35;fill:none;stroke-dasharray:400;stroke-dashoffset:400}
-.rad{fill:none;stroke:var(--guide);stroke-width:.35;stroke-dasharray:1 1.2;opacity:0}
-.pc{fill:var(--piece);stroke:var(--text);stroke-width:.35;opacity:0;transform-box:fill-box;transform-origin:center}
-.play .g{animation:draw 1.1s cubic-bezier(.22,1,.36,1) forwards, fade .5s 3.1s forwards}
-.play .rad{animation:on .3s forwards, fade .5s 3.1s forwards}
-.play .pc{animation:piece .5s cubic-bezier(.22,1,.36,1) forwards, reveal .6s 3.1s forwards}
+.rad{fill:none;stroke:var(--text);stroke-width:.6;stroke-dasharray:1.2 1.2;opacity:0}
+.pc{rx:0;ry:0;fill:var(--piece);stroke:var(--text);stroke-width:.35;opacity:0;transform-box:fill-box;transform-origin:center}
+.play .g{animation:draw 1.1s cubic-bezier(.22,1,.36,1) forwards, fade .5s 4.2s forwards}
+.play .rad{animation:radin .35s cubic-bezier(.22,1,.36,1) forwards, fade .4s 3.9s forwards}
+.play .pc{animation:piece .45s cubic-bezier(.22,1,.36,1) forwards, round .5s cubic-bezier(.22,1,.36,1) forwards, reveal .6s 4.2s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes on{to{opacity:1}}
+@keyframes radin{from{opacity:0;r:0}to{opacity:1;r:4px}}
+@keyframes round{from{rx:0;ry:0}to{rx:4px;ry:4px}}
 @keyframes fade{to{opacity:0}}
 @keyframes piece{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 @keyframes reveal{to{fill:var(--text);stroke:transparent}}
@@ -61,8 +63,8 @@ header .sp{flex:1}
 </head>
 <body>
 <header>
-  <h1>Logo · ronda 2</h1>
-  <span class="m">CONSTRUIDO COMO EN 62.MP4 · NEGRO Y BLANCO · CLIC EN UN LIENZO PARA REPETIR</span>
+  <h1>Logo · A+B, S con punto</h1>
+  <span class="m">CUADRADAS → CÍRCULOS DE RADIO → REDONDEO · COMO EN 62.MP4 · NEGRO Y BLANCO · CLIC EN UN LIENZO PARA REPETIR</span>
   <span class="sp"></span>
   <button class="btn" id="replay">Repetir construcción</button>
 </header>
@@ -79,14 +81,8 @@ header .sp{flex:1}
 /* Piezas en una retícula de 128. r: [x,y,w,h]  p: polígono de 4 puntos (diagonal a 45°) */
 const D=16*Math.SQRT2, X=40+24+D; /* diagonal con grosor perpendicular igual al de las barras (16) */
 const DIRS=[
- {id:'A′',name:'S refinada',desc:'Simetría central exacta (girada 180° es igual), barras alineadas con los postes y diagonal con el mismo grosor óptico que las barras.',
-  pieces:[['r',40,16,X-40,16],['r',24,32,16,24],['p',[[40,56],[40+D,56],[X,80],[X-D,80]]],['r',X,80,16,24],['r',40,104,X-40,16]]},
- {id:'B',name:'Punto singular',desc:'Un cuadrado dentro de un marco abierto por las esquinas: todo converge en un punto. Simetría especular.',
-  pieces:[['r',40,24,48,16],['r',88,40,16,48],['r',40,88,48,16],['r',24,40,16,48],['r',52,52,24,24]]},
  {id:'A+B',name:'S con punto',desc:'La S de A′, pero la diagonal se sustituye por el punto singular de B: el recorrido de la S gira alrededor de un centro que no toca nada.',
   pieces:[['r',40,16,X-40,16],['r',24,32,16,24],['r',(X+40)/2-12,56,24,24],['r',X,80,16,24],['r',40,104,X-40,16]]},
- {id:'B′',name:'Punto en diamante',desc:'El marco de B con el centro girado 45°: el punto se alinea con las diagonales de la retícula de construcción.',
-  pieces:[['r',40,24,48,16],['r',88,40,16,48],['r',40,88,48,16],['r',24,40,16,48],['p',[[64,47],[81,64],[64,81],[47,64]]]]},
 ];
 const R=4;
 function rr(x,y,w,h,cls,st=''){return `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${R}" ${st}/>`}
@@ -102,10 +98,10 @@ function svg(d,{anim=false,size=128}={}){
   let g='',rad='',pc='';
   const xs=new Set(),ys=new Set(),diag=[];
   d.pieces.forEach(([t,...a],i)=>{
-    const delay=`style="animation-delay:${(1.0+i*.25).toFixed(2)}s,${(1.0+i*.25).toFixed(2)}s"`;
+    const delay=`style="animation-delay:${(1.0+i*.2).toFixed(2)}s,${(3.1+i*.06).toFixed(2)}s,4.2s"`;
     if(t==='r'){const [x,y,w,h]=a;xs.add(x);xs.add(x+w);ys.add(y);ys.add(y+h);
-      pc+=rr(x,y,w,h,'pc',delay);
-      [[x+R,y+R],[x+w-R,y+R],[x+R,y+h-R],[x+w-R,y+h-R]].forEach(([cx,cy])=>rad+=`<circle class="rad" cx="${cx}" cy="${cy}" r="${R}" style="animation-delay:${(1.2+i*.25).toFixed(2)}s,3.1s"/>`);
+      pc+=`<rect class="pc" x="${x}" y="${y}" width="${w}" height="${h}" rx="0" ${delay}/>`;
+      [[x+R,y+R],[x+w-R,y+R],[x+R,y+h-R],[x+w-R,y+h-R]].forEach(([cx,cy])=>rad+=`<circle class="rad" cx="${cx}" cy="${cy}" r="${R}" style="animation-delay:${(2.3+i*.12).toFixed(2)}s,3.9s"/>`);
     }else{const p=a[0];p.forEach(([x,y])=>{xs.add(x);ys.add(y)});diag.push([p[0],p[3]],[p[1],p[2]]);
       pc+=poly(p,'pc',delay);}
   });
@@ -116,7 +112,7 @@ function svg(d,{anim=false,size=128}={}){
     diag.forEach(([[x1,y1],[x2,y2]])=>{const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L*200,uy=(y2-y1)/L*200;g+=`<line class="g" x1="${x1-ux}" y1="${y1-uy}" x2="${x2+ux}" y2="${y2+uy}" style="animation-delay:${(i++*.06).toFixed(2)}s,3.1s"/>`});
     let X0=1e9,Y0=1e9,X1=-1e9,Y1=-1e9;d.pieces.forEach(([t,...a])=>{const pts=t==='r'?[[a[0],a[1]],[a[0]+a[2],a[1]+a[3]]]:a[0];pts.forEach(([x,y])=>{X0=Math.min(X0,x);Y0=Math.min(Y0,y);X1=Math.max(X1,x);Y1=Math.max(Y1,y)})});
     const cx=(X0+X1)/2,cy=(Y0+Y1)/2,V=128;
-    return `<svg viewBox="${cx-V/2} ${cy-V/2} ${V} ${V}">${g}${rad}${pc}</svg>`;
+    return `<svg viewBox="${cx-V/2} ${cy-V/2} ${V} ${V}">${g}${pc}${rad}</svg>`;
   }
   // marca final, sin guías
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const B=(x,y)=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)};
