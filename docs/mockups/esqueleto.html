@@ -142,30 +142,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .vbar .think{display:flex;gap:10px;align-items:center;min-width:0;flex:1;cursor:pointer;padding:4px 8px;border-radius:var(--r1)}
 .vbar .think:hover{background:var(--hover)}
 .vbar .think span:nth-child(3){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.home-only .vbar,.home-only .drawer,.home-only .dock,.home-only .spaces{display:none!important}
-
-/* Variantes de la barra inferior: data-vb = c (franja), a (dock flotante), b (espacios) */
-.dock,.spaces{display:none}
-.work[data-vb=a] .vbar,.work[data-vb=b] .vbar{display:none}
-.work[data-vb=a] .dock{display:flex;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;align-items:center;gap:4px;padding:4px;background:var(--raised);border-radius:12px;box-shadow:var(--shadow),0 0 0 1px var(--line-2)}
-.dock button{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:9px;color:var(--text-3)}
-.dock button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.4}
-.dock button[aria-current=true]{background:var(--text);color:var(--inv)}
-.dock .div{width:1px;height:18px;background:var(--line-2);margin:0 4px}
-.dock .think{color:var(--text-2)}
-.work[data-vb=a] .comp{margin-bottom:64px}
-.work[data-vb=a] .mini{bottom:64px}
-.work[data-vb=b] .spaces{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--line);background:var(--base);align-items:stretch}
-.sp-t{display:flex;gap:10px;align-items:center;padding:6px 12px 6px 6px;border-radius:var(--r2);color:var(--text-3);text-align:left}
-.sp-t:hover{background:var(--hover)}
-.sp-t[aria-current=true]{background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
-.sp-t .pv{width:72px;height:42px;border-radius:5px;background:var(--surface);box-shadow:0 0 0 1px var(--line);position:relative;overflow:hidden;flex:none}
-.sp-t .pv i{position:absolute;height:3px;border-radius:2px;background:var(--text-3)}
-.sp-t .pv svg{position:absolute;inset:0;width:100%;height:100%}
-.sp-t small{display:block;font-family:var(--mono);font-size:9.5px;font-weight:300;color:var(--text-3)}
-.spaces .th{margin-left:auto;display:flex;gap:10px;align-items:center;max-width:46%;padding:0 10px;border-radius:var(--r2);cursor:pointer;min-width:0}
-.spaces .th:hover{background:var(--hover)}
-.spaces .th span:nth-child(3){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-only .vbar,.home-only .drawer{display:none}
 /* Vista Oficina */
 .office{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
 .stage{position:relative;min-height:0;overflow:hidden}
@@ -258,7 +235,6 @@ body:not(.shownotes) .notes{display:none}
   <span class="r">
     <button id="bar">raíl ⇄ barra</button>
     <button id="kbtn">lanzador</button>
-    <button id="vb">barra: A dock</button>
     <button id="theme">tema: oscuro</button>
     <label><input type="checkbox" id="tn" checked> notas</label>
   </span>
@@ -288,7 +264,7 @@ body:not(.shownotes) .notes{display:none}
     <button class="ri" id="ri-bar" title="Expandir o recoger (Ctrl B)"><span class="g"><svg viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11"/><path d="M6 2.5v11"/></svg></span><span class="lab">Expandir</span><span class="k m lab">Ctrl B</span></button>
   </nav>
 
-  <section class="work" data-vb="a">
+  <section class="work">
     <header class="top">
       <div class="crumb" id="crumb"></div>
       <div class="sp"></div>
@@ -308,16 +284,6 @@ body:not(.shownotes) .notes{display:none}
         <div class="cl"><b>tmp-3</b> <span class="m">laboratorio</span><p>npm test checkout</p><p>14 bien, 1 mal</p></div>
       </div>
     </div>
-    <div class="dock" role="tablist" aria-label="Vista">
-      <button data-v="chat" aria-current="true"><svg viewBox="0 0 16 16"><path d="M2 3h12v8H6l-4 3z"/></svg>Chat</button><button data-v="oficina"><svg viewBox="0 0 16 16"><path d="M8 2 14.5 5.5 8 9 1.5 5.5Z"/><path d="M1.5 9 8 12.5 14.5 9"/></svg>Oficina</button>
-      <span class="div"></span>
-      <button class="think" data-think><span class="pulse"></span>4 pensando</button>
-    </div>
-    <footer class="spaces">
-      <button class="sp-t" data-v="chat" aria-current="true"><span class="pv"><i style="left:8px;top:9px;width:40px"></i><i style="left:20px;top:17px;width:44px"></i><i style="left:8px;top:25px;width:30px"></i><i style="left:8px;top:33px;width:56px;opacity:.5"></i></span><span>Chat<small>Ctrl 1 · el jefe</small></span></button>
-      <button class="sp-t" data-v="oficina"><span class="pv"><svg viewBox="0 0 72 42"><path d="M36 6 62 19 36 32 10 19Z" fill="none" style="stroke:var(--text-3)"/><path d="M23 12.5 49 25.5M49 12.5 23 25.5" style="stroke:var(--line-2)"/><rect x="34" y="12" width="3" height="4" style="fill:var(--text)"/><rect x="44" y="18" width="3" height="4" style="fill:var(--text)"/><rect x="27" y="20" width="3" height="4" fill="none" stroke-dasharray="1" style="stroke:var(--text)"/></svg></span><span>Oficina<small>Ctrl 2 · 4 salas en vivo</small></span></button>
-      <div class="th" data-think><span class="pulse"></span><b style="font-weight:500">Pensando</b><span class="t2">Ana · el test de pago falla por el timeout, subo a 30 s</span></div>
-    </footer>
     <footer class="vbar">
       <div class="seg" role="tablist" aria-label="Vista"><button data-v="chat" aria-current="true">Chat <span class="m">Ctrl 1</span></button><button data-v="oficina">Oficina <span class="m">Ctrl 2</span></button></div>
       <div class="think" id="dh"><span class="pulse"></span><b style="font-weight:500">Pensando</b><span class="t2">Ana · el test de pago falla por el timeout, subo a 30 s</span></div>
@@ -460,7 +426,7 @@ function render(name){
   $('#pop').classList.toggle('on',!!s.queue);
   $('#area').innerHTML=$(s.home?'#t-home':s.office?'#t-office':'#t-conv').innerHTML;
   $('.work').classList.toggle('home-only',!!s.home);
-  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-current',(b.dataset.v==='oficina')===!!s.office));
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-current',(b.dataset.v==='oficina')===!!s.office));
   const d=$('#drawer');d.classList.toggle('open',!!s.drawer);$('#dh').onclick=()=>d.classList.toggle('open');
   if(s.office){office();return}
   if(s.home){let x='';for(let i=0;i<7*48;i++){const v=Math.max(0,Math.sin(i*.37)+Math.sin(i*.11)-.2);x+=`<i style="opacity:${Math.max(.07,Math.min(1,v*.55)).toFixed(2)}"></i>`}$('#heat').innerHTML=x;return}
@@ -514,10 +480,6 @@ function office(){
 }
 document.addEventListener('click',e=>{const v=e.target.closest('[data-v]');if(v)location.hash=v.dataset.v==='oficina'?'oficina':'chat'});
 addEventListener('keydown',e=>{if(e.ctrlKey&&(e.key==='1'||e.key==='2')){e.preventDefault();location.hash=e.key==='2'?'oficina':'chat'}});
-
-const VB=[['a','A dock'],['b','B espacios'],['c','C franja']];let vbi=0;
-$('#vb').onclick=e=>{vbi=(vbi+1)%3;$('.work').dataset.vb=VB[vbi][0];e.target.textContent='barra: '+VB[vbi][1]};
-document.addEventListener('click',e=>{if(e.target.closest('[data-think]'))$('#drawer').classList.toggle('open')});
 addEventListener('hashchange',()=>render(location.hash.slice(1)));
 render(location.hash.slice(1)||'chat');
 </script>
