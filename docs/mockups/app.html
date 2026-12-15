@@ -1332,6 +1332,36 @@ mark.hit.cur{background:var(--text);color:var(--inv)}
 .sld{display:flex;gap:12px;align-items:center}
 .sld input[type=range]{accent-color:var(--text);width:180px}
 .sgrp:has(.bosspick){position:relative;z-index:6}
+/* Crear sala con presets */
+.rooms{position:relative}
+.rnew{position:absolute;inset:0;background:var(--panel);z-index:10;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s var(--eo);box-shadow:-1px 0 0 var(--line)}
+.rnew.on{transform:none}
+.rnew .rh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px}
+.rnew .rh b{font-weight:500;font-size:15px}
+.rnew .seg{margin:0 16px 10px}
+.rpl{flex:1;overflow:auto;padding:0 12px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.rp{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:var(--r2);background:var(--base);text-align:left;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow var(--t1),background var(--t1),transform var(--t2) var(--eo);animation:enter .35s var(--eo) both}
+.rp:hover{background:var(--hover);transform:translateY(-1px)}
+.rp.on{box-shadow:inset 0 0 0 1.5px var(--text)}
+.rp .top2{display:flex;gap:8px;align-items:center}
+.rp .ri2{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--raised);flex:none}
+.rp b{font-weight:500}
+.rp .os{font-family:var(--mono);font-size:9.5px;color:var(--text-3)}
+.rp small{color:var(--text-3);font-size:11.5px;line-height:1.35}
+.rp .ft2{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--text-3);margin-top:auto}
+.rp .need{font-family:var(--mono);font-size:9px;color:var(--text);box-shadow:inset 0 0 0 1px var(--text-3);border-radius:4px;padding:0 5px;align-self:flex-start}
+.rcfg{padding:12px 16px 16px;box-shadow:0 -1px 0 var(--line);display:flex;flex-direction:column;gap:10px;background:var(--panel)}
+.rcfg .row2{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.rcfg .who4{display:flex;gap:4px}
+.rcfg .who4 button{display:inline-flex;gap:5px;align-items:center;height:28px;padding:0 8px 0 4px;border-radius:7px;font-size:12.5px;color:var(--text-3);box-shadow:inset 0 0 0 1px var(--line)}
+.rcfg .who4 button.on{color:var(--text);box-shadow:inset 0 0 0 1px var(--text-2)}
+.rcfg .who4 .masc{width:20px;height:20px}
+.rprog{height:4px;border-radius:2px;background:var(--line-2);overflow:hidden}
+.rprog i{display:block;height:100%;width:0;background:var(--text);transition:width .3s linear}
+.thumb .nw{font-family:var(--mono);font-size:9.5px;box-shadow:inset 0 0 0 1px var(--text-2);border-radius:4px;padding:0 5px;margin-left:6px}
+.roomsel{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.roomsel button{display:inline-flex;gap:6px;align-items:center;height:30px;padding:0 10px;border-radius:var(--r1);background:var(--base);color:var(--text-2);font-size:13px;box-shadow:inset 0 0 0 1px var(--line)}
+.roomsel button.on{color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text)}
 /* Notas */
 .notes{position:fixed;right:16px;bottom:64px;width:290px;background:#0b0b0c;color:#d5d5d8;border-radius:10px;padding:12px 14px;font-size:12px;z-index:45;box-shadow:0 0 0 1px #2a2a2e,0 10px 30px #0008;transition:opacity var(--t2),transform var(--t2) var(--eo)}
 .notes h4{font-family:var(--mono);font-size:10px;font-weight:300;opacity:.5;margin-bottom:6px;letter-spacing:.06em}
@@ -1711,6 +1741,17 @@ const MODELS=[['Moonshot','kimi',[['Kimi K3.1 Pro','256 k','0,60 €/M','jefe']]
 const MCH={'Kimi K3.1 Pro':'opus','MiniMax M4':'mini','MiniMax M4 Lite':'mini','Nemotron 3.5 Super':'tensor','Qwen 4':'qwen','Claude Sonnet 5.5':'sonnet','Solar Pro 4':'sol'};
 const EFF=[['bajo','Responde enseguida, apenas razona','~0,5× tokens'],['medio','Equilibrado entre velocidad y calidad','1× tokens'],['alto','Piensa antes de actuar','~2× tokens'],['extra','Revisa su propio trabajo antes de entregar','~3× tokens'],['máx','Razonamiento máximo, más lento','~4× tokens'],['ultracode','El jefe monta un equipo en paralelo y cada entrega pasa revisión cruzada','~10× tokens · varios empleados']];const EN=EFF.length-1;
 const MODES=[['ask','hand','Preguntar','Pide permiso antes de cada acción'],['edit','file-diff','Aceptar ediciones','Edita solo; pregunta antes de comandos y red'],['plan','map','Plan','Primero te enseña el plan; no toca nada hasta que lo apruebes'],['auto','sparkles','Auto','Trabaja solo y pregunta únicamente lo arriesgado'],['yolo','shield-off','Sin permisos','Nunca pregunta. Solo en salas desechables']];
+/* Presets de sala que vienen con la app */
+const RPRE=[['prog','Programación','Debian','terminal','git, node, python, rust y compiladores','1,1 GB','2 s',''],
+ ['web','Navegador','Debian','globe','Chromium sin cabeza, Playwright y capturas','1,6 GB','3 s',''],
+ ['lab','Laboratorio','Ubuntu','cpu','Python, Jupyter y CUDA si hay GPU','3,2 GB','4 s',''],
+ ['docs','Documentación','Alpine','book-open','pandoc, markdown y LaTeX mínimo','240 MB','< 1 s',''],
+ ['data','Datos','Debian','database','Postgres, DuckDB y pandas','1,4 GB','3 s',''],
+ ['pent','Pentesting','Kali','shield','nmap, Burp y Metasploit; red aislada','4,8 GB','5 s',''],
+ ['android','Android','Android','smartphone','Emulador sin cabeza, adb y pantalla en vivo','6,5 GB','20 s',''],
+ ['ios','iOS','macOS + Simulator','apple','Xcode y simuladores de iPhone y iPad','28 GB','60 s','necesita un Mac'],
+ ['macos','macOS','macOS','apple','Escritorio completo con Homebrew','22 GB','45 s','necesita un Mac'],
+ ['custom','Personalizada','tu Containerfile','file-text','Parte de Alpine, Debian, Ubuntu o Arch','—','—','']];
 const ROOMP=[['alpine','Alpine','mínima, arranca al instante','box',''],['debian','Debian','la de siempre, con apt','server',''],['ubuntu','Ubuntu','con compiladores y Python','server',''],['arch','Arch','paquetes al día','server',''],
  ['android','Android','emulador con adb y pantalla','smartphone',''],['ios','iOS','simulador con Xcode','apple','necesita un Mac'],['macos','macOS','escritorio completo','apple','necesita un Mac'],['custom','Personalizada','tu propio Containerfile','file-text','']];
 const MSEL={m:'Kimi K3.1 Pro',e:2,f:false,mode:3};
@@ -2064,7 +2105,33 @@ function officeView(g){
    ['Reuniones','vacía',`<div class="tl" style="top:42%;text-align:center">sin reunión</div>`,0]];
   $('#rgrid').innerHTML=T.map(([n,w,inner,on],i)=>`<div class="thumb ${i===0?'on':''}" style="animation:enter .5s var(--eo) ${i*70}ms both"><div class="scr2">${inner}</div><div class="nm"><span>${n} <span class="t3">· ${w}</span></span>${on?'<span class="live m"><i></i>vivo</span>':''}</div></div>`).join('');
   $$('#rgrid .thumb').forEach(t=>t.onclick=()=>{$$('#rgrid .thumb').forEach(x=>x.classList.toggle('on',x===t))});
+  roomNew(g);if(window.ROOMNEW){window.ROOMNEW=0;setTimeout(()=>$('#rnb').click(),350)}
 }
+function roomNew(g){const aside=$('.rooms');if(!aside)return;
+  const P=document.createElement('div');P.className='rnew';aside.appendChild(P);let filt=0,sel=0,who=new Set(['Ana']);
+  P.innerHTML=`<div class="rh"><b>Nueva sala</b><button class="btn sq" aria-label="Cerrar">${I('x','s')}</button></div>
+   <div class="seg" id="rfil"><span class="th"></span><button class="on">Todas</button><button>Linux</button><button>Móvil y Apple</button></div>
+   <div class="rpl"></div><div class="rcfg"></div>`;
+  const grid=()=>{const vis=RPRE.map((r,i)=>[r,i]).filter(([r])=>filt===0||(filt===1)===!['android','ios','macos'].includes(r[0]));
+    $('.rpl',P).innerHTML=vis.map(([[k,n,os,ic,d,sz,t,need],i],j)=>`<button class="rp ${i===sel?'on':''}" data-i="${i}" style="animation-delay:${j*30}ms"><span class="top2"><span class="ri2">${I(ic,'s')}</span><span><b>${n}</b><div class="os">${os}</div></span></span><small>${d}</small>${need?`<span class="need">${need}</span>`:''}<span class="ft2"><span>${sz}</span><span>arranca en ${t}</span></span></button>`).join('');
+    $$('.rp',P).forEach(b=>b.onclick=()=>{sel=+b.dataset.i;$$('.rp',P).forEach(x=>x.classList.toggle('on',x===b));cfg()})};
+  const cfg=()=>{const r=RPRE[sel];$('.rcfg',P).innerHTML=`<div class="row2"><label class="fin" style="flex:1;width:auto">${I(r[3],'s')}<input value="${r[1]}${r[0]==='custom'?'':' 2'}" aria-label="Nombre de la sala"></label></div>
+     <div class="row2"><span class="t3" style="font-size:12.5px">Red</span><div class="seg" id="rnet"><span class="th"></span><button>Sin red</button><button class="on">Lista blanca</button><button>Total</button></div></div>
+     <div class="row2"><span class="t3" style="font-size:12.5px">Trabajan aquí</span><div class="who4">${['Ana','Kai','Leo'].map(n=>`<button class="${who.has(n)?'on':''}" data-n="${n}">${MZ(MASC[n],'idle','',1)}${n}</button>`).join('')}</div></div>
+     ${r[7]?`<div class="cwarn" style="margin:0">${I('apple')}<div><b>Necesita un Mac</b><div class="t2">Apple solo permite virtualizar macOS en su hardware. Usa este equipo si es un Mac o conecta uno remoto en Ajustes → Avanzado.</div></div></div>`:''}
+     <div id="rst"></div><button class="btn solid" id="rgo" style="justify-content:center" ${r[7]?'disabled':''}>${I('plus','s')}Crear sala</button>`;
+    segWire($('#rnet',P));$$('.who4 button',P).forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.classList.contains('on')?who.add(b.dataset.n):who.delete(b.dataset.n)});
+    $('#rgo',P).onclick=()=>{const go=$('#rgo',P),st=$('#rst',P),name=$('input',P).value;go.disabled=true;
+      st.innerHTML=`<div class="steps" style="margin:0"><div>${LD.arc()}<span>Descargando la imagen · ${r[5]}</span></div><div class="rprog"><i></i></div><div>${LD.todo()}<span>Montando la sala</span></div><div>${LD.todo()}<span>Lista</span></div></div>`;
+      const bar=$('.rprog i',st),rows=$$('.steps>div:not(.rprog)',st);let p2=0;
+      const iv=setInterval(()=>{if(g!==GEN){clearInterval(iv);return}p2=Math.min(100,p2+7+Math.random()*9);bar.style.width=p2+'%';if(p2>=100){clearInterval(iv);rows[0].classList.add('ok');rows[0].firstElementChild.outerHTML=LD.done();rows[1].firstElementChild.outerHTML=LD.tick();
+        setTimeout(()=>{rows[1].classList.add('ok');rows[1].firstElementChild.outerHTML=LD.done();rows[2].classList.add('ok');rows[2].firstElementChild.outerHTML=LD.done();
+          setTimeout(()=>{P.classList.remove('on');const t=document.createElement('div');t.className='thumb';t.style.animation='enter .5s var(--eo) both';
+            t.innerHTML=`<div class="scr2"><div class="tl" style="top:42%;text-align:center">${I(r[3],'s')}<br>${r[2]}</div></div><div class="nm"><span>${name} <span class="t3">· ${[...who].join(', ')||'vacía'}</span><span class="nw">nueva</span></span><span class="live m"><i></i>vivo</span></div>`;
+            $('#rgrid').prepend(t);icons(t)},500)},700)}},160)}};
+  segWire($('#rfil',P),i=>{filt=i;grid()});grid();cfg();
+  $('.rh .btn',P).onclick=()=>P.classList.remove('on');
+  $('#rnb').onclick=()=>{P.classList.add('on');requestAnimationFrame(()=>segSet($('#rfil',P),filt))}}
 
 /* ---------- Páginas ---------- */
 const EMP=[
@@ -2097,9 +2164,9 @@ const PAGES={
   const TPL=[['Programación','mini','minimax','MiniMax M4'],['Navegador','tensor','nvidia','Nemotron 3.5'],['Documentación','qwen','qwen','Qwen 4'],['Pentesting','rayo','nvidia','Nemotron 3.5'],['Diseño','melo','kimi','Kimi K3.1 Pro'],['Datos','terra','qwen','Qwen 4'],['Investigación','lila','claude','Claude Sonnet 5.5'],['Libre','chispa','minimax','MiniMax M4 Lite']];
   $('#hirein').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-weight:500">Crear empleado</b><div class="seg" id="hk"><span class="th"></span><button class="on">Fijo</button><button>Desechable</button></div></div>
    <div class="tpls">${TPL.map(([r,c,l,m],i)=>`<button class="tpl ${i===0?'on':''}" style="animation:enter .4s var(--eo) ${i*35}ms both">${MZ(c,'idle')}<b style="font-weight:500">${r}</b><small>${LG(l)}${m}</small></button>`).join('')}</div>
-   <div style="margin-top:14px"><span class="m">PRESET DE SALA</span><div class="presets">${ROOMP.map(([k,n,d,ic,need],i)=>`<button class="preset ${i===1?'on':''}" data-k="${k}"><span class="pi">${ic.length<4?ic:I(ic,'s')}</span><span>${n}<small>${d}</small>${need?`<span class="need">${need}</span>`:''}</span></button>`).join('')}</div></div>
+   <div style="margin-top:14px"><span class="m">SALA</span><div class="roomsel" id="hroom">${['Programación','Navegador','Laboratorio'].map((n,i)=>`<button class="${i===0?'on':''}">${I(['terminal','globe','cpu'][i],'s')}${n}</button>`).join('')}<button data-new>${I('plus','s')}Nueva sala…</button></div></div>
    <div style="display:flex;gap:8px;align-items:center;margin-top:12px"><label class="fin" style="width:220px">${I('users','s')}<input placeholder="Nombre (opcional)"></label><span style="flex:1"></span><button class="btn" id="hcancel">Cancelar</button><button class="btn solid">${I('plus','s')}Crear</button></div>`;
-  segWire($('#hk'));$$('.preset').forEach(b=>b.onclick=()=>$$('.preset').forEach(x=>x.classList.toggle('on',x===b)));$$('.tpl').forEach(t=>t.onclick=()=>$$('.tpl').forEach(x=>x.classList.toggle('on',x===t)));
+  segWire($('#hk'));$$('#hroom button').forEach(b=>b.onclick=()=>{if(b.hasAttribute('data-new')){window.ROOMNEW=1;location.hash='oficina';return}$$('#hroom button').forEach(x=>x.classList.toggle('on',x===b))});$$('.tpl').forEach(t=>t.onclick=()=>$$('.tpl').forEach(x=>x.classList.toggle('on',x===t)));
   $('#hbtn').onclick=()=>$('#hire').classList.toggle('on');$('#hcancel').onclick=()=>$('#hire').classList.remove('on');
   const row=(e,i)=>`<div class="er2 ${i===sel?'on':''}" data-i="${i}">${MZ(MASC[e.n],MST[e.n])}<div style="min-width:0"><b>${e.n} <span class="t3" style="font-weight:400">· ${e.r}</span></b><span class="sub"><i class="st ${e.st}"></i>${e.now}</span></div>${spark(i)}<span class="t3" title="${e.m}">${LG(MLOGO[e.m]||'nvidia')}</span></div>`;
   function list(){const vis=EMP.map((e,i)=>[e,i]).filter(([e])=>(filt===0||(filt===1)===(e.kind==='fija'))&&(!q||(e.n+e.r+e.m).toLowerCase().includes(q)));
@@ -2180,7 +2247,7 @@ const PAGES={
    Seguridad:()=>grp(0,'Estado','',`<div class="shield"><span class="big3">${I('shield-check')}</span><div><b style="font-weight:500;font-size:16px">Todo en orden</b><div class="t3">Última comprobación hace 2 min</div></div></div><div class="chk">${['Secretos cifrados con ML-KEM híbrido y el llavero del sistema','Cada sala es un contenedor aislado','Detector de inyecciones activo','Las claves nunca entran en las salas'].map((x,k)=>`<div style="animation-delay:${k*90}ms">${LD.done()}<span>${x}</span></div>`).join('')}</div>`)
      +grp(1,'Protecciones','',tg('Detectar inyecciones','Avisa si una web o un archivo intenta dar órdenes.',1)+tg('Grabar las salas','Guarda la pantalla de cada sala para revisarla después.',0)+tg('Pedir permiso para red total','Aunque el modo de trabajo sea Auto.',1)),
    Atajos:()=>grp(0,'Teclado','',`<div class="keys">${[['Ir a…',['Ctrl','K']],['Raíl / barra',['Ctrl','B']],['Pensamiento en vivo',['Ctrl','J']],['Chat',['Ctrl','1']],['Oficina',['Ctrl','2']],['Cambiar modo de trabajo',['Shift','Tab']],['Adjuntar archivos',['Ctrl','U']]].map(([n,ks])=>`<span>${n}</span><span class="cap2">${ks.map(k=>`<kbd data-k="${k}">${k}</kbd>`).join('')}</span>`).join('')}</div>`),
-   Salas:()=>grp(0,'Preset por defecto','Lo que monta una sala nueva si el empleado no pide otra.',`<div class="presets">${ROOMP.map(([k,n,d,ic,need],i)=>`<button class="preset ${i===1?'on':''}" data-pk="room"><span class="pi">${I(ic,'s')}</span><span>${n}<small>${d}</small>${need?`<span class="need">${need}</span>`:''}</span></button>`).join('')}</div>`)
+   Salas:()=>grp(0,'Preset por defecto','El que se propone al crear una sala nueva.',`<div class="presets">${RPRE.map(([k,n,os,ic,d,sz,t,need],i)=>`<button class="preset ${i===0?'on':''}" data-pk="room"><span class="pi">${I(ic,'s')}</span><span>${n}<small>${os}</small>${need?`<span class="need">${need}</span>`:''}</span></button>`).join('')}</div>`)
      +grp(1,'Recursos por sala','',`<div class="swrow"><div>CPU</div><div class="sld"><input type="range" min="1" max="16" value="4" oninput="this.nextElementSibling.textContent=this.value+' núcleos'"><span class="m">4 núcleos</span></div></div><div class="swrow"><div>Memoria</div><div class="sld"><input type="range" min="1" max="32" value="8" oninput="this.nextElementSibling.textContent=this.value+' GB'"><span class="m">8 GB</span></div></div><div class="swrow"><div>Red por defecto</div><div class="seg"><span class="th"></span><button>Sin red</button><button class="on">Lista blanca</button><button>Total</button></div></div>`+tg('GPU compartida','Para salas que entrenan o ejecutan modelos.',0))
      +grp(2,'Velocidad','',tg('Salas precalentadas','Tiene 2 listas para que un desechable arranque en menos de un segundo.',1)+tg('Instantáneas automáticas','Antes de cada comando que borra o mueve archivos.',1)+`<div class="swrow"><div>Borrar salas desechables</div><div class="seg"><span class="th"></span><button class="on">Al entregar</button><button>A las 24 h</button><button>Nunca</button></div></div>`),
    Notificaciones:()=>grp(0,'Dónde','',tg('Escritorio','',1)+tg('Sonido','Un toque corto, distinto para preguntas y para entregas.',1)+tg('Teléfono','Si está emparejado.',0))
@@ -2282,6 +2349,7 @@ const LI=[
  ['Salas','terminal','Laboratorio','tmp-3 · npm test','sala','',{room:'Laboratorio'}],
  ['Acciones','plus','Nuevo chat en tienda-web','','vacio','Ctrl N',{d:'Abre un chat vacío con el jefe en el proyecto actual.'}],
  ['Acciones','building-2','Ver la oficina','','oficina','Ctrl 2',{d:'Cambia a la vista Oficina con las salas en vivo.'}],
+ ['Acciones','box','Nueva sala','','__room','',{d:'Elige un preset: Programación, Navegador, Android, iOS, macOS…'}],
  ['Acciones','sun-moon','Cambiar tema','','__theme','',{d:'Oscuro, OLED y claro, con barrido circular.'}],
  ['Acciones','paperclip','Adjuntar archivos','','__drop','Ctrl U',{d:'Adjunta archivos al mensaje para el jefe.'}],
  ['Acciones','plug','Modelos','','proveedores','',{d:'Todos los modelos y sus proveedores.'}],
@@ -2305,7 +2373,7 @@ function lrender(){let q=$('#lin').value.trim().toLowerCase();const act=q.starts
   $('#lres').innerHTML=h;lsel=Math.min(lsel,Math.max(0,lvis.length-1));lmove(0);
   $$('#lres .lr').forEach(e=>{e.onmousemove=()=>{if(lsel!==+e.dataset.i){lsel=+e.dataset.i;lmove(0)}};e.onclick=()=>lgo()})}
 function lmove(d){if(!lvis.length){lprev(null);return}lsel=(lsel+d+lvis.length)%lvis.length;const e=$$('#lres .lr')[lsel],hl=$('#hl');$$('#lres .lr').forEach(x=>x.classList.toggle('on',x===e));hl.style.height=e.offsetHeight+'px';hl.style.transform=`translateY(${e.offsetTop}px)`;e.scrollIntoView({block:'nearest'});lprev(lvis[lsel])}
-function lgo(){const r=lvis[lsel];if(!r)return;lclose();if(r[4]==='__theme')cycleTheme();else if(r[4]==='__drop'){if(!$('.conv'))location.hash='chat';setTimeout(()=>window.demoDrop&&window.demoDrop(),400)}else location.hash=r[4]}
+function lgo(){const r=lvis[lsel];if(!r)return;lclose();if(r[4]==='__theme')cycleTheme();else if(r[4]==='__room'){window.ROOMNEW=1;location.hash='oficina';if(CUR==='oficina')render('oficina')}else if(r[4]==='__drop'){if(!$('.conv'))location.hash='chat';setTimeout(()=>window.demoDrop&&window.demoDrop(),400)}else location.hash=r[4]}
 function lopen(){$('#lin').value='';lsel=0;lsc=0;lrender();$('#launch').classList.add('on');requestAnimationFrame(()=>segSet($('#lscope'),0));setTimeout(()=>$('#lin').focus(),20)}
 function lclose(){$('#launch').classList.remove('on')}
 const launch=()=>$('#launch').classList.contains('on')?lclose():lopen();
@@ -2403,7 +2471,7 @@ Promise.all(['vendor/lucide-sprite.svg','vendor/logos-sprite.svg'].map(u=>fetch(
       <div class="lg m"><span><i class="st ok" style="color:var(--text)"></i>trabajando</span><span><i class="st ask" style="color:var(--text)"></i>te espera</span><span><span data-ic="package"></span>paquete</span><span><span data-ic="crown"></span>jefe</span></div>
       <div class="mini"><span class="in">Escribe al jefe sin salir de la oficina…</span><button class="btn" data-go="chat"><span data-ic="message-square"></span>Abrir chat</button><button class="send" data-ic="arrow-up" aria-label="Enviar"></button></div>
     </div>
-    <aside class="rooms"><div class="h"><span class="m">SALAS EN VIVO · 4 ACTIVAS</span><button class="chip m">mosaico<span data-ic="chevron-down"></span></button></div><div class="rgrid" id="rgrid"></div></aside>
+    <aside class="rooms"><div class="h"><span class="m">SALAS · 4</span><span style="display:flex;gap:4px"><button class="btn line" id="rnb" style="height:28px"><span data-ic="plus"></span>Nueva sala</button><button class="chip m">mosaico<span data-ic="chevron-down"></span></button></span></div><div class="rgrid" id="rgrid"></div></aside>
   </div>
 </template>
 
