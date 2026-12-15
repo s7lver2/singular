@@ -51,7 +51,7 @@ header .sp{flex:1}
 .play .pc{animation:piece .45s cubic-bezier(.22,1,.36,1) forwards, round .5s cubic-bezier(.22,1,.36,1) forwards, reveal .6s 4.2s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes on{to{opacity:1}}
-@keyframes radin{from{opacity:0;r:0}to{opacity:1;r:4px}}
+@keyframes radin{from{opacity:0;r:0}to{opacity:1;r:2.6px}}
 @keyframes round{from{rx:0;ry:0}to{rx:4px;ry:4px}}
 @keyframes fade{to{opacity:0}}
 @keyframes piece{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
@@ -101,7 +101,7 @@ function svg(d,{anim=false,size=128}={}){
     const delay=`style="animation-delay:${(1.0+i*.2).toFixed(2)}s,${(3.1+i*.06).toFixed(2)}s,4.2s"`;
     if(t==='r'){const [x,y,w,h]=a;xs.add(x);xs.add(x+w);ys.add(y);ys.add(y+h);
       pc+=`<rect class="pc" x="${x}" y="${y}" width="${w}" height="${h}" rx="0" ${delay}/>`;
-      [[x+R,y+R],[x+w-R,y+R],[x+R,y+h-R],[x+w-R,y+h-R]].forEach(([cx,cy])=>rad+=`<circle class="rad" cx="${cx}" cy="${cy}" r="${R}" style="animation-delay:${(2.3+i*.12).toFixed(2)}s,3.9s"/>`);
+      const C=2.6;[[x+C,y+C],[x+w-C,y+C],[x+C,y+h-C],[x+w-C,y+h-C]].forEach(([cx,cy])=>rad+=`<circle class="rad" cx="${cx}" cy="${cy}" r="${C}" style="animation-delay:${(2.3+i*.12).toFixed(2)}s,3.9s"/>`);
     }else{const p=a[0];p.forEach(([x,y])=>{xs.add(x);ys.add(y)});diag.push([p[0],p[3]],[p[1],p[2]]);
       pc+=poly(p,'pc',delay);}
   });
