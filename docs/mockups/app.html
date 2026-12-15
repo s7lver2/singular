@@ -1391,7 +1391,7 @@ mark.hit.cur{background:var(--text);color:var(--inv)}
 .bud.sm .bl{margin-bottom:8px}.bud.sm .bl>span:first-child{display:flex;gap:8px;align-items:center}.bud.sm .masc{width:24px;height:24px}
 .spch{position:relative;display:flex;align-items:flex-end;gap:3px;height:96px;padding-top:14px;margin-bottom:6px}
 .spch i{flex:1;height:calc(var(--h)*1%);border-radius:2px 2px 0 0;background:var(--text-4);transform-origin:bottom;animation:grow .7s var(--eo) both;animation-delay:calc(var(--k)*14ms);transition:background .3s}
-.spch i.over{background:var(--text)}
+.spch i{width:auto}.spch i.over{background:var(--text)}
 @keyframes grow{from{transform:scaleY(0)}}
 .spch .bl2{position:absolute;left:0;right:0;bottom:0;border-top:1px dashed var(--text-2);transform:translateY(calc(var(--b)*-.82px));transition:transform .45s var(--eo),opacity .3s}
 .spch .bl2 span{position:absolute;right:0;top:-17px;font-family:var(--mono);font-size:9.5px;color:var(--text-2);background:var(--panel);padding:0 4px}
@@ -1674,6 +1674,145 @@ kbd.k2{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:5px;
 .tjobs{display:flex;flex-direction:column;gap:8px}
 .tjobs div{display:flex;gap:10px;align-items:center;font-size:13.5px;animation:enter .45s var(--eo) both}
 .tjobs .masc{width:26px;height:26px}.tjobs .t3{margin-left:auto;font-family:var(--mono);font-size:10.5px}
+
+/* Uso: slider de barras (ref 557) */
+.usl{padding:16px 0 18px}.usl+.usl{box-shadow:inset 0 1px 0 var(--line)}
+.usl .uh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.usl .ut{font-size:15px;font-weight:500;display:flex;gap:8px;align-items:center}.usl .ut .masc{width:24px;height:24px}
+.usl .us{font-size:11px;color:var(--text-3)}
+.utr{position:relative;height:84px;margin:0 2px;cursor:grab;touch-action:none;outline:none}
+.utr:active{cursor:grabbing}
+.ubars{position:absolute;left:0;right:0;bottom:16px;height:40px;display:flex;justify-content:space-between;align-items:flex-end}
+.ubars i{width:2px;height:8px;border-radius:1px;background:var(--line-2);transition:background .2s}
+.ubars i.on{background:var(--text)}
+.usl.inf .ubars i{background:var(--text)}
+.ubd{position:absolute;left:0;top:0;transform:translateX(calc(var(--u)*var(--w,600px) - 50%));display:inline-flex;align-items:center;justify-content:center;min-width:58px;height:30px;padding:0 12px;border-radius:15px;background:var(--raised);box-shadow:inset 0 0 0 1px var(--line-2);font-size:14px;color:var(--text);white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s}
+.ubd b{font-weight:500}
+.usl.ov .ubd{background:var(--text);color:var(--inv);box-shadow:none}
+.usl.inf .ubd{background:var(--text);color:var(--inv);box-shadow:none}
+.usl.inf .ubd b{font-size:20px;line-height:1;animation:upop .6s var(--eo)}
+@keyframes upop{from{transform:scale(.3) rotate(-120deg);opacity:0}}
+.umk{position:absolute;bottom:4px;width:7px;height:7px;margin-left:-3.5px;background:var(--text-2);transform:rotate(45deg);border-radius:1px}
+.umk::after{content:attr(data-l);position:absolute;left:12px;top:-4px;transform:rotate(-45deg);transform-origin:left top;font-family:var(--mono);font-size:9px;color:var(--text-3);white-space:nowrap}
+.uzone{position:absolute;right:0;bottom:2px;height:10px;width:7%;box-shadow:inset 1px 0 0 var(--line-2);font-family:var(--mono);font-size:9px;color:var(--text-4);padding-left:5px;line-height:10px;white-space:nowrap;overflow:hidden}
+.usl.inf .uzone{color:var(--text)}
+.uend{display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-3);margin-top:2px}
+.ust{margin-top:12px;font-size:13.5px;color:var(--text-3);min-height:20px;animation:enter .3s var(--eo) both}
+.ust b{color:var(--text);font-weight:500}
+.usl.sm{padding:12px 0}.usl.sm .utr{height:66px}.usl.sm .ubars{height:30px}.usl.sm .ubd{height:26px;font-size:12.5px;min-width:50px}.usl.sm .ust{margin-top:6px;font-size:12.5px}
+.usl:focus-within .ubd{box-shadow:inset 0 0 0 1.5px var(--text)}
+
+/* Telemetría en el esquema */
+.ptg.no,.pline.no{transition:color .3s,opacity .3s}
+.pline.live{background:repeating-linear-gradient(90deg,var(--text-2) 0 4px,transparent 4px 9px) 0 0/9px 2px;animation:pdash 1.2s linear infinite}
+.pline.live::before,.pline.live::after{display:none}
+.ptg.live{color:var(--text-2);text-decoration:none}
+.ptg .tlx{font-family:var(--mono);font-size:9.5px;color:var(--text-3);margin-left:6px}
+
+/* Móvil v2 */
+.mob2{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:center}
+.phone2{position:relative;width:256px;height:530px;border-radius:46px;background:var(--base);box-shadow:inset 0 0 0 1.5px var(--line-2),0 0 0 7px var(--raised),0 0 0 8px var(--line-2),0 30px 60px -30px oklch(0.05 0 0 / .6);overflow:hidden;margin:10px 12px}
+.phone2 .isl{position:absolute;top:11px;left:50%;width:80px;height:23px;margin-left:-40px;border-radius:12px;background:oklch(0.16 0.005 270);z-index:4}
+.phone2 .sbar2{position:absolute;top:15px;left:26px;right:22px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;z-index:3}
+.phone2 .sbar2 span{display:flex;gap:4px;align-items:center}.phone2 .sbar2 .ic{width:12px;height:12px}
+.phone2 .app{position:absolute;inset:46px 0 0;display:flex;flex-direction:column}
+.phone2 .ahd{display:flex;justify-content:space-between;align-items:center;padding:4px 16px 10px}
+.phone2 .ahd b{font-size:17px;font-weight:500;letter-spacing:-.01em}
+.phone2 .ahd .cn{font-family:var(--mono);font-size:9px;color:var(--text-3);display:flex;gap:5px;align-items:center}
+.phone2 .ahd .cn i{width:6px;height:6px;border-radius:50%;background:var(--text);animation:pls2 2s ease-in-out infinite}
+@keyframes pls2{50%{opacity:.3}}
+.phone2 .abody{flex:1;position:relative;overflow:hidden;padding:0 10px;display:flex;flex-direction:column;gap:8px}
+.phone2 .atab{display:flex;justify-content:space-around;padding:10px 10px 22px;box-shadow:inset 0 1px 0 var(--line)}
+.phone2 .atab span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8.5px;color:var(--text-4)}
+.phone2 .atab span.on{color:var(--text)}
+.phone2 .atab .ic{width:17px;height:17px}
+.phone2 .home{position:absolute;bottom:7px;left:50%;width:90px;height:4px;margin-left:-45px;border-radius:2px;background:var(--text-3);z-index:3}
+.phone2 .pcard{border-radius:16px}
+.pcode2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;font-size:12px;color:var(--text-2);padding:0 18px;animation:enter .45s var(--eo) both}
+.pcode2 .big{font-family:var(--mono);font-size:30px;letter-spacing:.08em;color:var(--text);display:flex;gap:4px}
+.pcode2 .big span{animation:aup .5s var(--eo) both;animation-delay:calc(var(--k)*60ms)}
+.pcode2 svg{width:44px;height:44px;transform:rotate(-90deg)}
+.pcode2 svg circle{fill:none;stroke-width:2}
+.pcode2 svg .bg{stroke:var(--line-2)}.pcode2 svg .fg{stroke:var(--text);stroke-dasharray:113;animation:cdown 60s linear forwards}
+@keyframes cdown{to{stroke-dashoffset:113}}
+.mside{display:flex;flex-direction:column;gap:18px;min-height:420px;justify-content:center}
+.mstp{display:flex;gap:6px;align-items:center;font-family:var(--mono);font-size:10px;color:var(--text-4)}
+.mstp span{display:flex;gap:6px;align-items:center;transition:color .3s}
+.mstp span.on{color:var(--text)}
+.mstp span i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;display:grid;place-items:center;font-style:normal;font-size:9px}
+.mstp span.dn i{background:var(--text);color:var(--inv);box-shadow:none}
+.mstp em{width:22px;height:1px;background:var(--line-2)}
+.mstage{position:relative;min-height:300px}
+.mst{animation:tin .5s var(--eo) both}
+.mst h4{font-size:22px;font-weight:500;letter-spacing:-.015em;margin-bottom:6px}
+.mst .lead{color:var(--text-2);font-size:13.5px;max-width:430px;margin-bottom:20px}
+.mst .row3{display:flex;gap:26px;align-items:center}
+.mst .lnk{font-size:12.5px;color:var(--text-3);text-decoration:underline;text-underline-offset:3px}
+.mst .lnk:hover{color:var(--text)}
+.otp{position:relative;display:flex;gap:8px;width:max-content;margin-bottom:18px;cursor:text}
+.otp::before{content:"";position:absolute;inset:0 20px;border-radius:16px;background:var(--raised);opacity:0;transition:opacity .35s var(--eo),background .35s}
+.otp i{position:relative;width:52px;height:62px;border-radius:15px;background:var(--raised);display:grid;place-items:center;font-family:var(--mono);font-style:normal;font-size:23px;color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2);transition:transform .5s var(--eo),background .35s,border-radius .5s var(--eo),color .3s,box-shadow .2s}
+.otp i.cur{box-shadow:inset 0 0 0 1.5px var(--text-2)}
+.otp i.cur::after{content:"";position:absolute;width:2px;height:26px;background:var(--text);animation:blink 1s steps(1) infinite}
+.otp input{position:absolute;inset:0;opacity:0;width:100%;font-size:16px}
+.otp.m::before{opacity:1}
+.otp.m i{background:transparent;border-radius:0;box-shadow:none;transform:translateX(calc((2.5 - var(--k))*8px))}
+.otp.m i::after{display:none}
+.otp.ok::before{background:var(--text)}.otp.ok i{color:var(--inv)}
+.otp.bad::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--text-3)}.otp.bad i{color:var(--text-3)}
+.otp.bad{animation:oshk .45s var(--eo)}
+@keyframes oshk{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.devc2{display:flex;flex-direction:column;gap:16px}
+.devc2 .dh{display:flex;gap:16px;align-items:center}
+.devc2 .big4{width:56px;height:56px;border-radius:16px;background:var(--text);color:var(--inv);display:grid;place-items:center;flex:none;animation:tthump .6s var(--eo)}
+.devc2 .big4 .ic{width:26px;height:26px}
+.devc2 b{font-weight:500;font-size:17px}
+.dstat{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:var(--r2);overflow:hidden}
+.dstat>div{background:var(--panel);padding:12px 14px;display:flex;flex-direction:column;gap:4px;animation:enter .45s var(--eo) both}
+.dstat .m{font-size:9.5px;color:var(--text-3)}
+.dstat b{font-size:15px!important}
+.mfeat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mft{display:flex;flex-direction:column;gap:10px;cursor:pointer}
+.mscr{position:relative;height:190px;border-radius:20px;background:var(--base);box-shadow:inset 0 0 0 1px var(--line-2);padding:22px 10px 10px;display:flex;flex-direction:column;gap:6px;overflow:hidden;transition:opacity .35s,transform .45s var(--eo),filter .35s}
+.mscr::before{content:"";position:absolute;top:8px;left:50%;width:34px;height:8px;margin-left:-17px;border-radius:4px;background:var(--line-2)}
+.mft.off .mscr{opacity:.35;transform:scale(.96);filter:grayscale(1)}
+.mft:hover .mscr{transform:translateY(-3px)}
+.mft.off:hover .mscr{transform:scale(.96) translateY(-3px)}
+.mscr .c{border-radius:10px;background:var(--raised);padding:7px;font-size:9px;display:flex;flex-direction:column;gap:5px}
+.mscr .c b{font-weight:500;font-size:9.5px}
+.mscr .ln{height:4px;border-radius:2px;background:var(--line-2)}
+.mscr .ln.add{background:var(--text-3)}
+.mscr .bt{display:flex;gap:3px}.mscr .bt span{flex:1;height:14px;border-radius:5px;box-shadow:inset 0 0 0 1px var(--line-2)}
+.mscr .bt span:first-child{background:var(--text);box-shadow:none}
+.mscr .orb{margin:auto;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--text) 0,var(--text-3) 60%,transparent 72%);animation:orbp 2.4s ease-in-out infinite}
+@keyframes orbp{50%{transform:scale(1.12)}}
+.mscr .hang{align-self:center;width:30px;height:30px;border-radius:50%;background:var(--text);color:var(--inv);display:grid;place-items:center}
+.mscr .hang .ic{width:13px;height:13px}
+.mscr .rg2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.mscr .rg2 i{aspect-ratio:4/3;border-radius:5px;background:var(--raised);position:relative;overflow:hidden}
+.mscr .rg2 i::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--text-3);animation:pscan 2.2s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-.5s)}
+.mscr .m{font-size:8px;color:var(--text-3)}
+.mft .fl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.mft .fl .t3{display:block;font-size:11.5px}
+.mpath{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:10px;padding:22px 26px;border-radius:var(--r2);background:var(--base);margin-bottom:6px}
+.mpath .nd{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:var(--text-2);text-align:center;min-width:76px}
+.mpath .nd .pt{width:44px;height:44px;border-radius:12px;background:var(--raised);display:grid;place-items:center;transition:transform .45s var(--eo)}
+.mpath .nd.mid .pt{animation:tthump .5s var(--eo)}
+.mpath .wire{position:relative;height:2px;background:repeating-linear-gradient(90deg,var(--line-2) 0 4px,transparent 4px 8px) 0 0/8px 2px}
+.mpath .wire.lock{background:var(--text-3)}
+.mpath .wire i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--text);animation:pkt 1.4s cubic-bezier(.5,0,.5,1) infinite}
+.mpath .wire i:nth-child(2){animation-delay:-.7s;opacity:.5}
+@keyframes pkt{from{transform:translateX(0)}to{transform:translateX(calc(var(--ww,200px) - 8px))}}
+.mpath .wire.rev i{animation-direction:reverse}
+.mpath .wire span{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font-family:var(--mono);font-size:9.5px;color:var(--text-3);white-space:nowrap}
+.mcx{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 0}
+.mcx .d{font-size:12.5px;color:var(--text-3);max-width:420px;animation:enter .35s var(--eo) both}
+.clouds{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.cldn{font-size:12.5px;color:var(--text-3);display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:var(--r1);box-shadow:inset 0 0 0 1px var(--line)}
+.cldn .ic{flex:none;margin-top:2px}
+.cprov{display:flex;gap:4px}
+.cprov button{font-size:12px;height:26px;padding:0 9px;border-radius:6px;color:var(--text-3);box-shadow:inset 0 0 0 1px var(--line)}
+.cprov button.on{color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text)}
 
 /* Crear sala con presets */
 .rooms{position:relative}
@@ -2272,6 +2411,34 @@ const VVO={kokoro:[['Lucía','cálida'],['Mateo','grave'],['Sofía','clara']],pi
 const NEV=[['circle-help','Preguntas del equipo','Alguien no puede seguir sin ti.',[1,1,1,1]],['check','Entregables listos','',[1,1,1,1]],['triangle-alert','Errores y caídas de proveedor','',[1,0,1,1]],['wallet','Presupuesto al 80 %','',[1,0,0,1]],['activity','Cuota por debajo del 15 %','',[0,0,0,1]],['box','Salas que terminan','',[0,0,0,1]],['message-circle','Cada mensaje del jefe','Mucho ruido.',[0,0,0,0]]];
 const NPV=[['mini','Ana entregó checkout/pay.ts','4 archivos · la evidencia coincide',['Revisar','Luego']],['tensor','Kai te espera','¿Stripe o Redsys para la pasarela?',['Stripe','Redsys']],['opus','La API de Qwen no responde','Paso a MiniMax mientras tanto',['Vale','Ver']],['opus','Llevas 4,10 € de 5,00 € hoy','Al llegar al límite te pregunto',['Ver costes']],['qwen','Cuota de Claude al 12 %','Se renueva en 3 h',['Ver']],['sol','Sala tmp-3 terminada','Se borra al entregar',['Ver log']],['opus','El jefe','Ana va por el pago.',['Abrir']]];
 const PST=['Permitir','Preguntar','Nunca'];
+window.MACOK=0;
+const USL={ud:{t:'Diario',min:1,max:50,v:5,sp:4.1,lb:'hoy'},um:{t:'Mensual',min:10,max:500,v:60,sp:61.4,lb:'este mes'},ut:{t:'Por tarea',min:.1,max:10,v:1,sp:.42,lb:'media'},
+ uAna:{t:'Ana',c:'mini',min:.5,max:10,v:2,sp:1.3,lb:'hoy',sm:1},uKai:{t:'Kai',c:'tensor',min:.5,max:10,v:1,sp:1.6,lb:'hoy',sm:1},uLeo:{t:'Leo',c:'qwen',min:.5,max:10,v:5,sp:.4,lb:'hoy',sm:1}};
+const USTAT={ud:(v,sp)=>v===null?'<b>Sin tope.</b> Solo te aviso si un día gastas el triple de lo normal.':sp>v?`Hoy ya llevas <b>${eur(sp)}</b>: <b>${eur(sp-v)}</b> por encima. Te pregunto antes de cada encargo.`:`Llevas <b>${eur(sp)}</b> hoy · te quedan <b>${eur(v-sp)}</b>`,
+ um:(v,sp)=>v===null?'<b>Sin tope mensual.</b> El diario sigue mandando.':sp>v?`Este mes ya van <b>${eur(sp)}</b>: <b>${eur(sp-v)}</b> por encima del tope.`:`Este mes van <b>${eur(sp)}</b> · quedan <b>${eur(v-sp)}</b> para 16 días`,
+ ut:(v,sp)=>v===null?'<b>Sin tope por tarea.</b> Un encargo puede costar lo que haga falta.':`Un encargo te cuesta <b>${eur(sp)}</b> de media · ${v<sp?'<b>casi todos te preguntarán</b>':`te pregunto si pasa de <b>${eur(v)}</b>`}`,
+ sm:(v,sp)=>v===null?'<b>Sin tope</b>':sp>v?`<b>${eur(sp)}</b> hoy · por encima`:`<b>${eur(sp)}</b> de ${eur(v)} hoy`};
+function uslWire(el){const o=USL[el.id],tr=$('.utr',el),bars=$$('.ubars i',el),N=bars.length,bd=$('.ubd b',el),st=$('.ust',el),Z=.93,L=Math.log(o.max/o.min);
+  const val=u=>{if(u>=Z)return null;let v=o.min*Math.exp(u/Z*L);const q=v<2?.1:v<10?.5:v<50?1:5;return Math.max(o.min,Math.round(v/q)*q)};
+  const pos=v=>v===null?1:Math.max(0,Math.min(Z-.001,Z*Math.log(v/o.min)/L));
+  const w=()=>tr.style.setProperty('--w',tr.clientWidth+'px');w();new ResizeObserver(w).observe(tr);
+  $('.umk',el).style.left=pos(o.sp)*100+'%';
+  let u=pos(o.v),cur,raf=0,wave=0,last;
+  const draw=(t)=>{const inf=u>=Z;bars.forEach((b,k)=>{const x=k/(N-1);let h;if(inf){h=8+(16+12*Math.sin(t/260+k*.42))*(.55+.45*Math.sin(t/900+k*.11))}else{const on=x<=u+.0001;b.classList.toggle('on',on);const d=Math.abs(x-u);h=on?8+26*Math.pow(Math.max(0,1-d/.16),1.6)+3*(1-d):8+12*Math.pow(Math.max(0,1-d/.06),2)}b.style.height=h.toFixed(1)+'px'})};
+  const set=(nu,quiet)=>{u=Math.max(0,Math.min(1,nu));tr.style.setProperty('--u',Math.min(u,1));const v=val(u),inf=v===null;el.classList.toggle('inf',inf);el.classList.toggle('ov',!inf&&o.sp>v);
+    const txt=inf?'∞':eur(v);if(txt!==last){last=txt;bd.textContent=txt;st.innerHTML=(o.sm?USTAT.sm:USTAT[el.id])(v,o.sp);if(!quiet&&inf!==cur){st.style.animation='none';void st.offsetWidth;st.style.animation=''}cur=inf;tr.setAttribute('aria-valuetext',inf?'sin límite':txt);el._cb&&el._cb(v)}
+    if(!inf)draw(0);if(inf&&!wave){const lp=t=>{if(!el.isConnected||u<Z){wave=0;return}draw(t);wave=requestAnimationFrame(lp)};wave=requestAnimationFrame(lp)}};
+  const anim=to=>{cancelAnimationFrame(raf);const from=u,t0=performance.now(),D=RM?1:480;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,4);set(from+(to-from)*e);if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+  const at=e=>{const r=tr.getBoundingClientRect();return(e.clientX-r.left)/r.width};
+  let moved=0;tr.onpointerdown=e=>{tr.setPointerCapture(e.pointerId);tr.focus();moved=0;anim(pos(val(Math.max(0,Math.min(1,at(e))))));tr.onpointermove=ev=>{if(!moved){moved=1;cancelAnimationFrame(raf)}set(at(ev))}};
+  tr.onpointerup=tr.onpointercancel=()=>{tr.onpointermove=null;if(moved)anim(pos(val(u)))};
+  tr.onkeydown=e=>{const v=val(u);let n;if(e.key==='ArrowRight'||e.key==='ArrowUp')n=v===null?null:(()=>{const q=v<2?.1:v<10?.5:v<50?1:5,nv=v+q;return nv>o.max?null:nv})();else if(e.key==='ArrowLeft'||e.key==='ArrowDown')n=v===null?o.max:Math.max(o.min,v-(v<=2?.1:v<=10?.5:v<=50?1:5));else return;e.preventDefault();anim(pos(n))};
+  set(u,1)}
+const MSCR={ap:()=>`<div class="c"><b>Entrega de Ana</b><span class="ln add" style="width:80%"></span><span class="ln" style="width:60%"></span><span class="ln add" style="width:70%"></span><div class="bt"><span></span><span></span></div></div><span class="m">checkout/pay.ts · +1 −1</span>`,
+ qa:()=>`<div class="c"><b>Kai pregunta</b><span class="ln" style="width:90%"></span><span class="ln" style="width:50%"></span></div><div class="c" style="flex-direction:row;gap:4px"><span style="flex:1;text-align:center">Stripe</span><span style="flex:1;text-align:center;opacity:.5">Redsys</span></div>`,
+ call:()=>`<span class="m" style="text-align:center">Llamada · 01:24</span><div class="orb"></div><span class="hang">${I('phone','s')}</span>`,
+ live:()=>`<span class="m">4 salas en vivo</span><div class="rg2">${[0,1,2,3].map(k=>`<i style="--k:${k}"></i>`).join('')}</div>`};
+const MFEAT=[['ap','Aprobar entregas','Diff y evidencia antes de aceptar',1],['qa','Responder preguntas','Eliges desde la notificación',1],['call','Llamar al jefe','Con tu proveedor de voz',1],['live','Salas en vivo','Gasta datos: solo con wifi',0]];
 let SPEND_;const spend=()=>SPEND_||(SPEND_=Array.from({length:30},(_,k)=>+(0.6+rnd(k+7)*4.2+(k%7===2?2.4:0)+(k>24?1.2:0)).toFixed(2)));
 const DSK=[['Logs de las salas',2.1,1],['Caché de contexto',1.3,.7],['Capturas y grabaciones',.64,.45],['Chats',.12,.25]];
 const fmtGB=g=>g>=1?g.toFixed(1).replace('.',',')+' GB':Math.round(g*1000)+' MB';
@@ -2485,8 +2652,8 @@ function roomNew(g){const aside=$('.rooms');if(!aside)return;
   const cfg=()=>{const r=RPRE[sel];$('.rcfg',P).innerHTML=`<div class="row2"><label class="fin" style="flex:1;width:auto">${I(r[3],'s')}<input value="${r[1]}${r[0]==='custom'?'':' 2'}" aria-label="Nombre de la sala"></label></div>
      <div class="row2"><span class="t3" style="font-size:12.5px">Red</span><div class="seg" id="rnet"><span class="th"></span><button>Sin red</button><button class="on">Lista blanca</button><button>Total</button></div></div>
      <div class="row2"><span class="t3" style="font-size:12.5px">Trabajan aquí</span><div class="who4">${['Ana','Kai','Leo'].map(n=>`<button class="${who.has(n)?'on':''}" data-n="${n}">${MZ(MASC[n],'idle','',1)}${n}</button>`).join('')}</div></div>
-     ${r[7]?`<div class="cwarn" style="margin:0">${I('apple')}<div><b>Necesita un Mac</b><div class="t2">Apple solo permite virtualizar macOS en su hardware. Usa este equipo si es un Mac o conecta uno en Ajustes → Salas.</div></div></div>`:''}
-     <div id="rst"></div><button class="btn solid" id="rgo" style="justify-content:center" ${r[7]?'disabled':''}>${I('plus','s')}Crear sala</button>`;
+     ${r[7]&&!window.MACOK?`<div class="cwarn" style="margin:0">${I('apple')}<div><b>Necesita un Mac</b><div class="t2">Apple solo permite macOS en su hardware. Conecta un Mac tuyo o alquila uno en la nube en Ajustes → Salas.</div></div></div>`:''}
+     <div id="rst"></div><button class="btn solid" id="rgo" style="justify-content:center" ${r[7]&&!window.MACOK?'disabled':''}>${I('plus','s')}Crear sala</button>`;
     segWire($('#rnet',P));$$('.who4 button',P).forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.classList.contains('on')?who.add(b.dataset.n):who.delete(b.dataset.n)});
     $('#rgo',P).onclick=()=>{const go=$('#rgo',P),st=$('#rst',P),name=$('input',P).value;go.disabled=true;
       st.innerHTML=`<div class="steps" style="margin:0"><div>${LD.arc()}<span>Descargando la imagen · ${r[5]}</span></div><div class="rprog"><i></i></div><div>${LD.todo()}<span>Montando la sala</span></div><div>${LD.todo()}<span>Lista</span></div></div>`;
@@ -2601,6 +2768,7 @@ const PAGES={
   const SAY={General:'Yo reparto el trabajo; aquí decides cuánto me dejas hacer sin preguntarte.',Apariencia:'El OLED apaga los píxeles negros: tu batería lo agradece de noche.',Seguridad:'Nadie entra en las salas sin pasar por aquí. Ni yo.',Costes:'Prefiero preguntarte antes que gastar de más. Si quitas el tope, me fío de ti.',Móvil:'Desde el móvil puedes aprobar entregas en el autobús.',Voz:'Llámame cuando quieras. Con una voz buena, mejor: la del navegador es la de emergencia.','Acerca de':'Todo corre en tu equipo. Lo único que sale son las llamadas a los modelos.'};
   const tg=(n,d,on)=>`<div class="swrow"><div>${n}${d?`<div class="t3">${d}</div>`:''}</div><button class="tgl ${on?'on':''}" aria-label="${n}"></button></div>`;
   const bud=(id,l,d,st,v,sm)=>`<div class="bud ${sm?'sm':''}" id="${id}" data-st='${JSON.stringify(st)}' data-v="${v}"><div class="bl"><span>${l}${d||!sm?`<div class="t3"><span class="d1">${d||'&nbsp;'}</span><span class="ul2">Sin tope: solo te aviso si un día gasta el triple de lo normal.</span></div>`:''}</span><span class="bv m"><span class="n"></span><span class="ul">sin límite</span></span></div><div class="btr" tabindex="0" role="slider" aria-label="${id}"><i class="bfill"></i>${st.map((_,k)=>`<i style="left:${k/(st.length-1)*100}%"></i>`).join('')}<span class="bth"><span>∞</span></span></div><div class="bsc">${st.map((x,k)=>`<span style="left:${k/(st.length-1)*100}%">${x===null?'∞':eur(x,1)}</span>`).join('')}</div></div>`;
+  const usl=id=>{const o=USL[id];return `<div class="usl ${o.sm?'sm':''}" id="${id}"><div class="uh"><span class="ut">${o.c?MZ(o.c,'idle','',1):''}${o.t}</span><span class="us">${o.sm?'':'arrastra o usa las flechas'}</span></div><div class="utr" tabindex="0" role="slider" aria-label="Presupuesto ${o.t}"><span class="ubd"><b></b></span><div class="ubars">${'<i></i>'.repeat(o.sm?44:64)}</div><i class="umk" data-l="${o.lb}"></i><span class="uzone">sin tope</span></div><div class="uend m"><span>${eur(o.min)}</span><span>${eur(o.max)} · ∞</span></div><div class="ust"></div></div>`};
   const grp=(i,l,h,body)=>`<div class="sgrp" style="--i:${i}"><div class="lab2"><b>${l}</b>${h?`<span class="t3">${h}</span>`:''}</div>${body}</div>`;
   const mc=document.body.classList.contains('masc-color'),th=document.documentElement.dataset.theme||'';
   const B={
@@ -2619,7 +2787,7 @@ const PAGES={
      +grp(4,'Protecciones','',tg('Detectar inyecciones','Avisa si una web o un archivo intenta dar órdenes.',1)+tg('Grabar las salas','Guarda la pantalla de cada sala para revisarla después.',0)+tg('Pedir permiso para red total','Aunque el modo de trabajo sea Auto.',1)),
    Salas:()=>grp(0,'Imágenes base','Vienen con la app. Se descargan la primera vez que una sala las pide.',`<div class="osg">${[['alpine','Alpine','3.21','8 MB',1],['debian','Debian','13 trixie','120 MB',1],['ubuntu','Ubuntu','24.04 LTS','78 MB',1],['arch','Arch','rolling','160 MB',0],['kali','Kali','2025.4','1,9 GB',0],['android','Android','15 · API 35','6,1 GB',0],['apple','macOS','26 · Xcode 26','21 GB','mac']].map(([k,n,v,sz,st],x)=>`<div class="ost" style="animation-delay:${x*40}ms">${LG('os-'+k)}${st==='mac'?'<span class="need">necesita un Mac</span>':''}<b>${n}</b><span class="m">${v}</span><div class="ob"><span>${sz}</span>${st===1?`<span class="okk">${I('check','s')}lista</span>`:st==='mac'?'<span>—</span>':`<button data-dl>${I('download','s')}bajar</button>`}</div><i class="dl"></i></div>`).join('')}<div class="ost" style="animation-delay:280ms;background:none;box-shadow:inset 0 0 0 1.5px var(--line-2)">${I('file-text','s')}<b style="margin-top:14px">Tu Containerfile</b><span class="m">sobre cualquiera</span><div class="ob"><span></span><button>${I('plus','s')}añadir</button></div></div></div>`)
      +grp(1,'Preset por defecto','El que se propone al crear una sala nueva.',`<div class="presets">${RPRE.map(([k,n,os,ic,d,sz,t,need],i)=>`<button class="preset ${i===0?'on':''}" data-pk="room"><span class="pi">${RIC(k,ic)}</span><span>${n}<small>${os}</small>${need?`<span class="need">${need}</span>`:''}</span></button>`).join('')}</div>`)
-     +grp(2,'Dónde corren','Linux y Android corren aquí; iOS y macOS necesitan un Mac.',`<div class="swrow" style="padding-top:0"><div>Motor de contenedores</div><div class="seg"><span class="th"></span><button class="on">Podman</button><button>Docker</button><button>Apple Containers</button></div></div><div class="hosts"><div class="hrow"><span class="ltile">${I('monitor','s')}</span><div><b>Este equipo</b><div class="t3">16 núcleos · 32 GB · Podman 5.4</div></div><span class="tags"><span>Linux</span><span>Android</span></span></div><div class="hrow" id="machost"><span class="ltile">${LG('os-apple')}</span><div><b>Un Mac</b><div class="t3">Para salas iOS y macOS. Puede ser este equipo si es un Mac, o uno en tu red.</div></div><button class="btn line" id="macgo">${I('link','s')}Conectar</button></div></div>`)
+     +grp(2,'Dónde corren','Linux y Android corren aquí; iOS y macOS necesitan un Mac.',`<div class="swrow" style="padding-top:0"><div>Motor de contenedores</div><div class="seg"><span class="th"></span><button class="on">Podman</button><button>Docker</button><button>Apple Containers</button></div></div><div class="hosts"><div class="hrow"><span class="ltile">${I('monitor','s')}</span><div><b>Este equipo</b><div class="t3">16 núcleos · 32 GB · Podman 5.4</div></div><span class="tags"><span>Linux</span><span>Android</span></span></div><div class="hrow" id="machost"><span class="ltile">${LG('os-apple')}</span><div><b>Un Mac tuyo</b><div class="t3">Cualquier Mac en tu red o por Tailscale. Singular entra por SSH.</div></div><button class="btn line" id="macgo">${I('link','s')}Conectar</button></div><div class="hrow" id="cloudhost"><span class="ltile">${I('cloud','s')}</span><div><b>Un Mac en la nube</b><div class="t3">Desde Windows o Linux: alquilas un Mac de verdad por horas y lo uso como sala.</div><div class="cprov" style="margin-top:8px">${['AWS EC2 Mac','Scaleway','MacStadium'].map((n,i)=>`<button class="${i===1?'on':''}">${n}</button>`).join('')}</div></div><button class="btn line" id="cloudgo">${I('plus','s')}Alquilar uno</button></div></div><div class="clouds"><div class="cldn">${I('info','s')}<span>Apple solo permite ejecutar macOS en hardware de Apple, así que no hay máquina virtual legal de macOS ni del simulador de iOS en Windows. Un Mac alquilado sí lo es: se cobra por horas con un mínimo de 24 h por esa misma licencia.</span></div><div class="cldn">${I('smartphone','s')}<span>Si solo quieres compilar la app de iOS, también vale un servicio de compilación en la nube (Expo EAS, Codemagic): el empleado sube el código y recibe el .ipa, sin sala macOS.</span></div></div>`)
      +grp(3,'Recursos por sala','',`<div class="swrow"><div>CPU</div><div class="sld"><input type="range" min="1" max="16" value="4" oninput="this.nextElementSibling.textContent=this.value+' núcleos'"><span class="m">4 núcleos</span></div></div><div class="swrow"><div>Memoria</div><div class="sld"><input type="range" min="1" max="32" value="8" oninput="this.nextElementSibling.textContent=this.value+' GB'"><span class="m">8 GB</span></div></div><div class="swrow"><div>Red por defecto</div><div class="seg"><span class="th"></span><button>Sin red</button><button class="on">Lista blanca</button><button>Total</button></div></div>`+tg('GPU compartida','Para salas que entrenan o ejecutan modelos.',0))
      +grp(4,'Velocidad','',tg('Salas precalentadas','Tiene 2 listas para que un desechable arranque en menos de un segundo.',1)+tg('Instantáneas automáticas','Antes de cada comando que borra o mueve archivos.',1)+`<div class="swrow"><div>Borrar salas desechables</div><div class="seg"><span class="th"></span><button class="on">Al entregar</button><button>A las 24 h</button><button>Nunca</button></div></div>`),
    Notificaciones:()=>grp(0,'Así te llegan','Cambia algo abajo y lo verás aquí.',`<div class="nprev" id="nprev"></div><div class="acts"><button class="btn line" id="ntest">${I('bell','s')}Probar</button></div>`)
@@ -2627,31 +2795,31 @@ const PAGES={
      +grp(2,'Sonido','',`<div class="swrow" style="padding-top:0"><div>Tono</div><div class="snd">${[['gota','Gota'],['campana','Campanilla'],['clic','Clic'],['','Ninguno']].map(([k,n],i)=>`<button class="${i===0?'on':''}" data-snd="${k}">${I(k?'volume-2':'bell-off','s')}${n}</button>`).join('')}</div></div>`+tg('Un tono distinto para preguntas','Las preguntas suenan dos veces, más agudo.',1))
      +grp(3,'No molestar','Lo urgente espera en la campana.',`<div class="swrow" style="padding-top:0"><div>Horario</div><div class="seg" id="dnds"><span class="th"></span><button>Nunca</button><button class="on">22:00 a 8:00</button><button>Fines de semana</button><button>Siempre</button></div></div><div class="dnd"><i class="q" id="dq1"></i><i class="q" id="dq2"></i><i class="now" style="left:${(new Date().getHours()+new Date().getMinutes()/60)/24*100}%"></i></div><div class="dnds">${[0,6,12,18,24].map(h=>`<span style="left:${h/24*100}%">${h}:00</span>`).join('')}</div>`+tg('Dejar pasar lo que bloquea','Si un empleado no puede seguir sin ti, te aviso igual.',1))
      +grp(4,'Resumen','',`<div class="swrow" style="padding-top:0"><div>Resumen del día<div class="t3">Qué se entregó, qué espera y cuánto costó.</div></div><div class="seg"><span class="th"></span><button>No</button><button class="on">9:00</button><button>18:00</button></div></div>`),
-   Costes:()=>grp(0,'Gasto de los últimos 30 días','La línea es tu presupuesto diario; las barras que la pasan salen en negro.',`<div class="spch" id="spch">${spend().map((v,k)=>`<i style="--h:${Math.min(100,v/8*100)};--k:${k}" data-v="${v}"></i>`).join('')}<div class="bl2"><span></span></div></div><div class="spleg"><span>16 nov</span><span>hoy · 61,40 € este mes</span></div>`)
-     +grp(1,'Presupuesto','Arrastra hasta el final para quitar el tope.',bud('bd1','Diario','',[1,2,5,10,20,50,null],2)+bud('bd2','Mensual','',[10,25,60,100,250,500,null],2)+bud('bd3','Por tarea','Lo máximo que puede costar un encargo antes de preguntarte.',[.1,.5,1,2,5,null],2))
-     +grp(2,'Por empleado','',[['Ana','mini',2],['Kai','tensor',1],['Leo','qwen',4]].map(([n,c,v])=>bud('be'+n,`${MZ(c,'idle','',1)}${n}`,'',[.5,1,2,5,null],v,1)).join(''))
+   Costes:()=>grp(0,'Presupuesto','Arrastra. Al final del todo no hay tope.',['ud','um','ut'].map(usl).join(''))
+     +grp(1,'Gasto de los últimos 30 días','La línea es tu presupuesto diario; las barras que la pasan salen en blanco.',`<div class="spch" id="spch">${spend().map((v,k)=>`<i style="--h:${Math.min(100,v/8*100)};--k:${k}" data-v="${v}"></i>`).join('')}<div class="bl2"><span></span></div></div><div class="spleg"><span>16 nov</span><span>hoy · 61,40 € este mes</span></div>`)
+     +grp(2,'Por empleado','',['uAna','uKai','uLeo'].map(usl).join(''))
      +grp(3,'Al acercarte al límite','',`<div class="swrow" style="padding-top:0"><div>Avisarme al</div><div class="seg"><span class="th"></span><button>50 %</button><button class="on">80 %</button><button>95 %</button></div></div><div class="swrow"><div>Al llegar</div><div class="seg"><span class="th"></span><button class="on">Preguntarme</button><button>Pasar a modelos gratis</button><button>Parar</button></div></div>`)
      +grp(4,'Ahorro','',tg('Caché compartida de contexto','Si varios empleados leen lo mismo, se paga una vez.',1)+tg('Desechables con el modelo más barato','Salvo que el jefe pida otro.',1)+tg('Ultracode solo con permiso','',1)),
    Proyectos:()=>grp(0,'Tus proyectos','',`<div class="prj">${[['tienda-web','~/Singular/tienda-web','singular/checkout',['mini','tensor','qwen'],'ahora',0],['api-pagos','~/code/api-pagos','main',['mini'],'hace 2 h',0],['blog','~/Singular/blog','singular/rediseño',['qwen'],'ayer',0],['notas-2025','~/Singular/notas-2025','main',[],'hace 3 meses',1]].map(([n,pa,br,cr,t,ar],k)=>`<div class="prow ${ar?'arch':''}" style="animation-delay:${k*50}ms"><span class="ltile">${I('folder','s')}</span><div><b>${n}</b>${ar?' <span class="m">· archivado</span>':''}<div class="m">${pa}</div></div><span class="br">${I('git-branch','s')}${br}</span><span class="crw">${cr.map(c=>MZ(c,'idle','',1)).join('')}</span><span class="t3">${t}</span><button class="btn sq" aria-label="Más">${I('ellipsis','s')}</button></div>`).join('')}</div><div class="pdrop" id="pdrop">${I('folder','s')}<span>Arrastra una carpeta aquí o <button>elige una</button></span></div>`)
      +grp(1,'Git','',tg('Crear un repositorio al empezar','Si la carpeta no tiene uno.',1)+tg('El equipo hace commits','Uno por entrega aceptada.',1)+`<div class="swrow"><div>Nombre de las ramas<div class="t3">Cada tarea trabaja en su rama.</div></div><div class="tplr"><label class="fin">${I('git-branch','s')}<input id="btpl" value="singular/{tarea}" aria-label="Plantilla de rama"></label><div class="tok">${['{tarea}','{empleado}','{fecha}'].map(t=>`<button>${t}</button>`).join('')}</div><span class="pv2">${I('arrow-right','s')}<span id="bprev"></span></span></div></div><div class="swrow"><div>Mensajes de commit</div><div class="seg"><span class="th"></span><button class="on">Convencionales</button><button>Libres</button></div></div>`+tg('Abrir un PR al entregar','Si el repositorio tiene remoto.',0)+tg('Firmar los commits','Con tu clave de git.',0))
      +grp(2,'Al abrir un proyecto','',tg('Leer company.toml y las almas','',1)+tg('Retomar el último chat','',1)+`<div class="swrow"><div>Plantilla para proyectos nuevos</div><div class="seg"><span class="th"></span><button class="on">Vacía</button><button>Web</button><button>API</button><button>Datos</button></div></div>`),
-   Privacidad:()=>grp(0,'Qué sale de tu equipo','Solo lo que mandas a los modelos. Nada más.',`<div class="pflow"><div class="pnode me"><span class="pt">${I('monitor')}</span>Tu equipo</div><i class="pline"></i><div class="ptg"><span class="pstk2">${['claude','openai','qwen'].map(l=>`<span class="ltile">${LG(l)}</span>`).join('')}</span>Proveedores que conectes</div><i class="pline no"></i><div class="ptg no">Telemetría</div><i class="pline no"></i><div class="ptg no">Nosotros</div></div>`)
+   Privacidad:()=>grp(0,'Qué sale de tu equipo','Solo lo que mandas a los modelos. Nada más.',`<div class="pflow"><div class="pnode me"><span class="pt">${I('monitor')}</span>Tu equipo</div><i class="pline"></i><div class="ptg"><span class="pstk2">${['claude','openai','qwen'].map(l=>`<span class="ltile">${LG(l)}</span>`).join('')}</span>Proveedores que conectes</div><i class="pline no" id="tlline"></i><div class="ptg no" id="tllab">Telemetría<span class="tlx"></span></div><i class="pline no"></i><div class="ptg no">Nosotros</div></div>`)
      +grp(1,'Espacio en disco','',`<div class="dsk"><div class="dtot" id="dtot"></div>${DSK.map(([n,sz,op],k)=>`<div class="drow" data-k="${k}"><i class="sw" style="opacity:${op}"></i><span>${n}</span><span class="m">${fmtGB(sz)}</span><button>Limpiar</button></div>`).join('')}</div>`)
-     +grp(2,'Datos','',`<div class="swrow" style="padding-top:0"><div>Guardar el log de las salas</div><div class="seg"><span class="th"></span><button>7 días</button><button class="on">30 días</button><button>Siempre</button></div></div>`+tg('Telemetría','Desactivada. No hay servidor nuestro al que mandarla.',0)+`<div class="swrow"><div style="flex:1">Ocultar secretos en los registros<div class="mask" id="mskv">ANTHROPIC_API_KEY=<b>sk-ant-••••••••••••3f9a</b></div></div><button class="tgl on" id="mskt" aria-label="Ocultar secretos"></button></div>`)
+     +grp(2,'Datos','',`<div class="swrow" style="padding-top:0"><div>Guardar el log de las salas</div><div class="seg"><span class="th"></span><button>7 días</button><button class="on">30 días</button><button>Siempre</button></div></div>`+`<div class="swrow"><div>Telemetría<div class="t3" id="tldesc">Desactivada. Si la activas: errores y qué pantallas usas, anónimo. Nunca chats ni código.</div></div><button class="tgl" id="tltg" aria-label="Telemetría"></button></div>`+`<div class="swrow"><div style="flex:1">Ocultar secretos en los registros<div class="mask" id="mskv">ANTHROPIC_API_KEY=<b>sk-ant-••••••••••••3f9a</b></div></div><button class="tgl on" id="mskt" aria-label="Ocultar secretos"></button></div>`)
      +grp(3,'Tus datos','',`<div class="acts"><button class="btn line">${I('download','s')}Exportar todo</button><button class="btn line hold" id="hdel">${I('trash-2','s')}<span>Mantén pulsado para borrar el historial</span></button></div>`),
    Avanzado:()=>grp(0,'Daemon','',`<div class="sgrid2"><div class="kv2"><span>Puerto</span><span class="m">4317</span></div><div class="kv2"><span>Estado</span><span class="m">${LD.pls()} activo · 3 h</span></div></div><div class="swrow"><div>Nivel de log</div><div class="seg"><span class="th"></span><button>Error</button><button class="on">Info</button><button>Depuración</button></div></div>`)
-     +grp(1,'Experimental','',tg('Salas macOS e iOS remotas','Conectar un Mac por la red como host de salas.',0)+tg('Voz a voz en tiempo real','',0)+tg('Varios jefes por proyecto','',0))
+     +grp(1,'Experimental','',tg('Varios Macs a la vez','Repartir las salas iOS entre varios Macs.',0)+tg('Voz a voz en tiempo real','',0)+tg('Varios jefes por proyecto','',0))
      +grp(2,'Reiniciar','',`<div class="acts"><button class="btn line">${I('rotate-ccw','s')}Reiniciar el daemon</button><button class="btn">${I('trash-2','s')}Restablecer ajustes</button></div>`),
    Voz:()=>grp(0,'Escúchala','',`<div class="vtest" id="vtest"><button class="vplay" id="vplay" aria-label="Escuchar">${I('play')}</button><div class="vtx"><span class="vq">«Hola. Ana va por el pago y Kai espera que elijas pasarela.»</span><div class="vbars">${'<i></i>'.repeat(56)}</div></div></div>`)
      +grp(1,'Proveedor','Lo que suena en la llamada.',`<div class="vprov">${VPROV.map(([k,n,d,t,ic],i)=>`<button class="${VOICE.p===k?'on':''}" data-vp="${k}"><b>${I(ic,'s')}${n}<span class="vtag">${t}</span></b><small>${d}</small><span class="vmeta">${(VMETA[k]||[]).map(x=>`<span>${x}</span>`).join('<span>·</span>')}</span></button>`).join('')}</div>`)
      +grp(2,'Voz','',`<div class="vvo" id="vvo"></div><div class="swrow" style="margin-top:8px"><div>Velocidad</div><div class="vsl"><input type="range" min="0.8" max="1.3" step="0.05" value="${VOICE.rate}" id="vrt"><span class="m">${VOICE.rate.toFixed(2).replace('.',',')}×</span></div></div><div class="swrow"><div>Tono</div><div class="vsl"><input type="range" min="0.7" max="1.3" step="0.05" value="${VOICE.pitch||1}" id="vpt"><span class="m">${(VOICE.pitch||1).toFixed(2).replace('.',',')}</span></div></div>`)
      +grp(3,'Reconocimiento de voz','Lo que entiende cuando hablas.',`<div class="vprov">${[['Whisper local','whisper.cpp en tu equipo; nada sale de él','local · abierto','hard-drive',1],['Deepgram','Streaming con muy poca latencia','API key','key-round',0],['AssemblyAI','Muy preciso con nombres propios','API key','key-round',0],['Voz a voz','Lo hace el proveedor de voz a voz si eliges uno','automático','audio-lines',0]].map(([n,d,t,ic,on])=>`<button class="${on?'on':''}" data-st="1"><b>${I(ic,'s')}${n}<span class="vtag">${t}</span></b><small>${d}</small></button>`).join('')}</div>`)
      +grp(4,'Llamada','',`<div class="swrow" style="padding-top:0"><div>Palabra para llamar<div class="t3">Con la app abierta, dila y el jefe contesta.</div></div><label class="fin" style="width:180px">${I('audio-lines','s')}<input value="Oye, jefe" aria-label="Palabra para llamar"></label></div><div class="swrow"><div>Mantener para hablar</div><span><kbd class="k2">Ctrl</kbd> <kbd class="k2">Espacio</kbd></span></div>`+tg('Interrumpir al jefe hablando','Si hablas mientras habla, se calla y te escucha.',1)+tg('Subtítulos','',1)+`<div class="swrow"><div>Transcribir las llamadas<div class="t3">Al colgar, la transcripción queda en el chat, plegada.</div></div><button class="tgl ${CALLT.on?'on':''}" id="tcall" aria-label="Transcribir las llamadas"></button></div>`),
-   'Móvil':()=>`<div class="sgrp" style="--i:0;box-shadow:none"><div class="mob"><div class="phone"><span class="isl"></span><div class="sbar"><span>9:41</span><span>${I('wifi','s')}<span class="bat" style="--b:82"></span></span></div><div class="pscr" id="pscr"></div></div>
-      <div><div class="lab2" style="display:flex;justify-content:space-between;margin-bottom:14px"><b style="font-weight:500">Emparejar</b><span class="t3" style="font-size:12.5px">Tu equipo sigue siendo el servidor.</span></div><div class="pair" id="pair"></div>
-      <div class="sgrp" style="--i:1;margin-top:22px"><div class="lab2"><b>Qué puede hacer el móvil</b></div>${tg('Aprobar entregas','Ves el diff y la evidencia antes de aceptar.',1)+tg('Responder preguntas','Kai te pregunta; tú eliges desde la notificación.',1)+tg('Llamar al jefe','El modo llamada, con los mismos proveedores de voz.',1)+tg('Ver las salas en vivo','Gasta datos: solo con wifi.',0)}</div>
-      <div class="sgrp" style="--i:2"><div class="lab2"><b>Conexión</b></div><div class="swrow" style="padding-top:0"><div class="seg" id="mcon"><span class="th"></span><button class="on">Misma red</button><button>Relé cifrado</button><button>Tailscale</button></div><span class="m t3" id="mlat">12 ms</span></div><div class="conx" id="mcx"></div></div>
-      <div class="sgrp" style="--i:3"><div class="lab2"><b>Dispositivos</b></div><div class="hosts" id="mdev"><div class="hrow"><span class="ltile">${LG('os-android')}</span><div><b>Pixel 8</b><div class="t3">Android 15 · visto hace 3 días</div></div><button class="btn line">Quitar</button></div></div></div></div></div></div>`,
+   'Móvil':()=>`<div class="sgrp" style="--i:0;box-shadow:none;padding-top:4px"><div class="mob2"><div class="phone2"><span class="isl"></span><div class="sbar2"><span>9:41</span><span>${I('wifi','s')}<span class="bat" style="--b:82"></span></span></div><div class="app"><div class="ahd"><b>Singular</b><span class="cn" id="pcn"></span></div><div class="abody" id="pscr"></div><div class="atab">${[['message-circle','Chat'],['bell','Avisos',1],['box','Salas'],['phone','Llamar']].map(([ic,n,on])=>`<span class="${on?'on':''}">${I(ic,'s')}${n}</span>`).join('')}</div></div><span class="home"></span></div>
+      <div class="mside"><div class="mstp" id="mstp">${['Escanear','Verificar','Listo'].map((n,k)=>`<span data-k="${k}"><i>${k+1}</i>${n}</span>`).join('<em></em>')}</div><div class="mstage" id="mstage"></div></div></div></div>`
+     +grp(1,'Qué puedes hacer desde el móvil','Toca una pantalla para encenderla o apagarla.',`<div class="mfeat">${MFEAT.map(([k,n,d,on])=>`<div class="mft ${on?'':'off'}" data-f="${k}"><div class="mscr">${MSCR[k]()}</div><div class="fl"><span>${n}<span class="t3">${d}</span></span><button class="tgl ${on?'on':''}" aria-label="${n}"></button></div></div>`).join('')}</div>`)
+     +grp(2,'Cómo se conecta','Tu equipo es el servidor; el móvil solo es una ventana.',`<div class="mpath" id="mpath"></div><div class="mcx"><div class="seg" id="mcon"><span class="th"></span><button class="on">Misma red</button><button>Relé cifrado</button><button>Tailscale</button></div><span class="d" id="mcx"></span></div>`)
+     +grp(3,'Dispositivos','',`<div class="hosts"><div class="hrow"><span class="ltile">${LG('os-android')}</span><div><b>Pixel 8</b><div class="t3">Android 15 · visto hace 3 días</div></div><button class="btn line">Quitar</button></div></div>`),
    'Acerca de':()=>`<div class="sgrp" style="--i:0;box-shadow:none;padding-top:0"><div class="abt">${LG3()}<div class="nmx2">${[...'Singular'].map((c,k)=>`<span style="--k:${k}">${c}</span>`).join('')}</div><div class="ver" id="aver"></div><div class="acts"><button class="btn line" id="aupd">${I('refresh-cw','s')}Buscar actualizaciones</button><button class="btn line" id="atut">${I('sparkles','s')}Ver el tutorial</button></div></div><div class="parade">${['opus','mini','tensor','qwen','sol'].map((c,k)=>`<span class="pw" style="--k:${k}">${MZ(c,'walk')}</span>`).join('')}</div></div>`
      +grp(1,'Novedades','',`<div class="chg">${[['0.1 · F0.5','Salas desde presets: Linux, Android, iOS y macOS'],['F0.5','Modo llamada con proveedores de voz'],['F0.5','Pestañas a tu gusto y la pestaña Contexto'],['F0.5','Puntos de control y búsqueda en la conversación'],['F0','El esqueleto: jefe, empleados y salas']].map(([v,x],k)=>`<div style="animation-delay:${200+k*70}ms"><span class="m">${v}</span>${x}</div>`).join('')}</div>`)
      +grp(2,'Créditos','',`<div class="cred"><span>Iconos</span><span class="m">Lucide · ISC</span><span>Logos de proveedores</span><span class="m">LobeHub Icons · MIT</span><span>Logos de sistemas</span><span class="m">Simple Icons · CC0</span><span>Tipografías</span><span class="m">Funnel Sans, Martian Mono · OFL</span><span>Mascotas</span><span class="m">la tripulación de Claudussy</span></div>`)};
@@ -2685,7 +2853,12 @@ const PAGES={
      const sl=(id,k,f)=>{const r=$(id,S);r.oninput=()=>{VOICE[k]=+r.value;r.nextElementSibling.textContent=f(+r.value)}};sl('#vrt','rate',v=>v.toFixed(2).replace('.',',')+'×');sl('#vpt','pitch',v=>v.toFixed(2).replace('.',','))}
    /* Salas */
    $$('[data-dl]',S).forEach(b=>b.onclick=()=>{const t=b.closest('.ost');t.classList.add('dling');b.outerHTML=`<span class="okk">${LD.ring(.3,1)}bajando</span>`;setTimeout(()=>{if(!t.isConnected)return;$('.ob span:last-child',t).outerHTML=`<span class="okk">${I('check','s')}lista</span>`;t.classList.remove('dling')},1700)});
-   const mg=$('#macgo',S);if(mg)mg.onclick=()=>{mg.disabled=true;mg.innerHTML=`${LD.ring(.3,1)}Buscando en tu red…`;setTimeout(()=>{const h=$('#machost',S);if(!h)return;h.innerHTML=`<span class="ltile">${LG('os-apple')}</span><div><b>Mac mini de la oficina</b><div class="t3">M4 · 16 GB · macOS 26 · Xcode 26</div></div><span class="tags"><span>iOS</span><span>macOS</span></span>`;h.style.animation='enter .45s var(--eo) both'},1600)};
+   $$('.cprov button',S).forEach(b=>b.onclick=()=>$$('.cprov button',S).forEach(x=>x.classList.toggle('on',x===b)));
+   const cg=$('#cloudgo',S);if(cg)cg.onclick=()=>{const pv=$('.cprov button.on',S).textContent,h=$('#cloudhost',S),R={'AWS EC2 Mac':['mac2.metal · M2','Fráncfort'],Scaleway:['Mac mini M2','París'],MacStadium:['Mac mini M4','Barcelona']}[pv];
+     h.innerHTML=`<span class="ltile">${I('cloud','s')}</span><div><b>Alquilando en ${pv}</b><div class="steps" style="margin:8px 0 0">${['Reservando '+R[0]+' en '+R[1],'Instalando Xcode 26 y simuladores','Conectando por SSH'].map((x,k)=>`<div>${k?LD.todo():LD.arc()}<span>${x}</span></div>`).join('')}</div></div>`;
+     const rows=$$('.steps>div',h);rows.forEach((r,k)=>setTimeout(()=>{if(!r.isConnected)return;r.classList.add('ok');r.firstElementChild.outerHTML=LD.done();if(rows[k+1])rows[k+1].firstElementChild.outerHTML=LD.arc()},700+k*800));
+     setTimeout(()=>{if(!h.isConnected)return;window.MACOK=1;h.innerHTML=`<span class="ltile">${LG('os-apple')}</span><div><b>${R[0]} · ${pv}</b><div class="t3">${R[1]} · alquilado hasta mañana a esta hora · Xcode 26</div></div><span class="tags"><span>iOS</span><span>macOS</span></span>`;h.style.animation='enter .45s var(--eo) both'},3200)};
+   const mg=$('#macgo',S);if(mg)mg.onclick=()=>{window.MACOK=1;mg.disabled=true;mg.innerHTML=`${LD.ring(.3,1)}Buscando en tu red…`;setTimeout(()=>{const h=$('#machost',S);if(!h)return;h.innerHTML=`<span class="ltile">${LG('os-apple')}</span><div><b>Mac mini de la oficina</b><div class="t3">M4 · 16 GB · macOS 26 · Xcode 26</div></div><span class="tags"><span>iOS</span><span>macOS</span></span>`;h.style.animation='enter .45s var(--eo) both'},1600)};
    /* Notificaciones */
    const np=$('#nprev',S);if(np){let last=0;const shw=r=>{last=r;const [c,t,d,a]=NPV[r],on=$$(`.nck[data-r="${r}"]`,S).map(x=>x.classList.contains('on'));
        np.innerHTML=on.some(Boolean)?`<div class="nbx">${MZ(c,'idle','',1)}<div><b>${t}</b><div class="t3">${d}</div><div class="na">${a.map(x=>`<span>${x}</span>`).join('')}</div></div></div><span class="who5">${['escritorio','sonido','teléfono','campana'].filter((_,k)=>on[k]).join(' · ')}</span>`:`<span class="who5">${I('bell-off','s')}Esto no te avisa por ningún lado</span>`;icons(np);
@@ -2696,7 +2869,7 @@ const PAGES={
      const Q=[[],[[22,2],[0,8]],[[0,24]],[[0,24]]],dq=[$('#dq1',S),$('#dq2',S)];const dset=i=>dq.forEach((q,k)=>{const r=Q[i][k];q.style.transform=r?`translateX(${r[0]/24*100}%) scaleX(${r[1]/24})`:`translateX(${k?0:100}%) scaleX(0)`});dset(1);segWire($('#dnds',S),dset)}
    /* Costes */
    const sp=$('#spch',S);if(sp){const bs=$$('i',sp),line=$('.bl2',sp);const day=v=>{sp.classList.toggle('inf',v===null);if(v===null){bs.forEach(b=>b.classList.remove('over'));return}sp.style.setProperty('--b',Math.min(100,v/8*100));$('span',line).textContent=eur(v)+'/día';bs.forEach(b=>b.classList.toggle('over',+b.dataset.v>v))};
-     budWire($('#bd1',S),eur,day);budWire($('#bd2',S),eur);budWire($('#bd3',S),eur);$$('.bud.sm',S).forEach(b=>budWire(b,eur))}
+     $('#ud',S)._cb=day;$$('.usl',S).forEach(uslWire)}
    /* Proyectos */
    const bt=$('#btpl',S);if(bt){const pv=()=>$('#bprev',S).textContent=bt.value.replace(/\{tarea\}/g,'arreglar-checkout').replace(/\{empleado\}/g,'ana').replace(/\{fecha\}/g,'2026-12-15');bt.oninput=pv;pv();
      $$('.tok button',S).forEach(b=>b.onclick=()=>{bt.value+=(bt.value.endsWith('/')?'':'-')+b.textContent;pv();bt.focus()});
@@ -2707,25 +2880,44 @@ const PAGES={
      const mt=$('#mskt',S);mt.onclick=()=>{mt.classList.toggle('on');$('#mskv b',S).textContent=mt.classList.contains('on')?'sk-ant-••••••••••••3f9a':'sk-ant-api03-Xq7…(visible)…3f9a'};
      const hd=$('#hdel',S);let ht=0;const up=()=>{if(hd.classList.contains('dn'))return;clearTimeout(ht);hd.classList.remove('hd')};
      hd.onpointerdown=()=>{if(hd.classList.contains('dn'))return;hd.classList.add('hd');ht=setTimeout(()=>{hd.classList.replace('hd','dn');$('span',hd).textContent='Historial borrado'},1400)};hd.onpointerup=up;hd.onpointerleave=up}
+   const tl=$('#tltg',S);if(tl){const on=()=>{const a=tl.classList.contains('on');$('#tlline',S).classList.toggle('live',a);const lb=$('#tllab',S);lb.classList.toggle('live',a);$('.tlx',lb).textContent=a?'anónima · ~2 KB/día':'';$('#tldesc',S).textContent=a?'Activada: errores y qué pantallas usas, sin nombres. Nunca chats ni código. Gracias.':'Desactivada. Si la activas: errores y qué pantallas usas, anónimo. Nunca chats ni código.';$('.pflow',S).scrollIntoView({block:'nearest',behavior:'smooth'})};tl.addEventListener('click',on)}
    /* Seguridad */
    $$('.pst',S).forEach(b=>b.onclick=()=>{const v=(+b.dataset.s+1)%3;b.dataset.s=v;b.textContent=PST[v]});
    $$('[data-rot]',S).forEach(b=>b.onclick=()=>{b.innerHTML=`${LD.ring(.3,1)}Rotando`;setTimeout(()=>{b.innerHTML=`${I('check','s')}Rotada`;const t=$('.t3',b.closest('.secr'));t.textContent='nueva · ahora'},1200)});
    /* Móvil */
-   const pair=$('#pair',S);if(pair){const pscr=$('#pscr',S);let paired=0,fi=0,ft=0;
-     const cam=()=>{pscr.innerHTML=`<div class="pcam"><div class="vf"><div class="mq">${Array.from({length:81},(_,k)=>`<i class="${rnd(k+3)>.5?'on':''}"></i>`).join('')}</div><i class="ln"></i></div><span>Apunta al código de tu equipo</span></div>`};
-     const FEED=[['mini','Ana entregó checkout/pay.ts','4 archivos · evidencia coincide',['Aprobar','Ver']],['tensor','Kai te espera','¿Stripe o Redsys?',['Stripe','Redsys']],['opus','Llamada con el jefe','Toca para hablar',['Llamar']],['qwen','Leo terminó el blog','2 capturas',['Aprobar','Ver']]];
-     const push=()=>{if(g!==GEN||!pscr.isConnected||!paired)return;const [c,t,d,a]=FEED[fi++%FEED.length];const el=document.createElement('div');el.className='pcard';el.innerHTML=`<div class="pt2">${MZ(c,'idle','',1)}<b>${t}</b></div><div class="t3">${d}</div><div class="pb">${a.map(x=>`<span>${x}</span>`).join('')}</div><div class="dn2">${I('check','s')}${a[0]==='Llamar'?'Llamando…':'Hecho: '+a[0]}</div>`;
-       $('.phh',pscr).after(el);icons(el);const cs=$$('.pcard',pscr);if(cs.length>3)cs[cs.length-1].remove();
-       setTimeout(()=>{if(!el.isConnected)return;$('.pb span',el).classList.add('tap');setTimeout(()=>el.classList.add('done'),420)},1300);ft=setTimeout(push,2600)};
-     const feed=()=>{pscr.innerHTML=`<div class="phh"><span>Singular</span>${MZ('opus','idle')}</div>`;fi=0;clearTimeout(ft);push()};
-     const unp=()=>{paired=0;clearTimeout(ft);cam();pair.innerHTML=`<div class="qr" id="qr"></div><div class="psteps"><div><span class="nb">1</span><div>Instala Singular en el móvil<div class="stores"><span>${LG('os-apple')}App Store</span><span>${LG('os-android')}Google Play</span></div></div></div><div><span class="nb">2</span><div>Abre <b style="font-weight:500">Emparejar</b> y escanea<div class="t3">El código caduca en 5 minutos.</div></div></div><div><span class="nb">3</span><div>Comprueba que ves lo mismo<div class="pcode">482 913</div></div></div><div><button class="btn line" id="qrsim">${I('scan-line','s')}Simular escaneo</button></div></div>`;icons(pair);
-       const qr=$('#qr',pair),seed=Math.random()*99;qr.innerHTML=Array.from({length:625},(_,i)=>{const x=i%25,y=i/25|0,f=(a,b)=>x>=a&&x<a+7&&y>=b&&y<b+7,fin=f(0,0)||f(18,0)||f(0,18);let on;if(fin){const cx=x<7?x:x-18,cy=y<7?y:y-18;on=cx===0||cx===6||cy===0||cy===6||(cx>=2&&cx<=4&&cy>=2&&cy<=4)}else on=rnd(i+seed)>.52;return `<i class="${on?'on':''}" style="animation-delay:${(x+y)*14}ms"></i>`}).join('');
-       $('#qrsim',pair).onclick=()=>{qr.classList.add('scn');setTimeout(()=>{if(!pair.isConnected)return;qr.style.cssText='opacity:0;transform:scale(.85)';setTimeout(paired1,380)},1250)}};
-     const paired1=()=>{paired=1;pair.innerHTML=`<div class="devc"><span class="big4">${I('smartphone')}</span><div><b>iPhone 16 Pro</b><div class="t3">iOS 26 · emparejado ahora · 82 %<span class="bat" style="--b:82"></span></div><div class="acts"><button class="btn line" id="ptest">${I('bell','s')}Mandar una prueba</button><button class="btn line" id="punp">Desemparejar</button></div></div></div>`;icons(pair);feed();
-       $('#ptest',pair).onclick=()=>{clearTimeout(ft);push()};$('#punp',pair).onclick=unp};
-     unp();
-     const CX=[['12 ms','Directo por tu wifi. Fuera de casa no conecta.'],['70 ms','Pasa por un relé que solo ve datos cifrados. Funciona desde cualquier sitio.'],['18 ms','Usa tu red de Tailscale. Rápido y privado desde cualquier sitio.']];
-     const cx=i=>{$('#mlat',S).textContent=CX[i][0];const c=$('#mcx',S);c.textContent=CX[i][1];c.style.animation='none';void c.offsetWidth;c.style.animation=''};cx(0);segWire($('#mcon',S),cx)}
+   const stg=$('#mstage',S);if(stg){const pscr=$('#pscr',S),pcn=$('#pcn',S);let step=-1,fi=0,ft=0;const CODE='482913';
+     const feat=k=>!$(`.mft[data-f="${k}"]`,S)?.classList.contains('off');
+     const steps=k=>{step=k;$$('#mstp span',S).forEach(x=>{const j=+x.dataset.k;x.classList.toggle('on',j===k);x.classList.toggle('dn',j<k||k===2);x.querySelector('i').textContent=j<k||k===2?'✓':j+1})};
+     const show=h=>{stg.innerHTML=`<div class="mst">${h}</div>`;icons(stg)};
+     const cam=()=>{pcn.innerHTML='sin emparejar';pscr.innerHTML=`<div class="pcam"><div class="vf"><div class="mq">${Array.from({length:81},(_,k)=>`<i class="${rnd(k+3)>.5?'on':''}"></i>`).join('')}</div><i class="ln"></i></div><span>Apunta al código de tu ordenador</span></div>`};
+     const FEED=[['ap','mini','Ana entregó checkout/pay.ts','4 archivos · evidencia coincide',['Aprobar','Ver']],['qa','tensor','Kai te espera','¿Stripe o Redsys?',['Stripe','Redsys']],['call','opus','El jefe te llama','Ana terminó; ¿lo revisamos?',['Contestar']],['live','sol','Sala Android','grabando la prueba en el emulador',['Ver en vivo']],['ap','qwen','Leo terminó el blog','2 capturas',['Aprobar','Ver']]];
+     const push=()=>{if(g!==GEN||!pscr.isConnected||step!==2)return;let it,n=0;do{it=FEED[fi++%FEED.length];n++}while(!feat(it[0])&&n<6);if(!feat(it[0])){pscr.innerHTML='<div class="pcam"><span>Nada que mostrar: lo has apagado todo</span></div>';return}
+       $('.pcam',pscr)?.remove();const [,c,t,d,a]=it,el=document.createElement('div');el.className='pcard';el.innerHTML=`<div class="pt2">${MZ(c,'idle','',1)}<b>${t}</b></div><div class="t3">${d}</div><div class="pb">${a.map(x=>`<span>${x}</span>`).join('')}</div><div class="dn2">${I('check','s')}${a[0]==='Contestar'?'En llamada…':a[0]==='Ver en vivo'?'Abriendo la sala…':'Hecho: '+a[0]}</div>`;
+       pscr.prepend(el);icons(el);const cs=$$('.pcard',pscr);if(cs.length>3)cs[cs.length-1].remove();
+       setTimeout(()=>{if(!el.isConnected)return;$('.pb span',el).classList.add('tap');setTimeout(()=>el.classList.add('done'),420)},1400);ft=setTimeout(push,2800)};
+     const s1=()=>{clearTimeout(ft);steps(0);cam();show(`<h4>Escanea con la app</h4><p class="lead">Abre Singular en el móvil y apunta a este código. Tu equipo sigue siendo el servidor: el móvil solo se asoma.</p><div class="row3"><div class="qr" id="qr"></div><div class="psteps" style="gap:14px"><div class="stores" style="display:flex;gap:6px"><span>${LG('os-apple')}App Store</span><span>${LG('os-android')}Google Play</span></div><button class="btn solid" id="qrsim">${I('scan-line','s')}Simular escaneo</button><button class="lnk" id="nocam">¿Sin cámara? Usa solo el código</button></div></div>`);
+       const qr=$('#qr',stg),seed=Math.random()*99;qr.innerHTML=Array.from({length:625},(_,i)=>{const x=i%25,y=i/25|0,f=(a,b)=>x>=a&&x<a+7&&y>=b&&y<b+7,fin=f(0,0)||f(18,0)||f(0,18);let on;if(fin){const cx=x<7?x:x-18,cy=y<7?y:y-18;on=cx===0||cx===6||cy===0||cy===6||(cx>=2&&cx<=4&&cy>=2&&cy<=4)}else on=rnd(i+seed)>.52;return `<i class="${on?'on':''}" style="animation-delay:${(x+y)*14}ms"></i>`}).join('');
+       $('#qrsim',stg).onclick=()=>{qr.classList.add('scn');setTimeout(()=>{if(qr.isConnected)s2()},1250)};$('#nocam',stg).onclick=s2};
+     const s2=()=>{steps(1);pcn.innerHTML='verificando';pscr.innerHTML=`<div class="pcode2"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="18"/><circle class="fg" cx="20" cy="20" r="18"/></svg><span>Escribe este código en tu ordenador</span><div class="big">${[...CODE].map((c,k)=>`<span style="--k:${k}">${c}</span>`).join('').replace(/(<span style="--k:2">.<\/span>)/,'$1&nbsp;')}</div><span class="t3" style="font-size:10.5px">Si no coincide, no lo escribas.</span></div>`;
+       show(`<h4>Escribe el código del móvil</h4><p class="lead">Así sabemos que el móvil que escaneó es el tuyo y no otro en la misma red.</p><div class="otp" id="otp">${[0,1,2,3,4,5].map(k=>`<i style="--k:${k}"></i>`).join('')}<input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Código de 6 cifras"></div><div class="acts" style="margin-top:0"><button class="btn line" id="ofill">${I('wand-sparkles','s')}Escríbelo por mí</button><button class="btn line" id="obad">Probar uno erróneo</button><button class="lnk" id="oback">Volver</button></div>`);
+       const box=$('#otp',stg),inp=$('input',box),cells=$$('i',box);let busy=0;
+       const paint=()=>{const v=inp.value;cells.forEach((c,k)=>{c.textContent=v[k]||'';c.classList.toggle('cur',k===Math.min(v.length,5)&&document.activeElement===inp&&v.length<6)})};
+       const scr=(fin,done)=>{const A='ABCDEFGHJKLMNPRSTUVXYZ0123456789';let t=0;const iv=setInterval(()=>{t++;cells.forEach((c,k)=>{c.textContent=t>6+k*2?fin[k]:A[Math.random()*A.length|0]});if(t>6+5*2+1){clearInterval(iv);done&&done()}},45)};
+       const check=()=>{if(inp.value.length<6||busy)return;busy=1;inp.blur();cells.forEach(c=>c.classList.remove('cur'));box.classList.add('m');const ok=inp.value===CODE;
+         setTimeout(()=>{box.classList.add(ok?'ok':'bad');scr(ok?'VÁLIDO':'ERROR ',()=>setTimeout(()=>{if(!box.isConnected)return;if(ok)s3();else{box.classList.remove('m','bad');inp.value='';paint();busy=0;inp.focus()}},ok?700:1100))},380)};
+       inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,6);paint();check()};inp.onfocus=inp.onblur=paint;box.onclick=()=>inp.focus();
+       const type=c=>{if(busy)return;inp.value='';paint();[...c].forEach((d,k)=>setTimeout(()=>{if(!inp.isConnected)return;inp.value+=d;paint();if(k===5)check()},260*(k+1)))};
+       $('#ofill',stg).onclick=()=>type(CODE);$('#obad',stg).onclick=()=>type('481927');$('#oback',stg).onclick=s1;setTimeout(()=>inp.isConnected&&inp.focus(),400)};
+     const s3=()=>{steps(2);pcn.innerHTML='<i></i>ESCRITORIO-PC';pscr.innerHTML='';fi=0;push();
+       show(`<div class="devc2"><div class="dh"><span class="big4">${I('smartphone')}</span><div><b>iPhone 16 Pro</b><div class="t3">iOS 26 · emparejado ahora</div></div></div><div class="dstat">${[['BATERÍA','82 %'],['LATENCIA','12 ms'],['CIFRADO','extremo a extremo'],['AVISOS HOY','0']].map(([a,b],k)=>`<div style="animation-delay:${k*70}ms"><span class="m">${a}</span><b id="${k===3?'pnum':''}">${b}</b></div>`).join('')}</div><div class="acts" style="margin-top:0"><button class="btn line" id="ptest">${I('bell','s')}Mandar una prueba</button><button class="btn line" id="pcall">${I('phone','s')}Llamar al móvil</button><button class="btn line" id="punp">Desemparejar</button></div></div>`);
+       let nn=0;const bump=()=>{const p=$('#pnum',stg);if(p)p.textContent=++nn};
+       $('#ptest',stg).onclick=()=>{clearTimeout(ft);push();bump()};$('#pcall',stg).onclick=()=>{clearTimeout(ft);fi=2;push();bump()};$('#punp',stg).onclick=s1};
+     s1();
+     $$('.mft',S).forEach(f=>{const t=$('.tgl',f);f.onclick=e=>{if(e.target!==t)t.click()};t.addEventListener('click',()=>f.classList.toggle('off',!t.classList.contains('on')))});
+     const mp=$('#mpath',S),CX=[['wifi','Router de casa','12 ms','Directo por tu wifi. Fuera de casa no conecta.',0],['shield','Relé cifrado','70 ms','Pasa por un relé que solo ve datos cifrados. Funciona desde cualquier sitio.',1],['git-branch','Red Tailscale','18 ms','Tu propia red privada entre tus dispositivos. Rápido y desde cualquier sitio.',1]];
+     const cx=i=>{const [ic,n,ms,d,lk]=CX[i];mp.innerHTML=`<div class="nd"><span class="pt">${I('smartphone','s')}</span>Móvil</div><div class="wire ${lk?'lock':''}"><i></i><i></i><span>${ms}</span></div><div class="nd mid"><span class="pt">${I(ic,'s')}</span>${n}</div><div class="wire ${lk?'lock':''} rev"><i></i><i></i></div><div class="nd"><span class="pt">${I('monitor','s')}</span>Tu equipo</div>`;
+       $$('.wire',mp).forEach(w=>w.style.setProperty('--ww',w.clientWidth+'px'));const c=$('#mcx',S);c.textContent=d;c.style.animation='none';void c.offsetWidth;c.style.animation=''};
+     cx(0);segWire($('#mcon',S),cx)}
    /* Acerca de */
    const av=$('#aver',S);if(av){const T='versión 0.1 · F0.5 · todo corre en tu equipo';let k=0;(function ty(){if(g!==GEN||!av.isConnected)return;av.textContent=T.slice(0,k);if(k++<T.length)setTimeout(ty,RM?0:22)})();
      const lg=$('.lg3',S);lg.onclick=()=>{lg.style.display='none';void lg.offsetWidth;lg.style.display=''};
