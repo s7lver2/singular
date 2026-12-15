@@ -6,18 +6,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 /* Wireframe: solo estructura. Estética real en F0.3. B/N puro. */
+:root{ /* Negro y blanco: oscuro por defecto */
+  --outer:#000; --bg:#0b0b0b; --ink:#ececec; --mute:#8a8a8a; --faint:#4a4a4a; --line:#262626; --soft:#151515; --soft2:#1f1f1f;
+}
+[data-theme=light]{ /* claro: blanco roto, nunca #fff puro */
+  --outer:#dcdbd8; --bg:#f2f1ee; --ink:#141414; --mute:#76746f; --faint:#b9b7b2; --line:#d8d6d1; --soft:#e9e8e4; --soft2:#e0dfdb;
+}
 :root{
-  --bg:#fff; --ink:#111; --mute:#777; --faint:#bbb; --line:#d9d9d9; --soft:#f4f4f4; --soft2:#ebebeb;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font:13px/1.45 var(--sans);color:var(--ink);background:#e9e9e9;display:flex;flex-direction:column}
+body{font:13px/1.45 var(--sans);color:var(--ink);background:var(--outer);display:flex;flex-direction:column}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.02em}
 .mute{color:var(--mute)}
-.ann{font-family:var(--mono);font-size:10px;color:#fff;background:#111;padding:1px 5px;border-radius:3px;white-space:nowrap}
+.ann{font-family:var(--mono);font-size:10px;color:var(--bg);background:var(--ink);padding:1px 5px;border-radius:3px;white-space:nowrap}
 
 /* Barra de navegación del mockup (no es parte de la app) */
 .demo{display:flex;gap:4px;align-items:center;padding:8px 12px;background:#111;color:#fff;flex-wrap:wrap}
@@ -27,7 +32,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .demo label{margin-left:auto;font-family:var(--mono);font-size:11px;opacity:.8;display:flex;gap:6px;align-items:center}
 
 /* Ventana */
-.win{flex:1;margin:14px;background:var(--bg);border:1px solid #cfcfcf;border-radius:10px;display:grid;
+.win{flex:1;margin:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;display:grid;
   grid-template-columns:248px 1fr;grid-template-rows:38px 1fr;overflow:hidden;min-height:0}
 .win.nosb{grid-template-columns:0 1fr}
 .top{grid-column:1/3;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid var(--line)}
@@ -36,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top .sp{flex:1}
 .pill{border:1px solid var(--line);border-radius:6px;padding:3px 8px;display:inline-flex;gap:6px;align-items:center}
 .queue{position:relative}
-.queue .n{font-family:var(--mono);font-size:10px;background:#111;color:#fff;border-radius:8px;padding:0 5px}
+.queue .n{font-family:var(--mono);font-size:10px;background:var(--ink);color:var(--bg);border-radius:8px;padding:0 5px}
 
 /* Sidebar */
 .side{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}
@@ -75,7 +80,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card .h{display:flex;justify-content:space-between;margin-bottom:6px}
 .btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .b{border:1px solid var(--ink);border-radius:6px;padding:4px 10px}
-.b.p{background:var(--ink);color:#fff}
+.b.p{background:var(--ink);color:var(--bg)}
 .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin-top:6px}
 .opt:first-of-type{border-color:var(--ink)}
 .plan{border:1px solid var(--line);border-radius:8px;max-width:640px;padding:8px 12px}
@@ -89,8 +94,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .comp .in{color:var(--mute);min-height:38px}
 .comp .bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .comp .bar .sp{flex:1}
-.send{width:28px;height:28px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center}
-.slash{position:absolute;bottom:100%;left:0;margin-bottom:6px;width:320px;background:#fff;border:1px solid var(--ink);border-radius:8px;padding:4px;box-shadow:0 6px 24px #0002}
+.send{width:28px;height:28px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.slash{position:absolute;bottom:100%;left:0;margin-bottom:6px;width:320px;background:var(--bg);border:1px solid var(--ink);border-radius:8px;padding:4px;box-shadow:0 6px 24px #0002}
 .slash div{display:flex;justify-content:space-between;padding:5px 8px;border-radius:5px}
 .slash div:first-child{background:var(--soft2)}
 
@@ -124,7 +129,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tile .h{display:flex;justify-content:space-between;font-weight:600}
 
 /* Popover de la cola */
-.pop{position:absolute;top:30px;right:0;width:380px;background:#fff;border:1px solid var(--ink);border-radius:10px;box-shadow:0 10px 30px #0003;z-index:5;display:none}
+.pop{position:absolute;top:30px;right:0;width:380px;background:var(--bg);border:1px solid var(--ink);border-radius:10px;box-shadow:0 10px 30px #0003;z-index:5;display:none}
 .pop.on{display:block}
 .pop .it{padding:9px 12px;border-top:1px solid var(--line)}
 .pop .it:first-of-type{border-top:0}
@@ -133,12 +138,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* Oficina (placeholder) y sala */
 .iso{position:absolute;inset:0;display:grid;place-items:center}
 .desk{position:absolute;inset:12px 12px 64px;border:1px solid var(--ink);border-radius:6px;background:var(--soft);overflow:hidden}
-.desk .win2{position:absolute;border:1px solid var(--ink);background:#fff;border-radius:4px}
+.desk .win2{position:absolute;border:1px solid var(--ink);background:var(--bg);border-radius:4px}
 .cur{position:absolute;display:flex;gap:4px;align-items:flex-start;font-family:var(--mono);font-size:10px}
 .cur svg{width:14px;height:18px}
-.cur span{background:#111;color:#fff;padding:0 4px;border-radius:2px;margin-top:10px}
-.cur.b span{background:#fff;color:#111;border:1px solid #111}
-.cur.c span{background:#fff;color:#111;border:1px dashed #111}
+.cur span{background:var(--ink);color:var(--bg);padding:0 4px;border-radius:2px;margin-top:10px}
+.cur.b span{background:var(--bg);color:var(--ink);border:1px solid var(--ink)}
+.cur.c span{background:var(--bg);color:var(--ink);border:1px dashed var(--ink)}
 .sbar{position:absolute;left:12px;right:12px;bottom:12px;height:42px;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;gap:8px;padding:0 10px}
 .diff{font-family:var(--mono);font-size:11px;padding:10px 12px}
 .diff div{padding:0 6px;white-space:pre}
@@ -147,7 +152,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ev{margin:10px 12px;border:1px solid var(--line);border-radius:8px}
 .ev div{display:flex;justify-content:space-between;padding:5px 10px;border-top:1px solid var(--line)}
 .ev div:first-child{border-top:0}
-.notes{position:fixed;right:20px;bottom:20px;width:300px;background:#111;color:#fff;border-radius:8px;padding:12px 14px;font-size:12px;z-index:9}
+.notes{position:fixed;right:20px;bottom:20px;width:300px;background:#111;color:#fff;border:1px solid #444;border-radius:8px;padding:12px 14px;font-size:12px;z-index:9}
 .notes h4{font-family:var(--mono);font-size:10px;font-weight:400;opacity:.6;text-transform:uppercase;margin-bottom:6px}
 .notes li{margin-left:14px;margin-top:4px}
 body:not(.shownotes) .notes,body:not(.shownotes) .ann{display:none}
@@ -162,6 +167,7 @@ body:not(.shownotes) .notes,body:not(.shownotes) .ann{display:none}
   <button data-s="sala">3 Sala en vivo</button>
   <button data-s="bandeja">4 Bandeja</button>
   <button data-s="espera">5 Te esperan</button>
+  <button id="theme">tema: oscuro</button>
   <label><input type="checkbox" id="tn" checked> notas</label>
 </div>
 
@@ -317,22 +323,22 @@ const MSGS={
 
 const PB={
  Oficina:`<div class="iso"><svg viewBox="0 0 400 300" width="92%" style="max-width:520px">
-   <g fill="none" stroke="#111" stroke-width="1">
+   <g fill="none" style="stroke:var(--ink)" stroke-width="1">
     <path d="M200 30 L370 120 L200 210 L30 120 Z"/>
-    <path d="M200 30 L200 210 M115 75 L285 165 M285 75 L115 165" stroke="#bbb"/>
+    <path d="M200 30 L200 210 M115 75 L285 165 M285 75 L115 165" style="stroke:var(--faint)"/>
    </g>
-   <g font-family="monospace" font-size="9" fill="#111" text-anchor="middle">
+   <g font-family="monospace" font-size="9" style="fill:var(--ink)" text-anchor="middle">
     <text x="200" y="75">♛ jefe</text><text x="285" y="122">programación</text><text x="115" y="122">navegador</text>
     <text x="200" y="168">laboratorio</text><text x="200" y="232">paquetería ▢→</text></g>
-   <g fill="#111"><rect x="280" y="128" width="8" height="8"/><rect x="110" y="128" width="8" height="8" fill="none" stroke="#111" stroke-dasharray="2"/><rect x="196" y="174" width="8" height="8"/><rect x="196" y="81" width="8" height="8"/></g>
+   <g style="fill:var(--ink)"><rect x="280" y="128" width="8" height="8"/><rect x="110" y="128" width="8" height="8" fill="none" style="stroke:var(--ink)" stroke-dasharray="2"/><rect x="196" y="174" width="8" height="8"/><rect x="196" y="81" width="8" height="8"/></g>
   </svg></div>
   <div class="ph" style="inset:auto 10px 10px 10px;height:34px">Oficina 3D vóxel (F0.6). Doble clic en una sala = abrirla · arrastrar empleado = reasignar</div>`,
  Salas:`<div class="desk">
-   <div class="win2" style="left:8%;top:8%;width:62%;height:62%"><div class="mono" style="padding:4px 8px;border-bottom:1px solid #111">localhost:3000/checkout</div></div>
-   <div class="win2" style="left:52%;top:46%;width:42%;height:44%"><div class="mono" style="padding:4px 8px;border-bottom:1px solid #111">terminal</div><div class="mono mute" style="padding:6px 8px">$ npm run dev</div></div>
-   <div class="cur" style="left:30%;top:34%"><svg viewBox="0 0 14 18"><path d="M1 1 L1 15 L5 11 L8 17 L10 16 L7 10 L13 10 Z" fill="#111"/></svg><span>Kai</span></div>
-   <div class="cur b" style="left:66%;top:66%"><svg viewBox="0 0 14 18"><path d="M1 1 L1 15 L5 11 L8 17 L10 16 L7 10 L13 10 Z" fill="#fff" stroke="#111"/></svg><span>Ana</span></div>
-   <div class="cur c" style="left:20%;top:70%"><svg viewBox="0 0 14 18"><path d="M1 1 L1 15 L5 11 L8 17 L10 16 L7 10 L13 10 Z" fill="#fff" stroke="#111" stroke-dasharray="2"/></svg><span>tú</span></div>
+   <div class="win2" style="left:8%;top:8%;width:62%;height:62%"><div class="mono" style="padding:4px 8px;border-bottom:1px solid var(--ink)">localhost:3000/checkout</div></div>
+   <div class="win2" style="left:52%;top:46%;width:42%;height:44%"><div class="mono" style="padding:4px 8px;border-bottom:1px solid var(--ink)">terminal</div><div class="mono mute" style="padding:6px 8px">$ npm run dev</div></div>
+   <div class="cur" style="left:30%;top:34%"><svg viewBox="0 0 14 18"><path d="M1 1 L1 15 L5 11 L8 17 L10 16 L7 10 L13 10 Z" style="fill:var(--ink)"/></svg><span>Kai</span></div>
+   <div class="cur b" style="left:66%;top:66%"><svg viewBox="0 0 14 18"><path d="M1 1 L1 15 L5 11 L8 17 L10 16 L7 10 L13 10 Z" style="fill:var(--bg);stroke:var(--ink)"/></svg><span>Ana</span></div>
+   <div class="cur c" style="left:20%;top:70%"><svg viewBox="0 0 14 18"><path d="M1 1 L1 15 L5 11 L8 17 L10 16 L7 10 L13 10 Z" style="fill:var(--bg);stroke:var(--ink)" stroke-dasharray="2"/></svg><span>tú</span></div>
   </div>
   <div class="sbar"><b>Sala navegador</b><span class="mono mute">Debian · red: lista blanca · 2 dentro</span><span style="flex:1"></span><button class="b p">Tomar el control</button><button class="b">Snapshot</button><button class="b">exec</button></div>`,
  Bandeja:`<div style="padding:10px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between"><b>Pago en un paso · Ana</b><span class="mono mute">v1 · 3 archivos · +86 −41</span></div>
@@ -373,7 +379,7 @@ function render(name){
   const area=$('#area');
   area.innerHTML=$(s.home?'#t-inicio':'#t-conv').innerHTML;
   if(s.home){
-    const h=$('#heat');let x='';for(let i=0;i<7*40;i++){const v=Math.max(0,Math.sin(i*.37)+Math.sin(i*.11)-.3);x+=`<i style="background:rgba(17,17,17,${Math.min(1,v*.6).toFixed(2)})"></i>`}h.innerHTML=x;return;
+    const h=$('#heat');let x='';for(let i=0;i<7*40;i++){const v=Math.max(0,Math.sin(i*.37)+Math.sin(i*.11)-.3);x+=`<i style="background:color-mix(in srgb,var(--ink) ${Math.round(Math.min(1,v*.6)*100)}%,transparent)"></i>`}h.innerHTML=x;return;
   }
   $('#msgs').innerHTML=MSGS[s.msgs];
   $('#slash').hidden=!s.slash; if(s.slash)$('#cin').innerHTML='/';
@@ -391,6 +397,7 @@ document.querySelectorAll('.demo button').forEach(b=>b.onclick=()=>{location.has
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.dataset.go}});
 $('#qbtn').onclick=()=>$('#pop').classList.toggle('on');
 $('#tsb').onclick=()=>$('#win').classList.toggle('nosb');
+$('#theme').onclick=e=>{const l=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=l?'light':'';e.target.textContent='tema: '+(l?'claro':'oscuro')};
 $('#tn').onchange=e=>document.body.classList.toggle('shownotes',e.target.checked);
 addEventListener('hashchange',()=>render(location.hash.slice(1)));
 render(location.hash.slice(1)||'chat');

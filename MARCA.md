@@ -22,7 +22,8 @@ Estado: **F0.1 cerrada** (2026-12-15). Referencias visuales en `docs/REF.md` + `
   efecto de dictado (`648`), arte `selah.jpg`, https://dotmatrix.zzzzshawn.cloud/.
 
 ## Color (decidido 2026-12-15)
-- **Blanco y negro puro.** Sin color de acento, tampoco para estados.
+- **Negro y blanco** (en ese orden): el tema **oscuro es el principal**. Sin color de acento, tampoco para estados.
+- Tema claro opcional con **blanco roto** (p. ej. `#f2f1ee`), nunca `#fff` puro de fondo: en grandes superficies se ve demasiado puro.
 - Los estados (éxito, error, aviso, activo) se expresan con **forma, patrón y movimiento**: relleno invertido,
   trama/dither, tachado, contorno discontinuo, parpadeo de celda, icono/glifo y texto explícito (`PASSED` / `FAILED`).
 - Las referencias con color (557, 625, 648, 655, 608) se toman solo por su forma y movimiento.
