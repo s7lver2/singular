@@ -154,7 +154,7 @@ kbd{font-family:var(--mono);font-size:10px;font-weight:300;color:var(--text-3);p
 .li .m{margin-left:auto}
 .team{background:var(--panel);border-radius:var(--r2);padding:6px}
 .team .h{display:flex;justify-content:space-between;padding:4px 8px 6px}
-.row{display:grid;grid-template-columns:14px 52px 1fr 54px auto;gap:10px;align-items:center;padding:7px 8px;border-radius:var(--r1);transition:background var(--t1)}
+.row{display:grid;grid-template-columns:14px 22px 44px 1fr 54px auto;gap:10px;align-items:center;padding:7px 8px;border-radius:var(--r1);transition:background var(--t1)}
 .row:hover{background:var(--hover)}
 .row b{font-weight:500}
 .row .d{color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -449,6 +449,48 @@ kbd{font-family:var(--mono);font-size:10px;font-weight:300;color:var(--text-3);p
 .lfoot span{display:inline-flex;gap:6px;align-items:center}
 .lnone{padding:28px 16px;text-align:center;color:var(--text-3)}
 
+/* Mascotas (las de Claudussy, en escala de grises) */
+.masc{display:inline-grid;place-items:center;width:22px;height:22px;flex:none}
+.masc svg{width:100%;height:100%;filter:grayscale(1) contrast(1.05);overflow:visible}
+.masc.lg{width:44px;height:44px}.masc.sm{width:18px;height:18px}
+.av.mz{background:none;width:24px;height:24px}
+/* Selector de modelo, esfuerzo y modo rápido */
+.mdl .eff{color:var(--text-3)}
+.mmenu{position:absolute;right:0;bottom:calc(100% + 8px);width:520px;display:grid;grid-template-columns:1fr 200px;background:var(--raised);border-radius:var(--r2);box-shadow:var(--shadow),0 0 0 1px var(--line-2);z-index:20;opacity:0;transform:translateY(6px) scale(.98);transform-origin:bottom right;pointer-events:none;transition:opacity var(--t1),transform var(--t2) var(--eo)}
+.mmenu.on{opacity:1;transform:none;pointer-events:auto}
+.home .mmenu{bottom:auto;top:calc(100% + 8px);transform:translateY(-6px) scale(.98);transform-origin:top right}.home .mmenu.on{transform:none}
+.mlist{padding:6px;max-height:330px;overflow:auto}
+.mlist .g{display:block;padding:8px 8px 4px}
+.mo{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:6px 8px;border-radius:var(--r1);color:var(--text-2);transition:background var(--t1),color var(--t1)}
+.mo:hover{background:var(--hover);color:var(--text)}
+.mo.on{color:var(--text)}
+.mo .ok{opacity:0;transition:opacity var(--t1)}.mo.on .ok{opacity:1}
+.mo small{display:block;color:var(--text-3);font-size:11.5px}
+.mside{padding:14px;box-shadow:inset 1px 0 0 var(--line);display:flex;flex-direction:column;gap:14px}
+.mside .seg{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+.mside .seg button{justify-content:center;padding:0;font-size:12px}
+.effm{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.effm i{width:3px;background:var(--text-4);border-radius:1px;transition:background var(--t2)}
+.effm i:nth-child(1){height:4px}.effm i:nth-child(2){height:7px}.effm i:nth-child(3){height:10px}.effm i:nth-child(4){height:12px}
+.effm i.on{background:var(--text)}
+.fastrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+/* Dictado: borde inferior vivo de puntos (referencia 648) */
+.vband{position:absolute;left:14px;right:14px;bottom:3px;height:16px;pointer-events:none;opacity:0;transition:opacity .4s;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.box.rec .vband{opacity:1}
+.box.rec{box-shadow:0 0 0 1px var(--line-2),0 10px 40px oklch(0 0 0/.25)}
+.box.rec .vmic{background:var(--text);color:var(--inv)}
+.vstate{position:absolute;left:16px;top:12px;color:var(--text-2);display:none;align-items:center;gap:8px}
+.box.rec .vstate{display:inline-flex}.box.rec .ph{opacity:0}
+/* Mapa de actividad tipo GitHub, animado */
+.heatwrap{display:grid;grid-template-columns:22px auto;gap:6px 8px;align-items:start}
+.hmon{grid-column:2;position:relative;height:14px}
+.hmon span{position:absolute;top:0}
+.hdays{display:grid;grid-template-rows:repeat(7,13px);gap:3px;font-size:9px}
+.heat{grid-template-rows:repeat(7,13px)!important;grid-auto-columns:13px!important}
+.heat i.set{animation:none;opacity:var(--o);transform:none;transition:transform .35s var(--eo),opacity .35s}
+.heat i.set.sw{transform:scale(1.35);opacity:1}
+.heat i.set.today{animation:ping 2.2s var(--eo) infinite;opacity:1}
+
 /* Notas */
 .notes{position:fixed;right:16px;bottom:64px;width:290px;background:#0b0b0c;color:#d5d5d8;border-radius:10px;padding:12px 14px;font-size:12px;z-index:45;box-shadow:0 0 0 1px #2a2a2e,0 10px 30px #0008;transition:opacity var(--t2),transform var(--t2) var(--eo)}
 .notes h4{font-family:var(--mono);font-size:10px;font-weight:300;opacity:.5;margin-bottom:6px;letter-spacing:.06em}
@@ -536,6 +578,7 @@ body:not(.shownotes) .notes{opacity:0;transform:translateY(8px);pointer-events:n
 <div class="tip" id="tip"></div><div class="ctip" id="ctip"></div>
 <aside class="notes" id="notes"></aside>
 
+<script src="vendor/crew/crew.js"></script><script src="vendor/crew/clips.js"></script><script src="vendor/crew/characters.js"></script><script src="vendor/crew/render.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -549,14 +592,17 @@ function buildLogo(){$('#logo').innerHTML=LOGO('build')}
 $('#mark').onclick=buildLogo;
 
 const ARROW='<svg viewBox="0 0 13 17"><path d="M1 1v14l4-4 3 6 2-1-3-6h5z" style="fill:var(--F);stroke:var(--text);stroke-width:1"/></svg>';
-const AV=(n,boss)=>boss?`<span class="av boss">${LOGO()}</span>`:`<span class="av">${n.slice(0,2)}</span>`;
+const MASC={Jefe:'opus',Ana:'mini',Kai:'tensor',Leo:'qwen','tmp-3':'tensor','tmp-2':'mini'};
+const MST={Jefe:'think',Ana:'type',Kai:'idle',Leo:'sleep','tmp-3':'work','tmp-2':'idle'};
+const MZ=(id,st='idle',c='')=>`<span class="masc ${c}" data-c="${id}" data-st="${st}"></span>`;
+const AV=(n)=>MASC[n]?`<span class="av mz">${MZ(MASC[n],MST[n])}</span>`:`<span class="av">${n.slice(0,2)}</span>`;
 const meter=(n=8)=>`<span class="meter">${'<i></i>'.repeat(n)}</span>`;
 
 /* ---------- Contenido ---------- */
 const MSGS={
 base:`
  <div class="you">Rediseña el checkout para que pagar sea un solo paso. Usa la guía de estilo de docs/.</div>
- <div><div class="who-h">${AV('',1)}<b>Jefe</b><span class="m">Kimi K3.1 Pro</span></div>
+ <div><div class="who-h">${AV('Jefe')}<b>Jefe</b><span class="m">Kimi K3.1 Pro</span></div>
   <div>Lo divido en tres frentes: Ana se encarga del flujo de pago, Kai revisa la interfaz en el navegador y un desechable corre los tests.</div></div>
  <div class="plan"><div class="h"><span class="m">PLAN · 2 DE 5</span><span class="prog"><i style="width:40%"></i></span></div>
   <div class="li d"><i class="st ok"></i><span>Leer la guía de estilo y el checkout actual</span></div>
@@ -565,9 +611,9 @@ base:`
   <div class="li"><i class="st"></i><span>Revisar la interfaz en el navegador</span><span class="m">Kai</span></div>
   <div class="li"><i class="st"></i><span>Tests y entrega</span></div></div>
  <div class="team"><div class="h"><span class="m">EQUIPO · 3 TRABAJANDO</span><button class="m" data-go="empleados">ver todo</button></div>
-  <div class="row"><i class="st run"></i><b>Ana</b><span class="d">editando checkout/pay.ts <span class="t3">· programación</span></span>${meter()}<span class="m">4 min</span></div>
-  <div class="row"><i class="st ask"></i><b>Kai</b><span class="d" style="color:var(--text)">espera tu respuesta <span class="t3">· navegador</span></span>${meter()}<span data-ic="flag"></span></div>
-  <div class="row"><i class="st run"></i><b>tmp-3</b><span class="d">npm test checkout <span class="t3">· laboratorio</span></span>${meter()}<span class="m">40 s</span></div></div>`,
+  <div class="row"><i class="st run"></i>${AV('Ana')}<b>Ana</b><span class="d">editando checkout/pay.ts <span class="t3">· programación</span></span>${meter()}<span class="m">4 min</span></div>
+  <div class="row"><i class="st ask"></i>${AV('Kai')}<b>Kai</b><span class="d" style="color:var(--text)">espera tu respuesta <span class="t3">· navegador</span></span>${meter()}<span data-ic="flag"></span></div>
+  <div class="row"><i class="st run"></i>${AV('tmp-3')}<b>tmp-3</b><span class="d">npm test checkout <span class="t3">· laboratorio</span></span>${meter()}<span class="m">40 s</span></div></div>`,
 espera:`
  <div class="decide"><div class="h"><b>${I('hand','s')}Kai pregunta</b><span class="m">navegador · bloqueado</span></div>
   <div class="t2">¿Qué pasarela de pago usamos?</div>
@@ -580,7 +626,7 @@ espera:`
 vacio:`<div class="empty"><div class="dm big glyph" id="glyph"></div><span class="m">BLOG · CHAT NUEVO</span><h2>¿Qué hacemos en blog?</h2><div class="t2">El jefe conoce el repo y a tu equipo: Leo (documentación) y Ana (programación). Pídele algo y él lo reparte.</div>
  <div class="sugg stg"><button style="--i:1">${I('log-in')}Arregla el login que falla en móvil${I('arrow-right','go')}</button><button style="--i:2">${I('book-open')}Escribe la newsletter de esta semana${I('arrow-right','go')}</button><button style="--i:3">${I('package')}Revisa qué dependencias están obsoletas${I('arrow-right','go')}</button></div></div>`,
 cargando:`<div class="you">Migra la base de datos a Postgres.</div>
- <div><div class="who-h">${AV('',1)}<b>Jefe</b><span class="m">3 s</span></div>
+ <div><div class="who-h">${AV('Jefe')}<b>Jefe</b><span class="m">3 s</span></div>
  <div class="loading"><span class="dm big glyph" id="glyph" style="width:34px;height:34px;gap:2px"></span><span class="scr" id="scr">leyendo el repo</span></div>
  <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px"><div class="sk" style="width:86%"></div><div class="sk" style="width:72%"></div><div class="sk" style="width:40%"></div></div></div>`,
 error:`<div class="you">Migra la base de datos a Postgres.</div>
@@ -624,8 +670,9 @@ function isoSVG(small){
      <polygon points="${wl[0]} ${wl[1]} ${wl[1][0]},${wl[1][1]-14} ${wl[0][0]},${wl[0][1]-14}" style="fill:var(--hover);stroke:var(--line-2)"/>
      <text x="${lx}" y="${ly+16}" text-anchor="middle" font-family="Martian Mono" font-size="8" font-weight="300" style="fill:var(--text-3)">${n.toUpperCase()}</text></g>`;
     emp.forEach(([ex,ey,busy,boss],k)=>{const [px,py]=P(ex,ey);
-      e+=`<g class="emp ${busy?'':'wait'}" style="animation-delay:${-k*.7-ri*.3}s">${busy?`<rect x="${px-4}" y="${py-14}" width="8" height="12" rx="1.5" style="fill:var(--text)"/>`:`<rect x="${px-4}" y="${py-14}" width="8" height="12" rx="1.5" fill="none" stroke-dasharray="2" style="stroke:var(--text)"/>`}
-      ${boss?`<svg x="${px-6}" y="${py-30}" width="12" height="12" class="ic" style="stroke:var(--text)"><use href="#i-crown"/></svg>`:''}</g>`});
+      const who=[['Jefe'],['Ana','Leo'],['Kai'],[],['tmp-3']][ri]?.[k]||'Ana';
+      e+=`<g class="emp ${busy?'':'wait'}" style="animation-delay:${-k*.7-ri*.3}s"><svg class="masc" data-c="${MASC[who]}" data-st="${busy?'type':'idle'}" x="${px-9}" y="${py-22}" width="18" height="21" viewBox="0 -3 12 14" style="filter:grayscale(1)"></svg>
+      ${boss?`<svg x="${px-6}" y="${py-36}" width="12" height="12" class="ic" style="stroke:var(--text)"><use href="#i-crown"/></svg>`:''}</g>`});
   });
   const [a1,a2]=P(3.5,1),[b1,b2]=P(3.5,4.4),[c1,c2]=P(4,3);
   g+=`<path id="route${small?'s':''}" d="M${a1} ${a2} L${b1} ${b2} L${c1} ${c2}" fill="none" stroke-dasharray="2 4" style="stroke:var(--line-2)"/>`;
@@ -699,12 +746,51 @@ function setPane(p,g){
 function composer(box,phrases,g,still){
   const ta=$('textarea',box),ph=$('.ph',box),send=$('.send',box);
   const upd=()=>{box.classList.toggle('has',!!ta.value);send.disabled=!ta.value.trim()};ta.oninput=upd;upd();
+  modelPicker(box);voice(box,ta,upd,g);
   if(still||RM){ph.innerHTML=phrases[0];return}
   let pi=0,ci=0,del=false;
   (function tick(){if(g!==GEN)return;const p=phrases[pi];
     if(!del){ci++;if(ci>p.length){del=true;return setTimeout(tick,1800)}}
     else{ci-=2;if(ci<=0){ci=0;del=false;pi=(pi+1)%phrases.length;return setTimeout(tick,350)}}
     ph.innerHTML=p.slice(0,ci)+'<span class="car"></span>';setTimeout(tick,del?18:42+Math.random()*40)})();
+}
+
+
+/* ---------- Selector de modelo, esfuerzo y modo rápido ---------- */
+const MODELS=[['Moonshot',[['Kimi K3.1 Pro','lila','barato y fijo · jefe por defecto']]],['MiniMax',[['MiniMax M4','mini','1 M de contexto'],['MiniMax M4 Lite','mini','muy barato']]],['NVIDIA NIM',[['Nemotron 3.5 Super','tensor','gratis · visión']]],['Alibaba',[['Qwen 4','qwen','local o API']]],['Anthropic',[['Claude Sonnet 5.5','sonnet','vía tu suscripción']]]];
+const EFF=['bajo','medio','alto','máx'];
+const MSEL={m:'Kimi K3.1 Pro',c:'lila',e:2,f:false};
+function chipHTML(){return `${MZ(MSEL.c,'idle','sm')}<span>${MSEL.m}</span><span class="effm">${[0,1,2,3].map(i=>`<i class="${i<=MSEL.e?'on':''}"></i>`).join('')}</span>${MSEL.f?I('zap','s'):''}${I('chevron-down','s')}`}
+function modelPicker(box){
+  const chip=$('.mdl',box),menu=$('.mmenu',box);if(!chip)return;chip.innerHTML=chipHTML();
+  menu.innerHTML=`<div class="mlist">${MODELS.map(([p,ms])=>`<span class="g m">${p.toUpperCase()}</span>`+ms.map(([n,c,d])=>`<button class="mo ${n===MSEL.m?'on':''}" data-n="${n}" data-c="${c}">${MZ(c,'idle')}<span>${n}<small>${d}</small></span><span class="ok">${I('check','s')}</span></button>`).join('')).join('')}</div>
+   <div class="mside"><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span>Esfuerzo</span><span class="effm" id="effm">${[0,1,2,3].map(i=>`<i class="${i<=MSEL.e?'on':''}"></i>`).join('')}</span></div>
+   <div class="seg"><span class="th"></span>${EFF.map((e,i)=>`<button class="${i===MSEL.e?'on':''}">${e}</button>`).join('')}</div><div class="t3" style="font-size:12px;margin-top:8px">Más esfuerzo: piensa más antes de responder y gasta más tokens.</div></div>
+   <div class="fastrow"><div>${I('zap','s')} Modo rápido<div class="t3" style="font-size:12px">Misma calidad, más velocidad, más caro.</div></div><button class="tgl ${MSEL.f?'on':''}" aria-label="Modo rápido"></button></div></div>`;
+  const sync=()=>{chip.innerHTML=chipHTML();$$('#effm i',menu).forEach((x,i)=>x.classList.toggle('on',i<=MSEL.e))};
+  chip.onclick=e=>{e.stopPropagation();const o=menu.classList.toggle('on');if(o)requestAnimationFrame(()=>segSet($('.seg',menu),MSEL.e))};
+  menu.onclick=e=>e.stopPropagation();
+  $$('.mo',menu).forEach(b=>b.onclick=()=>{MSEL.m=b.dataset.n;MSEL.c=b.dataset.c;$$('.mo',menu).forEach(x=>x.classList.toggle('on',x===b));sync();setTimeout(()=>menu.classList.remove('on'),160)});
+  segWire($('.seg',menu),i=>{MSEL.e=i;sync()});
+  $('.tgl',menu).onclick=e=>{MSEL.f=e.currentTarget.classList.toggle('on');sync()};
+}
+document.addEventListener('click',()=>$$('.mmenu.on').forEach(m=>m.classList.remove('on')));
+
+/* ---------- Dictado ---------- */
+function voice(box,ta,upd,g){
+  const mic=$('.vmic',box),cv=$('.vband',box),st=$('.vtx',box),dm=$('.vstate .dm',box);if(!mic)return;dmBuild(dm);
+  let mode=null,t0=0;const SAY='Quiero que el checkout acepte Bizum y que el botón de pagar se vea sin hacer scroll en móvil.';
+  const ctx=cv.getContext('2d');
+  function draw(t){if(g!==GEN||!mode){ctx.clearRect(0,0,cv.width,cv.height);return}
+    const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+    ctx.fillStyle=getComputedStyle(document.body).color;const S=5,rows=3,tt=t/1000;
+    for(let x=S/2;x<w;x+=S){const amp=mode==='listen'?Math.max(0,(Math.sin(x*.05+tt*9)+Math.sin(x*.013-tt*5)+Math.sin(tt*13+x*.2)*.5)/2.5)*(0.6+0.4*Math.sin(tt*3)):(Math.sin(x*.04-tt*4)+1)/2;
+      for(let r=0;r<rows;r++){const y=h-3-r*5,rr=Math.max(0,amp*1.9-r*.5);if(rr>.2){ctx.globalAlpha=.3+.7*Math.min(1,amp);ctx.beginPath();ctx.arc(x,y,rr,0,6.283);ctx.fill()}}}
+    ctx.globalAlpha=1;requestAnimationFrame(draw)}
+  function stop(){mode=null;box.classList.remove('rec');mic.innerHTML=I('mic')}
+  mic.onclick=()=>{if(mode==='listen'){mode='think';st.textContent='Pensando…';setTimeout(()=>{if(g!==GEN)return;ta.value=SAY;upd();stop()},1300);return}
+    if(mode)return;mode='listen';t0=performance.now();box.classList.add('rec');st.textContent='Escuchando…';mic.innerHTML=I('square');ta.value='';upd();requestAnimationFrame(draw);
+    let i=0;(function typ(){if(g!==GEN||mode!=='listen')return;if(i<SAY.length){i+=1+(Math.random()*3|0);st.textContent=SAY.slice(Math.max(0,i-46),i)}setTimeout(typ,70)})()};
 }
 
 /* ---------- Matriz de puntos ---------- */
@@ -726,16 +812,20 @@ function home(g){
   field($('#fieldc'),g);
   countUp($('#tot'),12.4,1400,v=>v.toFixed(1).replace('.',','));
   const eq=$('#eq ul');let ei=0;(function rot(){setTimeout(()=>{if(g!==GEN)return;ei=(ei+1)%eq.children.length;eq.style.transform=`translateY(${-22*ei}px)`;rot()},3000)})();
-  segWire($('#rng'),i=>chart(i));chart(0);
+  chart(1,g);
 }
 function scrambleOnce(el,to){const CH='abcdefghijklmnopqrstuvwxyz';let f=0,N=22;(function fr(){el.textContent=to.split('').map((c,i)=>/\s|¿|\?/.test(c)?c:(i<f/N*to.length?c:CH[Math.random()*26|0])).join('');if(++f<=N&&!RM)setTimeout(fr,30);else el.textContent=to})()}
 function countUp(el,to,ms,f){const t0=performance.now();(function fr(t){const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,4);el.textContent=f(to*e);if(k<1&&!RM)requestAnimationFrame(fr);else el.textContent=f(to)})(t0)}
 const rnd=s=>{let x=Math.sin(s*12.9898)*43758.5453;return x-Math.floor(x)};
-function chart(mode){
+function chart(mode,g){
   const c=$('#chart');
   if(mode===0){let b='';for(let i=0;i<30;i++){const v=.15+.85*Math.max(0,(Math.sin(i*.45)+Math.sin(i*.17)+1.4)/3.4)*(.6+.4*rnd(i));const tok=Math.round(v*1100);b+=`<i class="${v<.3?'lo':''}" style="height:${(v*100).toFixed(0)}%;--d:${i*22}ms" data-t="${30-i===1?'hoy':'hace '+(30-i-1)+' d'} · ${fmt(tok)} k tokens"></i>`}c.innerHTML=`<div class="bars">${b}</div>`}
   else{let x='';const W=26;for(let col=0;col<W;col++)for(let r=0;r<7;r++){const i=col*7+r,v=Math.max(0,Math.sin(i*.37)+Math.sin(i*.11)-.2)*(.5+.5*rnd(i)),o=Math.max(.07,Math.min(1,v*.6));x+=`<i style="--o:${o.toFixed(2)};--d:${(col*14+r*24)}ms" data-t="semana ${col+1}, día ${r+1} · ${fmt(Math.round(o*900))} k tokens"></i>`}
-    c.innerHTML=`<div style="display:flex;gap:18px;align-items:flex-end"><div class="heat">${x}</div><div class="leg m">menos <i style="opacity:.1"></i><i style="opacity:.35"></i><i style="opacity:.65"></i><i></i> más</div></div>`}
+    const MES=['jul','ago','sep','oct','nov','dic'];
+    c.innerHTML=`<div style="display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap"><div class="heatwrap"><span></span><div class="hmon m">${MES.map((m,i)=>`<span style="left:${(i*4.35*16).toFixed(0)}px">${m}</span>`).join('')}</div><div class="hdays m"><span></span><span>L</span><span></span><span>X</span><span></span><span>V</span><span></span></div><div class="heat">${x}</div></div><div class="leg m">menos <i style="opacity:.1"></i><i style="opacity:.35"></i><i style="opacity:.65"></i><i></i> más</div></div>`;
+    const cells=$$('#chart .heat i');cells[cells.length-1].dataset.t='hoy · 412 k tokens';
+    setTimeout(()=>{if(g!==GEN)return;cells.forEach(c=>c.classList.add('set'));cells[cells.length-1].classList.add('today');
+      let col=0;(function sweep(){if(g!==GEN)return;for(let r=0;r<7;r++){const c=cells[col*7+r];if(c){setTimeout(()=>{c.classList.add('sw');setTimeout(()=>c.classList.remove('sw'),260)},r*40)}}col++;if(col<W)setTimeout(sweep,45);else{col=0;setTimeout(sweep,6000)}})()},1500)}
   const tip=$('#ctip');$$('#chart [data-t]').forEach(e=>{e.onmouseenter=()=>{const r=e.getBoundingClientRect();tip.textContent=e.dataset.t;tip.style.left=r.left+r.width/2+'px';tip.style.top=r.top+'px';tip.classList.add('on')};e.onmouseleave=()=>tip.classList.remove('on')});
 }
 /* Campo de puntos tramado (dither) */
@@ -777,7 +867,7 @@ const PAGES={
   const row=(e,i)=>`<div class="er ${i===1?'on':''}" data-i="${i}" style="--i:${i}">${AV(e.n,e.boss)}<span><b>${e.n}</b> <span class="sub">· ${e.r}</span></span><span style="display:flex;gap:8px;align-items:center"><span class="m">${e.m}</span><i class="st ${e.st}"></i></span></div>`;
   L.innerHTML=`<div class="grp stg"><span class="m">FIJOS · 4</span>${EMP.slice(0,4).map(row).join('')}</div><div class="grp stg"><span class="m">DESECHABLES · 2 HOY</span>${EMP.slice(4).map((e,i)=>row(e,i+4)).join('')}</div><button class="btn line">${I('plus','s')}Contratar</button>`;
   const show=i=>{const e=EMP[i];D.classList.remove('swap');void D.offsetWidth;D.classList.add('swap');
-   D.innerHTML=`<div class="hd">${AV(e.n,e.boss)}<div style="flex:1"><h2>${e.n}</h2><div class="t3">${e.r}</div></div><span class="badge">${e.kind}</span></div>
+   D.innerHTML=`<div class="hd">${MZ(MASC[e.n],MST[e.n],'lg')}<div style="flex:1"><h2>${e.n}</h2><div class="t3">${e.r}</div></div><span class="badge">${e.kind}</span></div>
    <dl class="kv"><dt>Modelo</dt><dd><button class="chip" style="margin:-5px -9px">${e.m}${I('chevron-down','s')}</button></dd><dt>Sala</dt><dd>${e.room}</dd><dt>Ahora</dt><dd style="display:flex;gap:8px;align-items:center"><i class="st ${e.st}"></i>${e.now}</dd></dl>
    <div class="stats"><div style="padding-left:0"><b>${e.tok}</b><span class="m">TOKENS HOY</span></div><div><b>${e.ok}</b><span class="m">ENTREGAS OK</span></div><div><b>${e.tasks}</b><span class="m">TAREAS</span></div></div>
    <div class="m" style="margin:18px 0 6px">ALMA · employees/${e.n.toLowerCase()}.md</div><div class="soul">${e.soul}</div>
@@ -846,7 +936,10 @@ function loop(t){
       for(let i=0;i<n;i++){const e=Math.sin((i+.5)/n*Math.PI),v=RM?.5:(Math.sin(t*.006+i*.55+l)+Math.sin(t*.0023+i*.21)+2)/4,hh=Math.max(2,e*(h-2)*a*v+2);wx.fillRect(l*seg+8+i*5,(h-hh)/2,2.2,hh)}}wx.globalAlpha=1}
   if($('#drawer').classList.contains('open'))AG.forEach((a,l)=>$$('.lane')[l]&&$$('i',$$('.lane')[l]).forEach((b,k)=>{const v=RM?.5:(Math.sin(t*.007+k*.9+l)+Math.sin(t*.003+k*.4)+2)/4;b.style.transform=`scaleY(${Math.max(.15,Math.min(1,.15+v*act(l,t)*1.2)).toFixed(2)})`}));
   $$('#area .row .meter').forEach((m,l)=>$$('i',m).forEach((b,k)=>{const v=RM?.4:(Math.sin(t*.008+k*.8+l*2)+1)/2;b.style.transform=`scaleY(${(.15+v*[.9,.15,.8][l%3]).toFixed(2)})`}));
+  if(t-lastM>90){lastM=t;$$('.masc[data-c]').forEach(el=>{const ch=Crew.chars[el.dataset.c];if(!ch)return;let A=ANIM.get(el);if(!A){A=Crew.animator(ch,{id:ch.id+Math.random()});A.set(el.dataset.st||'idle',t/1000,0);ANIM.set(el,A)}
+    const body=Crew.renderers.pixel(ch,A.pose(RM?0:t/1000));if(el.tagName==='svg')el.innerHTML=body;else el.innerHTML='<svg viewBox="0 -3 12 14">'+body+'</svg>'})}
   requestAnimationFrame(loop)}
+const ANIM=new WeakMap();let lastM=-1e9;
 requestAnimationFrame(loop);
 
 /* ---------- Lanzador ---------- */
@@ -907,11 +1000,11 @@ fetch('vendor/lucide-sprite.svg').then(r=>r.text()).then(svg=>{document.body.ins
       <div class="hello"><span class="m" id="hi">Buenas noches</span><h1 id="hq">¿Qué construimos hoy?</h1></div>
       <div>
         <div class="box" id="hbox" style="max-width:none"><span class="ph"></span><textarea id="hin" rows="2" aria-label="Escribe al jefe"></textarea>
-          <div class="cbar"><button class="chip" aria-label="Adjuntar" data-ic="paperclip"></button><button class="chip"><span data-ic="building-2"></span>tienda-web<span data-ic="chevron-down"></span></button><span class="sp"></span><button class="chip"><span data-ic="cpu"></span>Kimi K3.1 Pro</button><button class="chip" aria-label="Dictar" data-ic="mic"></button><button class="send" disabled aria-label="Enviar" data-ic="arrow-up"></button></div></div>
+          <div class="cbar"><button class="chip" aria-label="Adjuntar" data-ic="paperclip"></button><button class="chip"><span data-ic="building-2"></span>tienda-web<span data-ic="chevron-down"></span></button><span class="sp"></span><button class="chip mdl"></button><button class="chip vmic" aria-label="Dictar" data-ic="mic"></button><button class="send" disabled aria-label="Enviar" data-ic="arrow-up"></button></div><canvas class="vband"></canvas><span class="vstate"><span class="dm wave" style="width:14px;height:14px;gap:1px"></span><span class="vtx">Escuchando…</span></span><div class="mmenu"></div></div>
         <div class="starters stg"><button><span data-ic="file-diff"></span>Revisa el último commit</button><button><span data-ic="globe"></span>Prueba la web en móvil</button><button><span data-ic="users"></span>Contrata a alguien para docs</button><button><span data-ic="layout-grid"></span>Ver la oficina</button></div>
       </div>
       <section class="act">
-        <div class="hd"><b>Actividad</b><div class="seg" id="rng"><span class="th"></span><button class="on">30 días</button><button>6 meses</button></div></div>
+        <div class="hd"><b>Actividad</b><span class="m">ÚLTIMOS 6 MESES · 61 M TOKENS</span></div>
         <div class="big">
           <div class="num"><span id="tot">0</span> M<small>tokens este mes</small></div>
           <div class="eq" id="eq"><ul>
@@ -946,7 +1039,7 @@ fetch('vendor/lucide-sprite.svg').then(r=>r.text()).then(svg=>{document.body.ins
     <div class="conv">
       <div class="msgs"><div class="col" id="msgs"></div></div>
       <div class="comp"><div class="box" id="cbox"><span class="ph"></span><textarea id="cin" rows="2" aria-label="Escribe al jefe"></textarea>
-        <div class="cbar"><button class="chip" aria-label="Adjuntar" data-ic="paperclip"></button><button class="chip" aria-label="Dictar" data-ic="mic"></button><span class="sp"></span><button class="chip">auto<span data-ic="chevron-down"></span></button><button class="chip"><span data-ic="cpu"></span>Kimi K3.1 Pro</button><button class="send" disabled aria-label="Enviar" data-ic="arrow-up"></button></div></div></div>
+        <div class="cbar"><button class="chip" aria-label="Adjuntar" data-ic="paperclip"></button><button class="chip vmic" aria-label="Dictar" data-ic="mic"></button><span class="sp"></span><button class="chip">auto<span data-ic="chevron-down"></span></button><button class="chip mdl"></button><button class="send" disabled aria-label="Enviar" data-ic="arrow-up"></button></div><canvas class="vband"></canvas><span class="vstate"><span class="dm wave" style="width:14px;height:14px;gap:1px"></span><span class="vtx">Escuchando…</span></span><div class="mmenu"></div></div></div>
     </div>
     <aside class="pane"><div class="ptabs" id="ptabs"></div><div class="pbody" id="pbody"></div></aside>
   </div>
