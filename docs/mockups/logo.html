@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Singular · logo, 3 direcciones</title>
+<title>Singular · logo, ronda 2</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600&family=Martian+Mono:wght@300;400&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@ header h1{font-size:20px;font-weight:500}
 header .sp{flex:1}
 .btn{height:30px;padding:0 12px;border-radius:6px;box-shadow:inset 0 0 0 1px oklch(1 0 0 / .14)}
 .btn:hover{background:var(--raised)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .dir{background:var(--surface);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
 .dir .hd{padding:14px 16px 4px;display:flex;justify-content:space-between;align-items:baseline}
 .dir .hd b{font-weight:500}
@@ -61,7 +61,7 @@ header .sp{flex:1}
 </head>
 <body>
 <header>
-  <h1>Logo · 3 direcciones</h1>
+  <h1>Logo · ronda 2</h1>
   <span class="m">CONSTRUIDO COMO EN 62.MP4 · NEGRO Y BLANCO · CLIC EN UN LIENZO PARA REPETIR</span>
   <span class="sp"></span>
   <button class="btn" id="replay">Repetir construcción</button>
@@ -77,18 +77,27 @@ header .sp{flex:1}
 
 <script>
 /* Piezas en una retícula de 128. r: [x,y,w,h]  p: polígono de 4 puntos (diagonal a 45°) */
+const D=16*Math.SQRT2, X=40+24+D; /* diagonal con grosor perpendicular igual al de las barras (16) */
 const DIRS=[
- {id:'A',name:'S de piezas',desc:'Monograma S: barra, poste, diagonal, poste y barra, unidos solo por las esquinas. Directo y legible incluso a 16 px.',
-  pieces:[['r',40,12,56,16],['r',24,28,16,24],['p',[[40,52],[56,52],[80,76],[64,76]]],['r',80,76,16,24],['r',24,100,56,16]]},
- {id:'B',name:'Punto singular',desc:'Un cuadrado dentro de un marco abierto por las esquinas: todo converge en un punto. Planta arquitectónica, simetría especular.',
+ {id:'A′',name:'S refinada',desc:'Simetría central exacta (girada 180° es igual), barras alineadas con los postes y diagonal con el mismo grosor óptico que las barras.',
+  pieces:[['r',40,16,X-40,16],['r',24,32,16,24],['p',[[40,56],[40+D,56],[X,80],[X-D,80]]],['r',X,80,16,24],['r',40,104,X-40,16]]},
+ {id:'B',name:'Punto singular',desc:'Un cuadrado dentro de un marco abierto por las esquinas: todo converge en un punto. Simetría especular.',
   pieces:[['r',40,24,48,16],['r',88,40,16,48],['r',40,88,48,16],['r',24,40,16,48],['r',52,52,24,24]]},
- {id:'C',name:'Horizonte',desc:'Un punto y su trayectoria: un cuadrado y una diagonal que cae a 45° sobre una línea. La singularidad como suceso, no como letra.',
-  pieces:[['r',28,24,32,32],['p',[[60,56],[76,56],[108,88],[92,88]]],['r',20,96,88,8]]},
+ {id:'A+B',name:'S con punto',desc:'La S de A′, pero la diagonal se sustituye por el punto singular de B: el recorrido de la S gira alrededor de un centro que no toca nada.',
+  pieces:[['r',40,16,X-40,16],['r',24,32,16,24],['r',(X+40)/2-12,56,24,24],['r',X,80,16,24],['r',40,104,X-40,16]]},
+ {id:'B′',name:'Punto en diamante',desc:'El marco de B con el centro girado 45°: el punto se alinea con las diagonales de la retícula de construcción.',
+  pieces:[['r',40,24,48,16],['r',88,40,16,48],['r',40,88,48,16],['r',24,40,16,48],['p',[[64,47],[81,64],[64,81],[47,64]]]]},
 ];
 const R=4;
 function rr(x,y,w,h,cls,st=''){return `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${R}" ${st}/>`}
-function poly(p,cls,st=''){ // polígono con esquinas suavizadas (aprox.) via stroke-linejoin
-  return `<path class="${cls}" d="M${p.map(q=>q.join(' ')).join('L')}Z" ${st} stroke-linejoin="round"/>`}
+function rp(p,r=3){ // polígono con esquinas redondeadas (curva en cada vértice)
+  const n=p.length,f=v=>v.toFixed(2);let d='';
+  for(let i=0;i<n;i++){const [x,y]=p[i],[ax,ay]=p[(i-1+n)%n],[bx,by]=p[(i+1)%n];
+    const la=Math.hypot(ax-x,ay-y),lb=Math.hypot(bx-x,by-y);
+    const s1=[x+(ax-x)*r/la,y+(ay-y)*r/la],s2=[x+(bx-x)*r/lb,y+(by-y)*r/lb];
+    d+=(i?'L':'M')+f(s1[0])+' '+f(s1[1])+'Q'+f(x)+' '+f(y)+' '+f(s2[0])+' '+f(s2[1]);}
+  return d+'Z'}
+function poly(p,cls,st=''){return `<path class="${cls}" d="${rp(p)}" ${st}/>`}
 function svg(d,{anim=false,size=128}={}){
   let g='',rad='',pc='';
   const xs=new Set(),ys=new Set(),diag=[];
@@ -104,12 +113,16 @@ function svg(d,{anim=false,size=128}={}){
     let i=0;
     xs.forEach(x=>g+=`<line class="g" x1="${x}" y1="-4" x2="${x}" y2="132" style="animation-delay:${(i++*.06).toFixed(2)}s,3.1s"/>`);
     ys.forEach(y=>g+=`<line class="g" x1="-4" y1="${y}" x2="132" y2="${y}" style="animation-delay:${(i++*.06).toFixed(2)}s,3.1s"/>`);
-    diag.forEach(([[x1,y1],[x2,y2]])=>{const k=200;g+=`<line class="g" x1="${x1-k}" y1="${y1-k}" x2="${x2+k}" y2="${y2+k}" style="animation-delay:${(i++*.06).toFixed(2)}s,3.1s"/>`});
-    return `<svg viewBox="0 0 128 128">${g}${rad}${pc}</svg>`;
+    diag.forEach(([[x1,y1],[x2,y2]])=>{const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L*200,uy=(y2-y1)/L*200;g+=`<line class="g" x1="${x1-ux}" y1="${y1-uy}" x2="${x2+ux}" y2="${y2+uy}" style="animation-delay:${(i++*.06).toFixed(2)}s,3.1s"/>`});
+    let X0=1e9,Y0=1e9,X1=-1e9,Y1=-1e9;d.pieces.forEach(([t,...a])=>{const pts=t==='r'?[[a[0],a[1]],[a[0]+a[2],a[1]+a[3]]]:a[0];pts.forEach(([x,y])=>{X0=Math.min(X0,x);Y0=Math.min(Y0,y);X1=Math.max(X1,x);Y1=Math.max(Y1,y)})});
+    const cx=(X0+X1)/2,cy=(Y0+Y1)/2,V=128;
+    return `<svg viewBox="${cx-V/2} ${cy-V/2} ${V} ${V}">${g}${rad}${pc}</svg>`;
   }
   // marca final, sin guías
-  const fill=d.pieces.map(([t,...a])=>t==='r'?`<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" rx="${R}"/>`:`<path d="M${a[0].map(q=>q.join(' ')).join('L')}Z" stroke-linejoin="round" stroke-width="2" stroke="currentColor"/>`).join('');
-  return `<svg viewBox="12 8 104 112" width="${size}" height="${size}" fill="currentColor">${fill}</svg>`;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const B=(x,y)=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)};
+  const fill=d.pieces.map(([t,...a])=>{if(t==='r'){B(a[0],a[1]);B(a[0]+a[2],a[1]+a[3]);return `<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" rx="${R}"/>`}a[0].forEach(q=>B(...q));return `<path d="${rp(a[0])}"/>`}).join('');
+  const w=x1-x0,h=y1-y0,m=Math.max(w,h)*.06,S=Math.max(w,h)+2*m;
+  return `<svg viewBox="${(x0-(S-w)/2).toFixed(2)} ${(y0-(S-h)/2).toFixed(2)} ${S.toFixed(2)} ${S.toFixed(2)}" width="${size}" height="${size}" fill="currentColor">${fill}</svg>`;
 }
 function card(d){
   const mk=(s)=>svg(d,{size:s});
