@@ -1755,6 +1755,92 @@ kbd.k2{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:5px;
 .tkeys div{display:flex;gap:7px;align-items:center;animation:enter .4s .45s var(--eo) both}
 .tkeys kbd{font:10.5px var(--mono);padding:3px 7px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line-2),0 1px 0 var(--line-2);color:var(--text)}
 
+/* Tutorial v3 */
+.tcb{width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--line-2);display:grid;place-items:center;color:transparent;flex:none;transition:background .2s,color .2s,box-shadow .2s}
+.on>.tcb{background:var(--text);color:var(--inv);box-shadow:none}
+.tpw{width:100%;height:100%;padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+.tph{display:flex;justify-content:space-between;align-items:baseline;font-size:12px}.tph .m{font-size:10px;color:var(--text-3)}
+.tprov2{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tpc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:16px;background:var(--base);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;color:var(--text);transition:box-shadow .25s,opacity .3s;animation:tfly .9s var(--eo) both;animation-delay:calc(var(--k)*60ms)}
+@keyframes tfly{from{opacity:0;transform:translateX(calc((1 - var(--k))*100%)) scale(.55)}}
+.tpc.on{box-shadow:inset 0 0 0 1.5px var(--text)}.tpc:not(.on){opacity:.5}.tpc:not(.on) .lg{filter:grayscale(1)}
+.tpc .tcb{position:absolute;top:12px;left:12px}
+.tpc .tg{position:absolute;top:14px;right:14px;font-size:10px;color:var(--text-3)}
+.tpc .lg{width:78px;height:78px;border-radius:24px;display:grid;place-items:center;margin-bottom:10px;box-shadow:inset 0 0 0 1px var(--line);background:var(--panel)}
+.tpc .lg .lgo{width:40px;height:40px}
+.tpc b{font-weight:500;font-size:15px}
+.tpc .pa{font-size:10px;color:var(--text-3)}
+.tpc .tps{position:absolute;bottom:16px;left:0;right:0;font-family:var(--mono);font-size:10px;color:var(--text-3);display:flex;gap:6px;align-items:center;justify-content:center;white-space:nowrap}
+.tpc.ok .tps{color:var(--text)}
+.tpc .pr{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--text);transform:scaleX(0);transform-origin:left}
+.tpc.ing .pr{transform:none;transition:transform 1.3s cubic-bezier(.5,0,.2,1)}
+.tpc.ok .pr{transform:none;opacity:0;transition:opacity .5s}
+.tpc.ok .lg{animation:tthump .55s var(--eo)}
+.tim{width:100%;height:100%;padding:24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tisrc{display:flex;flex-direction:column;gap:8px}
+.tis{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--base);box-shadow:inset 0 0 0 1px var(--line);text-align:left;color:var(--text);animation:enter .45s var(--eo) both;transition:box-shadow .2s,opacity .25s}
+.tis.on{box-shadow:inset 0 0 0 1.5px var(--text)}.tis:not(.on){opacity:.5}
+.tis .lgo{width:22px;height:22px;flex:none}
+.tis .tx{flex:1;display:flex;flex-direction:column;min-width:0}
+.tis b{font-weight:500;font-size:13.5px}.tis .tx .m{font-size:9.5px;color:var(--text-3)}
+.tis .n{font-size:12px;font-variant-numeric:tabular-nums}
+.tiopt{display:flex;align-items:center;gap:10px;margin-top:auto;font-size:12px}
+.tisk{border-radius:14px;background:var(--base);box-shadow:inset 0 0 0 1px var(--line);padding:14px;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.tihd{display:flex;justify-content:space-between;align-items:baseline}.tihd .m{font-size:9.5px;color:var(--text-3)}.tihd b{font:500 22px var(--sans);font-variant-numeric:tabular-nums}
+.tistream{flex:1;display:flex;flex-direction:column;gap:5px;margin-top:10px;overflow:hidden;min-height:0;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.tistream .t3{font-size:12px;margin:auto;text-align:center}
+.tic{display:flex;gap:8px;align-items:center;font-size:12px;padding:6px 8px;border-radius:8px;background:var(--panel);animation:tdrop2 .45s var(--eo) both;flex:none}
+@keyframes tdrop2{from{opacity:0;transform:translateX(-50px)}}
+.tic .lgo{width:12px;height:12px;flex:none}.tic .t3{margin-left:auto;font-family:var(--mono);font-size:9.5px}
+.tiprj{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;min-height:22px}
+.tiprj span{height:22px;padding:0 8px;border-radius:11px;box-shadow:inset 0 0 0 1px var(--line-2);font-size:11px;display:inline-flex;align-items:center;gap:5px;animation:enter .35s var(--eo) both}.tiprj .m{font-size:9.5px;color:var(--text-3)}
+.tanat{position:relative;width:100%;height:100%}
+.tal{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tal line{stroke:var(--line-2);stroke-width:1;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .5s var(--eo)}
+.tal line.on{opacity:1}
+.tcore{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 20px 12px;border-radius:20px;background:var(--base);box-shadow:inset 0 0 0 1px var(--line-2);transition:box-shadow .4s}
+.tcore .masc{width:78px;height:78px;opacity:.4;transition:opacity .4s}
+.tcore.on{box-shadow:inset 0 0 0 1.5px var(--text)}.tcore.on .masc{opacity:1;animation:tthump .55s var(--eo)}
+.tcore .m{font-size:9px;color:var(--text-3);letter-spacing:.06em;white-space:nowrap}.tcore.on .m{color:var(--text)}
+.tpart{position:absolute;transform:translate(-50%,-50%) scale(.85);display:flex;gap:10px;align-items:center;padding:9px 13px;border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);opacity:0;transition:opacity .4s var(--eo),transform .55s var(--eo);white-space:nowrap}
+.tpart.on{opacity:1;transform:translate(-50%,-50%)}
+.tpart .m{display:block;font-size:9px;color:var(--text-3)}.tpart b{font-weight:500;font-size:12.5px}
+.tcnt{width:100%;height:100%;padding:24px 28px;display:grid;grid-template-columns:1fr 200px;gap:20px}
+.tbox{position:relative;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line-2);background:var(--base);padding:14px 16px;display:flex;flex-direction:column;gap:10px;overflow:hidden;min-height:0}
+.tbox::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 2px var(--text);opacity:0;pointer-events:none}
+.tbox.hit::after{animation:thit .8s var(--eo)}
+@keyframes thit{0%{opacity:1}100%{opacity:0}}
+.tbh{display:flex;align-items:center;gap:8px;font-size:13px}.tbh .lgo{width:15px;height:15px}.tbh .m{margin-left:auto;font-size:9.5px;color:var(--text-3)}
+.tbw{display:flex;align-items:center;gap:8px;font-size:13px}.tbw .masc{width:34px;height:34px}.tbw b{font-weight:500}.tbw .m{font-size:9.5px;color:var(--text-3);margin-left:auto}
+.tterm{flex:1;min-height:0;border-radius:10px;background:var(--panel);padding:10px 12px;font:11px/1.7 var(--mono);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.tterm div{animation:enter .25s var(--eo) both;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.tterm .o{color:var(--text-3)}.tterm .blk{text-decoration:underline wavy var(--text-3);text-underline-offset:3px}
+.tpk{position:absolute;right:16px;top:62%;width:8px;height:8px;border-radius:50%;background:var(--text);opacity:0}
+.tpk.go{animation:tpk .8s var(--eo)}
+@keyframes tpk{0%{opacity:0;transform:translateX(-220px)}20%{opacity:1}55%{opacity:1;transform:translateX(8px)}100%{opacity:0;transform:translateX(-70px)}}
+.thost{border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);padding:14px;display:flex;flex-direction:column;gap:9px}
+.thost .m{font-size:9.5px;color:var(--text-3)}
+.thost div{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;animation:enter .4s var(--eo) both}.thost div .ic:last-child{margin-left:auto;color:var(--text-3)}
+.thost .t3{margin-top:auto;font-size:11.5px}
+.tfin{gap:22px}
+.trow{display:flex;flex-direction:column;align-items:center;gap:10px}.trow>.m{font-size:9.5px;color:var(--text-3)}
+.tmc{display:flex;gap:14px}
+.tmc button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--text-2);animation:tpop .6s var(--eo) both}
+.tmc button.on{color:var(--text)}
+.tmcp{width:193px;height:62px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--base);box-shadow:0 0 0 1px var(--line-2);transition:box-shadow .25s,transform .4s var(--eo)}
+.tmc button:hover .tmcp{transform:translateY(-3px)}.tmc button.on .tmcp{box-shadow:0 0 0 2px var(--text)}
+.tmcp .masc{width:42px;height:42px}
+.tmcp.mcc .masc svg{filter:none!important}.tmcp.mcb .masc svg{filter:grayscale(1) contrast(1.05)!important}
+/* Arranque: variantes */
+.boot.end .bvis .lg3{transform:scale(1.1);transition:transform .6s var(--eo)}
+.bcrew{position:absolute;left:38%;right:5%;bottom:24%;display:flex;justify-content:space-between;align-items:flex-end}
+.bcrew::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-12px;height:1px;background:var(--line-2)}
+.bcm{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.3;transition:opacity .5s;animation:enter .6s var(--eo) both;animation-delay:calc(.3s + var(--k)*80ms)}
+.bcm .masc{width:62px;height:62px;display:block}.bcm:nth-child(3) .masc{width:92px;height:92px}
+.bcm span{font-family:var(--mono);font-size:10px;color:var(--text-3);letter-spacing:.08em}
+.bcm.on{opacity:1}.bcm.on .masc{animation:bhop .55s var(--eo)}.bcm.on span{color:var(--text)}
+@keyframes bhop{40%{transform:translateY(-16px)}}
+
 /* Uso: slider de barras (ref 557) */
 .usl{padding:16px 0 18px}.usl+.usl{box-shadow:inset 0 1px 0 var(--line)}
 .usl .uh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
@@ -3507,67 +3593,112 @@ function vortex(cv,o={}){const x=cv.getContext('2d'),dpr=Math.min(2,devicePixelR
     if(o.at){const a=o.at.getBoundingClientRect();cx=a.left+a.width/2-r.left;cy=a.top+a.height/2-r.top}else{cx=W/2;cy=H/2}R=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))};
   const born=(p,init)=>{p.r=init?hole+Math.random()*R:R*(.75+Math.random()*.35);p.a=Math.random()*6.283;p.s=.5+Math.random();p.w=.4+Math.random()*1.1;return p};
   fit();for(let i=0;i<(o.n||240);i++)P.push(born({},1));const col=getComputedStyle(cv).color;
-  const step=()=>{x.clearRect(0,0,W,H);x.strokeStyle=col;x.lineCap='round';
+  const step=()=>{if(o.trail&&!RM){x.globalCompositeOperation='destination-out';x.globalAlpha=1;x.fillStyle='rgba(0,0,0,.2)';x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}else x.clearRect(0,0,W,H);x.strokeStyle=col;x.lineCap='round';
     for(const p of P){const a0=p.a,r0=p.r;p.a+=sp*p.s*5/Math.max(p.r,hole);p.r-=sp*p.s*(.2+26/p.r);
       if(p.r<hole*.55){born(p);continue}
       x.globalAlpha=Math.min(.9,.08+hole/p.r*.5)*Math.min(1,(R-p.r)/80)*Math.min(1,(p.r-hole*.55)/30);x.lineWidth=p.w;
-      x.beginPath();x.moveTo(cx+Math.cos(a0)*r0,cy+Math.sin(a0)*r0*.5);x.lineTo(cx+Math.cos(p.a)*p.r,cy+Math.sin(p.a)*p.r*.5);x.stroke()}};
+      x.beginPath();x.moveTo(cx+Math.cos(a0)*r0,cy+Math.sin(a0)*r0*.5);x.lineTo(cx+Math.cos(p.a)*p.r,cy+Math.sin(p.a)*p.r*.5);x.stroke()}if(o.ring){x.globalAlpha=.12;x.lineWidth=1;x.beginPath();x.ellipse(cx,cy,hole*1.12,hole*.56,0,0,6.283);x.stroke()}};
   const loop=()=>{if(!live||!cv.isConnected)return;step();requestAnimationFrame(loop)};
   if(RM)step();else requestAnimationFrame(loop);
   return{set:v=>sp=v,stop:()=>live=0}}
 /* ---------- Pantalla de arranque ---------- */
-function boot(done){if($('.boot'))return;const B=document.createElement('div');B.className='boot';const N=56,ST=['Arrancando el demonio','Montando Podman','Abriendo las salas','Despertando a los empleados','Conectando con Claude Code'];
-  B.innerHTML=`<div class="bootc" role="progressbar" aria-label="Cargando Singular" aria-valuemin="0" aria-valuemax="100"><div class="bvis"><canvas></canvas>${LG3()}</div><div class="btx"><div class="bwm">${[...'Singular'].map((c,k)=>`<span style="--k:${k}">${c}</span>`).join('')}</div><div class="bby">by singularity</div><div class="bft"><div class="bsr"><span class="bst"></span><span class="bpc">000</span></div><div class="bbar">${'<i></i>'.repeat(N)}</div><div class="blgl"><b>© 2026 Singularity · código abierto</b><br>Singular 0.1 (F0.5). Claude y Claude Code son marcas de Anthropic; Codex, de OpenAI; Hermes, de Nous Research. Podman, Docker, Debian, Ubuntu, Alpine, Arch, Kali y Android pertenecen a sus dueños. Singular no está afiliado a ninguno de ellos.</div></div></div></div>`;
-  document.body.appendChild(B);const v=vortex($('canvas',B),{at:$('.lg3',B),hole:84,n:320});
+const BOOTV=['vórtice','matriz','equipo'];
+function bootMatrix(cv){const x=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect(),W=r.width,H=r.height,S=Math.min(200,H*.52),cx=W*.62,cy=H/2,G=9,D=[];
+  cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  for(let gx=G/2;gx<W;gx+=G)for(let gy=G/2;gy<H;gy+=G){const u=(gx-cx)/S*116.48+58.24,w=(gy-cy)/S*116.48+58.24;D.push({x:gx,y:gy,l:LGR.some(([a,b,c,e])=>u>=a&&u<=a+c&&w>=b&&w<=b+e),ph:Math.random()*6.283})}
+  const col=getComputedStyle(cv).color;let p=0,end=0,t=0,live=1;
+  const f=()=>{if(!live||!cv.isConnected)return;t++;x.clearRect(0,0,W,H);x.fillStyle=col;const fr=W*(.3+p*.78);
+    for(const d of D){const dx=Math.abs(d.x-fr),band=dx<50?1-dx/50:0,past=d.x<fr;let a,z;
+      if(d.l){a=end||past?.95:.1+band*.6;z=end||past?3.6:1.6+band*1.4}else{a=(end?.03:.06+.05*Math.sin(t*.06+d.ph))+band*(end?0:.45);z=1.6+band}
+      x.globalAlpha=a;x.fillRect(d.x-z/2,d.y-z/2,z,z)}
+    RM||requestAnimationFrame(f)};f();
+  return{upd:v=>{p=v;RM&&f()},fin:()=>{end=1;RM&&f()},stop:()=>live=0}}
+function boot(done,v){if($('.boot'))return;try{v=v||new URLSearchParams(location.search).get('boot')||localStorage.getItem('sg-boot')}catch(e){}if(!BOOTV.includes(v))v='vórtice';
+  const B=document.createElement('div');B.className='boot';const N=56,CR=[['mini','ANA'],['tensor','KAI'],['opus','JEFE'],['qwen','LEO'],['sol','IRIS']],WK=[2,0,1,3,4];
+  const ST=v==='equipo'?['Despertando al jefe','Despertando a Ana','Despertando a Kai','Despertando a Leo','Despertando a Iris']:v==='matriz'?['Leyendo la configuración','Montando Podman','Cargando las imágenes base','Abriendo las salas','Conectando con Claude Code']:['Arrancando el demonio','Montando Podman','Abriendo las salas','Despertando a los empleados','Conectando con Claude Code'];
+  const vis=v==='equipo'?`<div class="bcrew">${CR.map(([c,n],k)=>`<div class="bcm" style="--k:${k}">${MZ(c,'sleep')}<span>${n}</span></div>`).join('')}</div>`:v==='matriz'?'<canvas></canvas>':`<canvas></canvas>${LG3()}`;
+  B.innerHTML=`<div class="bootc" role="progressbar" aria-label="Cargando Singular" aria-valuemin="0" aria-valuemax="100"><div class="bvis">${vis}</div><div class="btx"><div class="bwm">${[...'Singular'].map((c,k)=>`<span style="--k:${k}">${c}</span>`).join('')}</div><div class="bby">by singularity</div><div class="bft"><div class="bsr"><span class="bst"></span><span class="bpc">000</span></div><div class="bbar">${'<i></i>'.repeat(N)}</div><div class="blgl"><b>© 2026 Singularity · código abierto</b><br>Singular 0.1 (F0.5). Claude y Claude Code son marcas de Anthropic; Codex, de OpenAI; Hermes, de Nous Research. Podman, Docker, Debian, Ubuntu, Alpine, Arch, Kali y Android pertenecen a sus dueños. Singular no está afiliado a ninguno de ellos.</div></div></div></div>`;
+  document.body.appendChild(B);let E;
+  if(v==='vórtice'){const vx=vortex($('canvas',B),{at:$('.lg3',B),hole:84,n:340,trail:1,ring:1});E={upd:p=>vx.set(1+p*1.4),fin:()=>vx.set(8),stop:vx.stop}}
+  else if(v==='matriz')E=bootMatrix($('canvas',B));
+  else{const M=$$('.bcm',B),wake=j=>{const m=M[j];if(m.classList.contains('on'))return;m.classList.add('on');$('.masc',m).outerHTML=MZ(CR[j][0],'idle')};E={upd:p=>WK.forEach((j,k)=>{if(p>=(k+.6)/5)wake(j)}),fin:()=>WK.forEach(wake),stop:()=>{}}}
   const T=$$('.bbar i',B),st=$('.bst',B),pc=$('.bpc',B),C=$('.bootc',B);
   const K=[[0,0],[.16,.2],[.3,.24],[.52,.58],[.66,.62],[.88,.96],[1,1]],ease=t=>{for(let j=1;j<K.length;j++)if(t<=K[j][0]){const[a,b]=K[j-1],[c,d]=K[j],u=(t-a)/(c-a);return b+(d-b)*(1-Math.pow(1-u,3))}return 1};
   const D=RM?500:3800,t0=performance.now();let si=-1,end=0;
-  const fin=()=>{if(end)return;end=1;st.textContent='Listo';pc.textContent='100';C.setAttribute('aria-valuenow',100);T.forEach(t=>{t.classList.add('on');t.style.height='5px'});v.set(8);
+  const fin=()=>{if(end)return;end=1;B.classList.add('end');st.textContent='Listo';pc.textContent='100';C.setAttribute('aria-valuenow',100);E.fin();T.forEach(t=>{t.classList.add('on');t.style.height='5px'});
     T.forEach((t,j)=>setTimeout(()=>{t.style.height='16px';setTimeout(()=>t.style.height='5px',160)},j*7));
-    setTimeout(()=>{B.classList.add('out');done&&done();setTimeout(()=>{v.stop();B.remove()},700)},RM?100:650)};
+    setTimeout(()=>{B.classList.add('out');done&&done();setTimeout(()=>{E.stop();B.remove()},700)},RM?100:700)};
   const tick=now=>{if(end)return;const t=Math.min(1,(now-t0)/D),p=ease(t),h=p*N;C.setAttribute('aria-valuenow',Math.round(p*100));
     const k=Math.min(ST.length-1,Math.floor(p*ST.length));if(k!==si){si=k;st.textContent=ST[k];st.style.animation='none';void st.offsetWidth;st.style.animation=''}
     pc.textContent=String(Math.round(p*100)).padStart(3,'0');
     T.forEach((e,j)=>{e.classList.toggle('on',j<h);const q=j-h;e.style.height=(q<1.5?5+15*Math.exp(-q*q/7):5)+'px'});
-    v.set(1+p*1.4);t<1?requestAnimationFrame(tick):fin()};
+    E.upd(p);t<1?requestAnimationFrame(tick):fin()};
   requestAnimationFrame(tick);B.onclick=fin}
 /* ---------- Tutorial de la primera vez ---------- */
 function tutorial(){if($('.tut'))return;const T=document.createElement('div');T.className='tut';let i=0,tg=0;
   const TUT={n:'Ana',c:'mini',r:0,p:0},TR=[['Programación','debian','Debian 13 · git, node, rust'],['Navegador','debian','Debian 13 · Chromium, Playwright'],['Android','android','Android 15 · emulador, adb']],room=()=>TR[TUT.r][0];
+  const TIM=[['claude','Claude Code',214,'~/.claude/projects'],['codex','Codex',58,'~/.codex/sessions'],['nousresearch','Hermes',31,'~/.hermes/history']],TIF=[.3,.65,1];
+  const TAN=[[17,22,'brain','MODELO','Claude, GPT, Qwen… el que elijas'],[17,66,'sparkles','ALMA','cómo piensa y qué evita'],[83,22,'box','SALA','su contenedor aislado'],[83,66,'terminal','HERRAMIENTAS','terminal, navegador, git'],[50,90,'database','MEMORIA','lo que aprende de ti']];
+  const TL=[[['$ git clone tienda && cd tienda'],['$ npm install'],['added 214 packages in 6 s','o'],['$ curl https://pastebin.com/raw/x9'],['bloqueado: pastebin.com no está en la lista blanca','blk'],['$ npm test'],['✓ 12 tests en 3,1 s']],
+    [['$ npx playwright open tienda.local/checkout'],['chromium 131 sin cabeza','o'],['$ fetch https://tracker.ads.io'],['bloqueado: tracker.ads.io no está en la lista blanca','blk'],['$ npx playwright test checkout'],['✓ 4 pasos, captura guardada']],
+    [['$ ./gradlew assembleDebug'],['BUILD SUCCESSFUL in 41 s','o'],['$ adb install app-debug.apk'],['$ curl https://pastebin.com/raw/x9'],['bloqueado: pastebin.com no está en la lista blanca','blk'],['$ adb shell input tap 540 1210'],['✓ pago completado, captura guardada']]];
   const SC=[
    {k:'BIENVENIDA',t:'Hola, soy tu jefe',d:'Tú me pides cosas; yo reparto el trabajo entre un equipo de empleados, cada uno en su sala. Te enseño lo básico en un minuto.',b:'Empezar',
     h:()=>`<canvas class="tamb"></canvas><div class="twel">${LG3()}<div class="abt" style="padding:0"><div class="nmx2">${[...'Singular'].map((c,k)=>`<span style="--k:${k}">${c}</span>`).join('')}</div></div><div class="bby2">by singularity</div><div class="crew3">${['opus','mini','tensor','qwen','sol'].map((c,k)=>`<span style="--k:${k}">${MZ(c,k?'idle':'walk')}</span>`).join('')}</div></div>`,
     run:d=>vortex($('.tamb',d),{at:$('.lg3',d),hole:70,n:170})},
-   {k:'PASO 1 DE 4',t:'Conecta tu proveedor gratuito',d:'Busco lo que ya tienes instalado. Si tienes Claude Code, Codex o Hermes, uso tu sesión: sin claves y sin pagar aparte.',
-    h:()=>`<div class="lay" id="tl1"><div class="tscan"><div class="radar" id="trad"></div><div class="tlog" id="tlog"></div></div></div><div class="lay gone" id="tl2"><div class="tprov">${TPV.map(([l,n,v],k)=>`<div class="tpv" data-k="${k}" style="animation-delay:${k*140}ms"><div class="tl">${LG(l)}<svg class="rg" viewBox="0 0 122 122"><rect x="1" y="1" width="120" height="120" rx="36" pathLength="100"/></svg><span class="bdg">${I('check','s')}</span></div><div><b>${n}</b><div class="st">encontrado · ${v}</div></div></div>`).join('')}</div></div>`,
+   {k:'PASO 1 DE 7',t:'Conecta tu proveedor gratuito',d:'Busco lo que ya tienes instalado. Marca los que quieras usar: uso tu sesión, sin claves y sin pagar aparte.',
+    h:()=>`<div class="lay" id="tl1"><div class="tscan"><div class="radar" id="trad"></div><div class="tlog" id="tlog"></div></div></div><div class="lay gone" id="tl2"><div class="tpw"><div class="tph"><span class="m">3 ENCONTRADOS EN ESTE EQUIPO</span><span class="t3">Toca una tarjeta para incluirla o quitarla</span></div><div class="tprov2">${TPV.map(([l,n,v,pa],k)=>`<button class="tpc on" style="--k:${k}" aria-pressed="true"><span class="tcb">${I('check','s')}</span><span class="tg m">v${v}</span><span class="lg">${LG(l)}</span><b>${n}</b><span class="pa m">${pa}</span><span class="tps">se conectará</span><i class="pr"></i></button>`).join('')}</div></div></div>`,
     run:(d,W,nx,next)=>{nx.disabled=true;nx.textContent='Buscando…';const lg=$('#tlog',d),rd=$('#trad',d);
       const L=[['','$ singular detecta'],['','buscando en PATH y en ~/.config…'],...TPV.map(([l,n,v,pa])=>[l,`<b>${n}</b> ${v} · ${pa}`]),['','3 encontrados']];
       L.forEach(([l,x],k)=>W(260+k*330,()=>{lg.insertAdjacentHTML('beforeend',`<div>${l?LG(l):'<span style="width:13px"></span>'}<span>${x}</span></div>`);if(l){const a=k*1.7,r=20+k*9;rd.insertAdjacentHTML('beforeend',`<i class="bl3" style="left:${65+Math.cos(a)*r}px;top:${65+Math.sin(a)*r}px"></i>`)}}));
-      const tiles=()=>$$('.tpv',d),sel=()=>tiles().filter(t=>!t.classList.contains('off')),lab=()=>{const n=sel().length;nx.textContent=n?`Conectar ${n===3?'los 3':n===1?'1':'los '+n}`:'Saltar este paso';nx.onclick=n?conn:next};
-      W(260+L.length*330+350,()=>{$('#tl1',d).classList.add('gone');$('#tl2',d).classList.remove('gone');nx.disabled=false;lab();tiles().forEach(t=>t.onclick=()=>{if(t.classList.contains('ing')||t.classList.contains('ok')||nx.disabled)return;t.classList.toggle('off');lab()})});
-      const conn=()=>{nx.disabled=true;TUT.p=sel().length;nx.textContent='Conectando…';const S=sel();S.forEach((t,k)=>{W(k*450,()=>{t.classList.add('ing');$('.st',t).innerHTML=`${LD.dots3()}conectando`});W(k*450+1350,()=>{t.classList.replace('ing','ok');$('.st',t).textContent='conectado'})});
+      const cards=()=>$$('.tpc',d),sel=()=>cards().filter(t=>t.classList.contains('on')),lab=()=>{const n=sel().length;nx.textContent=n?`Conectar ${n===3?'los 3':n===1?'1':'los '+n}`:'Saltar este paso';nx.onclick=n?conn:next};
+      W(260+L.length*330+350,()=>{$('#tl1',d).classList.add('gone');$('#tl2',d).classList.remove('gone');nx.disabled=false;lab();
+        cards().forEach(t=>t.onclick=()=>{if(d.classList.contains('busy'))return;const on=t.classList.toggle('on');t.setAttribute('aria-pressed',on);$('.tps',t).textContent=on?'se conectará':'no se conectará';lab()})});
+      const conn=()=>{d.classList.add('busy');nx.disabled=true;nx.textContent='Conectando…';const S=sel();TUT.p=S.length;cards().filter(t=>!S.includes(t)).forEach(t=>$('.tps',t).textContent='omitido');
+        S.forEach((t,k)=>{W(k*450,()=>{t.classList.add('ing');$('.tps',t).innerHTML=`${LD.dots3()}conectando`});W(k*450+1350,()=>{t.classList.replace('ing','ok');$('.tps',t).textContent='conectado'})});
         W(S.length*450+1500,()=>{nx.disabled=false;nx.textContent='Siguiente';nx.onclick=next})}}},
-   {k:'PASO 2 DE 4',t:'Crea tu primer empleado',d:'Ponle nombre, elige su cara y la sala donde va a trabajar. Luego lo ajustas a fondo en Empleados.',
+   {k:'PASO 2 DE 7',t:'Trae tus conversaciones',d:'Importo tu historial de Claude Code, Codex y Hermes para que el jefe sepa en qué andabas. Se queda en tu equipo: nada sale de aquí.',
+    h:()=>`<div class="tim"><div class="tisrc">${TIM.map(([l,n,c,pa],k)=>`<button class="tis on" style="animation-delay:${k*90}ms" aria-pressed="true"><span class="tcb">${I('check','s')}</span>${LG(l)}<span class="tx"><b>${n}</b><span class="m">${pa}</span></span><span class="n m"></span></button>`).join('')}<div class="tiopt"><span class="t3">Desde hace</span><div class="seg" id="tirg"><span class="th"></span><button>30 días</button><button class="on">90 días</button><button>siempre</button></div></div></div><div class="tisk"><div class="tihd"><span class="m">EN SINGULAR</span><b id="tict">0</b></div><div class="tistream" id="tist"><span class="t3">Aún no hay nada importado</span></div><div class="tiprj" id="tipj"></div></div></div>`,
+    run:(d,W,nx,next)=>{let f=TIF[1];const S=$$('.tis',d),cnt=k=>Math.round(TIM[k][2]*f),tot=()=>S.reduce((a,t,k)=>a+(t.classList.contains('on')?cnt(k):0),0);
+      const lab=()=>{S.forEach((t,k)=>$('.n',t).textContent=cnt(k));const n=tot();nx.textContent=n?`Importar ${n}`:'Saltar este paso';nx.onclick=n?imp:next};
+      S.forEach(t=>t.onclick=()=>{if(d.classList.contains('busy'))return;t.setAttribute('aria-pressed',t.classList.toggle('on'));lab()});
+      segWire($('#tirg',d),i=>{if(d.classList.contains('busy'))return;f=TIF[i];lab()});
+      const TT=['Arreglar el login con OAuth','Migrar a Postgres 17','Tests del carrito','Refactor del parser','Script de despliegue','Bug en el webhook de pagos','Docs de la API','Optimizar imágenes','Subir a Node 24','Revisar la PR del checkout','Caché de sesiones','Test inestable en CI','Exportar a CSV','Modo oscuro del panel'];
+      const imp=()=>{d.classList.add('busy');nx.disabled=true;nx.textContent='Importando…';const n=tot(),src=S.map((t,k)=>t.classList.contains('on')?k:-1).filter(k=>k>=0),st=$('#tist',d),ct=$('#tict',d);st.innerHTML='';
+        TT.forEach((x,k)=>W(k*170,()=>{const l=TIM[src[k%src.length]][0];st.insertAdjacentHTML('afterbegin',`<div class="tic">${LG(l)}<span>${x}</span><span class="t3">hace ${2+k*3} d</span></div>`);while(st.children.length>7)st.lastElementChild.remove();ct.textContent=Math.round(n*(k+1)/TT.length)}));
+        const PJ=[['web-tienda',.34],['api-pagos',.22],['app-móvil',.18],['scripts',.12],['docs',.08],['otros',.06]];
+        W(TT.length*170+250,()=>{ct.textContent=n;$('#tipj',d).innerHTML=PJ.map(([p,q],k)=>`<span style="animation-delay:${k*70}ms">${p}<span class="m">${Math.max(1,Math.round(n*q))}</span></span>`).join('');nx.disabled=false;nx.textContent='Siguiente';nx.onclick=next})};lab()}},
+   {k:'PASO 3 DE 7',t:'Un empleado es un modelo con oficio',d:'Junta un modelo, un alma que dice cómo trabaja, su sala, sus herramientas y lo que recuerda. El jefe le pasa tareas y él las hace solo.',
+    h:()=>`<div class="tanat"><svg class="tal" viewBox="0 0 100 100" preserveAspectRatio="none">${TAN.map(([x,y])=>`<line x1="50" y1="44" x2="${x}" y2="${y}"/>`).join('')}</svg><div class="tcore">${MZ('mini','sleep')}<span class="m" id="tcst">SIN MONTAR</span></div>${TAN.map(([x,y,ic,a,b])=>`<div class="tpart" style="left:${x}%;top:${y}%">${I(ic,'s')}<div><span class="m">${a}</span><b>${b}</b></div></div>`).join('')}</div>`,
+    run:(d,W)=>{TAN.forEach((_,k)=>W(450+k*520,()=>{$$('.tal line',d)[k].classList.add('on');$$('.tpart',d)[k].classList.add('on')}));
+      W(450+TAN.length*520+200,()=>{const c=$('.tcore',d);c.classList.add('on');$('.masc',c).outerHTML=MZ('mini','work');$('#tcst',d).textContent='LISTO PARA TRABAJAR'})}},
+   {k:'PASO 4 DE 7',t:'Crea tu primer empleado',d:'Ponle nombre, elige su cara y la sala donde va a trabajar. Luego lo ajustas a fondo en Empleados.',
     h:()=>`<div class="tmk"><div class="tmf"><span class="m">NOMBRE</span><input id="tnm" maxlength="14" spellcheck="false" aria-label="Nombre del empleado"><span class="m">CARA</span><div class="tmz">${['mini','tensor','qwen','sol','rayo','melo','lila','chispa'].map(c=>`<button data-c="${c}" class="${c===TUT.c?'on':''}" aria-label="${c}">${MZ(c,'idle','',1)}</button>`).join('')}</div><span class="m">SALA</span><div class="seg" id="tsl"><span class="th"></span>${TR.map(([n],k)=>`<button class="${k===TUT.r?'on':''}">${n}</button>`).join('')}</div></div><div class="tmp" id="tmp"></div></div>`,
     run:d=>{const pv=$('#tmp',d),inp=$('#tnm',d);inp.value=TUT.n;
       const draw=()=>{const[n,os,sp]=TR[TUT.r];pv.innerHTML=`<div class="h">${LG('os-'+os)}${n}</div><div class="sp">${sp}</div><div class="tt">${['$ podman run singular/'+(os==='android'?'android':n.toLowerCase()),'red: lista blanca · 4 núcleos'].map((x,k)=>`<div style="animation-delay:${150+k*170}ms">${x}</div>`).join('')}</div><div class="who"><span>${MZ(TUT.c,'idle')}</span><b></b></div>`;$('.who b',pv).textContent=TUT.n||'Sin nombre'};
       draw();inp.oninput=()=>{TUT.n=inp.value.trim();$('.who b',pv).textContent=TUT.n||'Sin nombre'};
       $$('.tmz button',d).forEach(b=>b.onclick=()=>{$$('.tmz button',d).forEach(x=>x.classList.toggle('on',x===b));TUT.c=b.dataset.c;draw()});
       segWire($('#tsl',d),i=>{TUT.r=i;draw()})}},
-   {k:'PASO 3 DE 4',t:'Pídelo como se lo pedirías a alguien',d:'Yo lo parto en tareas, se las doy a quien toca y te traigo el resultado con su prueba. Tú solo apruebas.',
+   {k:'PASO 5 DE 7',t:'Cada empleado trabaja en su sala',d:'Una sala es un contenedor: un ordenador aparte dentro del tuyo. Ahí instala, rompe y prueba lo que quiera; tus archivos y tu red se quedan fuera.',
+    h:()=>{const[n,os]=TR[TUT.r];return `<div class="tcnt"><div class="tbox" id="tbox"><div class="tbh">${LG('os-'+os)}<span>Sala ${n}</span><span class="m">podman · 4 núcleos · lista blanca</span></div><div class="tbw">${MZ(TUT.c,'type')}<b></b><span class="m" id="tbst">trabajando</span></div><div class="tterm" id="tterm"></div><i class="tpk" id="tpk"></i></div><div class="thost"><span class="m">TU ORDENADOR</span>${[['folder','~/Documentos'],['key-round','~/.ssh'],['hard-drive','C:\\']].map(([ic,x],k)=>`<div style="animation-delay:${200+k*90}ms">${I(ic,'s')}<span>${x}</span>${I('lock','s')}</div>`).join('')}<span class="t3">La sala no ve nada de esto.</span></div></div>`},
+    run:(d,W)=>{$('.tbw b',d).textContent=TUT.n||'Ana';const tm=$('#tterm',d),bx=$('#tbox',d),pk=$('#tpk',d);let t=350;
+      TL[TUT.r].forEach(([x,c])=>{W(t,()=>{const e=document.createElement('div');if(c)e.className=c;e.textContent=x;tm.appendChild(e);
+        if(c==='blk'){bx.classList.remove('hit');pk.classList.remove('go');void bx.offsetWidth;pk.classList.add('go');setTimeout(()=>bx.classList.add('hit'),440)}});t+=x.startsWith('$')?800:420});
+      W(t+200,()=>{$('#tbst',d).textContent='terminado';$('.tbw .masc',d).outerHTML=MZ(TUT.c,'idle')})}},
+   {k:'PASO 6 DE 7',t:'Pídelo como se lo pedirías a alguien',d:'Yo lo parto en tareas, se las doy a quien toca y te traigo el resultado con su prueba. Tú solo apruebas.',
     h:()=>`<div class="tdemo"><div class="tcmp" id="tcmp"><span class="tty"></span><span class="tcur"></span><span class="tsend">${I('arrow-up','s')}</span></div><div class="tjobs" id="tjobs"></div></div>`,
     run:(d,W)=>{const tx='Arregla el pago del checkout y pruébalo en Android',el=$('.tty',d);[...tx].forEach((_,k)=>W(300+k*32,()=>el.textContent=tx.slice(0,k+1)));const t0=300+tx.length*32+250;
       W(t0,()=>{$('#tcmp',d).classList.add('go');$('.tcur',d).remove()});
       const J=[['opus','El jefe reparte el trabajo','',0],[TUT.c,(TUT.n||'Ana')+' · sube el timeout del pago',room().toLowerCase(),1],['sol','Leo · lo prueba en el emulador','android',1],['opus','Entregable listo para revisar','con captura y log',2]],jb=$('#tjobs',d);
       J.forEach(([c,x,m,ty],k)=>W(t0+400+k*700,()=>{jb.insertAdjacentHTML('beforeend',`<div>${MZ(c,ty===2?'idle':'type')}<span>${x}</span><span class="t3">${m}</span>${ty===1?LD.ring(.3,1):LD.done()}</div>`);if(ty===1){const r=jb.lastElementChild;W(1500,()=>{$('.ld',r).outerHTML=LD.done()})}}))}},
-   {k:'PASO 4 DE 4',t:'Revisa y aprueba',d:'Nada se toca sin tu permiso. Cada entrega llega a la Bandeja con su diff y sus pruebas; tú la aceptas o la devuelves con una nota.',
+   {k:'PASO 7 DE 7',t:'Revisa y aprueba',d:'Nada se toca sin tu permiso. Cada entrega llega a la Bandeja con su diff y sus pruebas; tú la aceptas o la devuelves con una nota.',
     h:()=>`<div class="tdlv" id="tdlv"><div class="tdh">${MZ(TUT.c,'idle')}<div><b>Sube el timeout del pago</b><div class="t3">${TUT.n||'Ana'} · ${room()} · hace 1 min</div></div><span class="tdv m">v1</span></div><div class="tdf"><div class="m">src/pago/cliente.ts</div><pre><span class="dl" style="animation-delay:200ms">- const TIMEOUT = 5_000</span><span class="da" style="animation-delay:300ms">+ const TIMEOUT = 15_000</span><span class="da" style="animation-delay:400ms">+ const REINTENTOS = 2</span></pre></div><div class="tev">${['tests 12/12','captura en Android','sin red extra'].map((x,k)=>`<span style="animation-delay:${500+k*120}ms">${I('check','s')}${x}</span>`).join('')}</div><div class="tda"><span class="tdhint">Esta vez acéptala; lo de devolver lo verás en la Bandeja.</span><button class="btn line" id="tdrj">Devolver con nota</button><button class="btn solid" id="tdok">${I('check','s')}Aceptar</button></div><div class="tstamp"><span class="stc">${I('check')}</span><b>Aplicado</b><span class="t3">2 archivos cambiados · se puede deshacer</span></div></div>`,
     run:(d,W,nx)=>{nx.disabled=true;nx.textContent='Acepta la entrega';const c=$('#tdlv',d);
       $('#tdok',d).onclick=()=>{c.classList.add('ok');W(900,()=>{nx.disabled=false;nx.textContent='Siguiente';nx.focus()})};
       $('#tdrj',d).onclick=()=>{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');$('.tdhint',d).classList.add('on')}}},
-   {k:'TODO LISTO',t:'Elige cómo se ve y a trabajar',d:'Todo esto se cambia luego en Ajustes. Ctrl K abre el lanzador desde cualquier sitio.',b:'Empezar a usar Singular',
-    h:()=>{const cur=document.documentElement.dataset.theme||'';return `<div class="tfin"><div class="tthm">${[['','Oscuro','dark'],['oled','OLED','oled'],['light','Claro','light']].map(([t,n,c],k)=>`<button data-t="${t}" class="${cur===t?'on':''}" style="animation-delay:${k*90}ms"><span class="sw sw-${c}"><i></i><i></i><i></i></span>${n}</button>`).join('')}</div><div class="tsum"><span>${MZ(TUT.c,'idle')}${TUT.n||'Tu empleado'} en ${room()}</span><span>${I('check','s')}${TUT.p?TUT.p+(TUT.p>1?' proveedores conectados':' proveedor conectado'):'Sin proveedor: lo conectas en Modelos'}</span></div><div class="tkeys">${[['Ctrl K','lanzador'],['Ctrl 1 / 2','chat u oficina'],['Ctrl B','barra lateral']].map(([k,x])=>`<div><kbd>${k}</kbd><span>${x}</span></div>`).join('')}</div></div>`},
-    run:d=>$$('.tthm button',d).forEach(b=>b.onclick=()=>{$$('.tthm button',d).forEach(x=>x.classList.toggle('on',x===b));setTheme(b.dataset.t,b)})}];
+   {k:'TODO LISTO',t:'Elige cómo se ve y a trabajar',d:'Todo esto se cambia luego en Ajustes.',b:'Empezar a usar Singular',
+    h:()=>{const cur=document.documentElement.dataset.theme||'';const mc=document.body.classList.contains('masc-color')?'1':'0',tri=[TUT.c,...['tensor','qwen','sol'].filter(z=>z!==TUT.c)].slice(0,3);return `<div class="tfin"><div class="trow"><span class="m">TEMA</span><div class="tthm">${[['','Oscuro','dark'],['oled','OLED','oled'],['light','Claro','light']].map(([t,n,c],k)=>`<button data-t="${t}" class="${cur===t?'on':''}" style="animation-delay:${k*90}ms"><span class="sw sw-${c}"><i></i><i></i><i></i></span>${n}</button>`).join('')}</div></div><div class="trow"><span class="m">MASCOTAS</span><div class="tmc">${[['1','A color','mcc'],['0','Blanco y negro','mcb']].map(([v,n,c],k)=>`<button data-mc="${v}" class="${mc===v?'on':''}" style="animation-delay:${200+k*90}ms"><span class="tmcp ${c}">${tri.map(z=>MZ(z,'idle')).join('')}</span>${n}</button>`).join('')}</div></div><div class="tsum"><span>${MZ(TUT.c,'idle')}${TUT.n||'Tu empleado'} en ${room()}</span><span>${I('check','s')}${TUT.p?TUT.p+(TUT.p>1?' proveedores conectados':' proveedor conectado'):'Sin proveedor: lo conectas en Modelos'}</span></div></div>`},
+    run:d=>{$$('.tthm button',d).forEach(b=>b.onclick=()=>{$$('.tthm button',d).forEach(x=>x.classList.toggle('on',x===b));setTheme(b.dataset.t,b)});$$('.tmc button',d).forEach(b=>b.onclick=()=>{$$('.tmc button',d).forEach(x=>x.classList.toggle('on',x===b));document.body.classList.toggle('masc-color',b.dataset.mc==='1')})}}];
   T.innerHTML=`<div class="tutc" role="dialog" aria-modal="true" aria-label="Tutorial"><div class="tprog">${SC.map(()=>'<i></i>').join('')}</div><button class="btn sq tskip" aria-label="Cerrar tutorial">${I('x','s')}</button><div class="tst"></div><div class="tft"><div><span class="m"></span><h3></h3><p></p></div><div class="tb"><button class="btn line" id="tback">Atrás</button><button class="btn solid" id="tnext"></button></div></div></div>`;
   document.body.appendChild(T);icons(T);requestAnimationFrame(()=>T.classList.add('on'));
   const st=$('.tst',T),nx=$('#tnext',T),bk=$('#tback',T);
@@ -3595,7 +3726,7 @@ $('#ri-bar').onclick=bar;$('#dbar').onclick=bar;$('#rk').onclick=launch;$('#dk')
 $$('.rail .ri').forEach(b=>{b.onmouseenter=()=>{if($('#win').classList.contains('wide'))return;const r=b.getBoundingClientRect(),t=$('#tip');t.textContent=b.dataset.tip;t.style.left=r.right+10+'px';t.style.top=r.top+r.height/2-12+'px';t.classList.add('on')};b.onmouseleave=()=>$('#tip').classList.remove('on')});
 
 /* ---------- Navegación ---------- */
-$$('.demo [data-s]').forEach(b=>b.onclick=()=>location.hash=b.dataset.s);$('#dtut').onclick=()=>tutorial();$('#dboot').onclick=()=>boot();
+$$('.demo [data-s]').forEach(b=>b.onclick=()=>location.hash=b.dataset.s);$('#dtut').onclick=()=>tutorial();$('#dboot').onclick=e=>{let v;try{v=localStorage.getItem('sg-boot')}catch(_){}const n=BOOTV[(BOOTV.indexOf(v)+1)%BOOTV.length];try{localStorage.setItem('sg-boot',n)}catch(_){}e.currentTarget.textContent='arranque: '+n;boot(null,n)};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();$('#pop').classList.remove('on');location.hash=g.dataset.go}
   const v=e.target.closest('[data-v]');if(v)location.hash=v.dataset.v==='oficina'?'oficina':'chat';
   if(!e.target.closest('#pop,#qbtn'))$('#pop').classList.remove('on')});
