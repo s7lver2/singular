@@ -71,7 +71,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tree .c span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .who{display:inline-flex;gap:2px}.who i{width:6px;height:6px;border:1px solid var(--text-2);display:block}.who i.f{background:var(--text-2)}
 
-.work{display:grid;grid-template-rows:44px 1fr;min-width:0;min-height:0;background:var(--surface);border-radius:var(--r2) 0 0 0;border-left:1px solid var(--line);border-top:1px solid var(--line);margin-top:6px;position:relative}
+.work{display:grid;grid-template-rows:44px minmax(0,1fr) auto auto;min-width:0;min-height:0;background:var(--surface);border-radius:var(--r2) 0 0 0;border-left:1px solid var(--line);border-top:1px solid var(--line);margin-top:6px;position:relative}
 .top{display:flex;align-items:center;gap:8px;padding:0 10px 0 16px}
 .crumb{display:flex;align-items:center;gap:6px;min-width:0}
 .crumb .pj{color:var(--text-2)}
@@ -84,7 +84,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn.line{box-shadow:inset 0 0 0 1px var(--line-2);color:var(--text)}
 .cnt{font-family:var(--mono);font-size:10px;background:var(--text);color:var(--inv);border-radius:9px;padding:0 6px;line-height:16px}
 
-.main{display:grid;grid-template-columns:minmax(0,1fr) 46%;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 46%;min-height:0}
 .conv{display:flex;flex-direction:column;min-height:0;min-width:0}
 .msgs{flex:1;overflow:auto;padding:20px 32px 12px}
 .col{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
@@ -132,7 +132,36 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ptabs .sp{flex:1}
 .pbody{flex:1;position:relative;min-height:0;overflow:auto}
 
-.drawer{grid-column:1/3;border-top:1px solid var(--line);background:var(--surface)}
+.drawer{border-top:1px solid var(--line);background:var(--surface)}
+/* Barra inferior: cambia de vista y resume el pensamiento */
+.vbar{display:flex;align-items:center;gap:12px;height:40px;padding:0 10px;border-top:1px solid var(--line);background:var(--base)}
+.seg{display:inline-flex;background:var(--surface);border-radius:8px;padding:2px;box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{display:inline-flex;gap:8px;align-items:center;height:26px;padding:0 12px;border-radius:6px;color:var(--text-3)}
+.seg button[aria-current=true]{background:var(--raised);color:var(--text);box-shadow:0 1px 0 var(--line-2)}
+.seg .m{font-size:9.5px}
+.vbar .think{display:flex;gap:10px;align-items:center;min-width:0;flex:1;cursor:pointer;padding:4px 8px;border-radius:var(--r1)}
+.vbar .think:hover{background:var(--hover)}
+.vbar .think span:nth-child(3){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-only .vbar,.home-only .drawer{display:none}
+/* Vista Oficina */
+.office{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
+.stage{position:relative;min-height:0;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage .lg{position:absolute;left:16px;top:12px;display:flex;gap:16px}
+.mini{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,90%);background:var(--raised);border-radius:12px;box-shadow:var(--shadow),0 0 0 1px var(--line);display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px}
+.mini .in{flex:1;color:var(--text-3)}
+.rooms{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+.rooms .h{display:flex;justify-content:space-between;padding:12px 14px 8px}
+.rgrid{flex:1;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 12px;align-content:start}
+.thumb{border-radius:var(--r2);padding:6px;cursor:pointer}
+.thumb:hover,.thumb.on{background:var(--raised)}
+.thumb .scr{position:relative;aspect-ratio:16/10;background:var(--base);border-radius:var(--r1);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.thumb .scr .w{position:absolute;background:var(--surface);border-radius:2px;box-shadow:0 0 0 1px var(--line-2)}
+.thumb .scr .tl{position:absolute;left:8px;right:8px;font-family:var(--mono);font-size:7px;font-weight:300;color:var(--text-3);line-height:1.6}
+.thumb .scr svg{position:absolute;width:8px;height:11px}
+.thumb .nm{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 0}
+.live{display:inline-flex;gap:5px;align-items:center}
+.live i{width:5px;height:5px;background:var(--text);animation:p 1.6s steps(2) infinite}
 .drawer .h{display:flex;align-items:center;gap:12px;padding:8px 16px;cursor:pointer}
 .drawer .h b{font-weight:500}
 .drawer .cols{display:none;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);height:168px}
@@ -202,6 +231,7 @@ body:not(.shownotes) .notes{display:none}
   <button data-s="sala">3 Sala en vivo</button>
   <button data-s="bandeja">4 Bandeja</button>
   <button data-s="espera">5 Te esperan</button>
+  <button data-s="oficina">6 Vista Oficina</button>
   <span class="r">
     <button id="bar">raíl ⇄ barra</button>
     <button id="kbtn">lanzador</button>
@@ -246,6 +276,19 @@ body:not(.shownotes) .notes{display:none}
       </div>
     </header>
     <div id="area" style="display:contents"></div>
+    <div class="drawer" id="drawer">
+            <div class="cols">
+        <div class="cl"><b>Jefe</b><p>reparto: Ana pagos, Kai interfaz</p><p>espera el entregable de Ana</p></div>
+        <div class="cl"><b>Ana</b> <span class="m">programación</span><p>pay.ts tiene 420 líneas</p><p>busco «timeout» en vez de leerlo entero</p><p>el test falla por el timeout</p></div>
+        <div class="cl"><b>Kai</b> <span class="m">navegador</span><p>abro localhost:3000/checkout</p><p>«Pagar» queda bajo el pliegue</p><p>espera respuesta: Stripe o Redsys</p></div>
+        <div class="cl"><b>tmp-3</b> <span class="m">laboratorio</span><p>npm test checkout</p><p>14 bien, 1 mal</p></div>
+      </div>
+    </div>
+    <footer class="vbar">
+      <div class="seg" role="tablist" aria-label="Vista"><button data-v="chat" aria-current="true">Chat <span class="m">Ctrl 1</span></button><button data-v="oficina">Oficina <span class="m">Ctrl 2</span></button></div>
+      <div class="think" id="dh"><span class="pulse"></span><b style="font-weight:500">Pensando</b><span class="t2">Ana · el test de pago falla por el timeout, subo a 30 s</span></div>
+      <span class="m">4 activos · Ctrl J</span>
+    </footer>
   </section>
 </div>
 
@@ -299,18 +342,21 @@ body:not(.shownotes) .notes{display:none}
       </div></div>
     </div>
     <aside class="pane"><div class="ptabs" id="ptabs"></div><div class="pbody" id="pbody"></div></aside>
-    <div class="drawer" id="drawer">
-      <div class="h" id="dh"><span class="pulse"></span><b>Pensando</b><span class="t2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ana · el test de pago falla por el timeout, subo a 30 s</span><span style="flex:1"></span><span class="m">4 activos · Ctrl J</span></div>
-      <div class="cols">
-        <div class="cl"><b>Jefe</b><p>reparto: Ana pagos, Kai interfaz</p><p>espera el entregable de Ana</p></div>
-        <div class="cl"><b>Ana</b> <span class="m">programación</span><p>pay.ts tiene 420 líneas</p><p>busco «timeout» en vez de leerlo entero</p><p>el test falla por el timeout</p></div>
-        <div class="cl"><b>Kai</b> <span class="m">navegador</span><p>abro localhost:3000/checkout</p><p>«Pagar» queda bajo el pliegue</p><p>espera respuesta: Stripe o Redsys</p></div>
-        <div class="cl"><b>tmp-3</b> <span class="m">laboratorio</span><p>npm test checkout</p><p>14 bien, 1 mal</p></div>
-      </div>
-    </div>
   </div>
 </template>
 
+<template id="t-office">
+  <div class="office">
+    <div class="stage" id="stage">
+      <div class="lg"><span class="m"><span style="display:inline-block;width:7px;height:7px;background:var(--text)"></span> trabajando</span><span class="m"><span style="display:inline-block;width:7px;height:7px;outline:1px dashed var(--text);outline-offset:-1px"></span> te espera</span><span class="m">▢ paquete</span></div>
+      <div class="mini"><span class="in">Escribe al jefe sin salir de la oficina…</span><button class="btn">Abrir chat</button><button class="send">↑</button></div>
+    </div>
+    <aside class="rooms">
+      <div class="h"><span class="m">SALAS EN VIVO · 4 ACTIVAS</span><span class="m">mosaico ▾</span></div>
+      <div class="rgrid" id="rgrid"></div>
+    </aside>
+  </div>
+</template>
 <script>
 const $=s=>document.querySelector(s);
 const PANES=['Oficina','Salas','Bandeja','Tareas','Pizarra','Navegador','Docs','Log'];
@@ -367,6 +413,7 @@ const SCREENS={
  chat:{pane:'Oficina',msgs:'base',notes:['Capas en vez de líneas: raíl, conversación y panel son tres tonos; casi no hay bordes.','Solo lleva borde lo que pide una acción (tarjetas de decisión, botones secundarios).','El plan y el equipo son listas, sin cajas anidadas.','Mono solo para metadatos, a 10,5 px y atenuada.']},
  sala:{pane:'Salas',msgs:'base',drawer:true,notes:['Cursores por forma: relleno, contorno y discontinuo (negro y blanco puro).','Cajón «Pensando» desplegado: columnas separadas por 1 px de luz, no por cajas.']},
  bandeja:{pane:'Bandeja',msgs:'base',notes:['Evidencia arriba, diff debajo; lo añadido se marca con un velo de luz y el signo, no con color.']},
+ oficina:{office:true,notes:['La barra inferior cambia de vista sin perder el proyecto: Chat (Ctrl 1) u Oficina (Ctrl 2).','La oficina ocupa todo el ancho; a la derecha, las salas en vivo en miniatura. Clic en una = abrirla en grande.','Puedes hablar con el jefe desde aquí con el compositor flotante.','«Pensando» vive en la misma barra, en las dos vistas.']},
  espera:{pane:'Oficina',msgs:'espera',queue:true,slash:true,notes:['«Te esperan» junta preguntas, aprobaciones y entregables de todos los proyectos.','La opción recomendada lleva contorno; el resto, solo superficie.']}};
 
 let CUR='chat';
@@ -377,12 +424,15 @@ function render(name){
   $('#crumb').innerHTML=s.home?'<b style="font-weight:500">Inicio</b>':'<span class="pj">tienda-web</span><span class="t3">/</span><button class="ch">Rediseño del checkout <span class="t3">▾</span></button>';
   $('#notes').innerHTML='<h4>QUÉ VES · POR QUÉ</h4><ul>'+s.notes.map(n=>'<li>'+n+'</li>').join('')+'</ul>';
   $('#pop').classList.toggle('on',!!s.queue);
-  $('#area').innerHTML=$(s.home?'#t-home':'#t-conv').innerHTML;
+  $('#area').innerHTML=$(s.home?'#t-home':s.office?'#t-office':'#t-conv').innerHTML;
+  $('.work').classList.toggle('home-only',!!s.home);
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-current',(b.dataset.v==='oficina')===!!s.office));
+  const d=$('#drawer');d.classList.toggle('open',!!s.drawer);$('#dh').onclick=()=>d.classList.toggle('open');
+  if(s.office){office();return}
   if(s.home){let x='';for(let i=0;i<7*48;i++){const v=Math.max(0,Math.sin(i*.37)+Math.sin(i*.11)-.2);x+=`<i style="opacity:${Math.max(.07,Math.min(1,v*.55)).toFixed(2)}"></i>`}$('#heat').innerHTML=x;return}
   $('#msgs').innerHTML=MSGS[s.msgs];
   $('#slash').hidden=!s.slash;if(s.slash)$('#cin').textContent='/';
   setPane(s.pane);
-  const d=$('#drawer');d.classList.toggle('open',!!s.drawer);$('#dh').onclick=()=>d.classList.toggle('open');
 }
 function setPane(p){
   $('#ptabs').innerHTML=PANES.map(n=>`<button aria-current="${n===p}">${n}</button>`).join('')+'<span class="sp"></span><button title="Sacar a ventana">⧉</button>';
@@ -400,6 +450,36 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.ctrlKey&&k==='k'
 const TH=[['','oscuro'],['oled','OLED'],['light','claro']];let ti=0;
 $('#theme').onclick=e=>{ti=(ti+1)%3;document.documentElement.dataset.theme=TH[ti][0];e.target.textContent='tema: '+TH[ti][1]};
 $('#tn').onchange=e=>document.body.classList.toggle('shownotes',e.target.checked);
+
+const ROOMS=[['Jefe',0,0,2,2,[[.8,.6,1]]],['Programación',2,0,3,2,[[3,.5,1],[3.9,.5,1]]],['Navegador',5,0,2,2,[[5.8,.6,0]]],['Reuniones',0,2,3,2,[]],['Laboratorio',3,2,2,2,[[3.8,2.5,1]]],['Biblioteca',5,2,2,2,[]],['Paquetería',2.5,4,2,1.2,[]]];
+function office(){
+  const W=34,H=19,ox=212,oy=44,P=(x,y)=>[ox+(x-y)*W,oy+(x+y)*H],pts=a=>a.map(q=>P(...q).join(',')).join(' ');
+  let g='';
+  for(const [n,x,y,w,h,emp] of ROOMS){
+    const c=[[x+.08,y+.08],[x+w-.08,y+.08],[x+w-.08,y+h-.08],[x+.08,y+h-.08]];
+    const wall=[[x+.08,y+.08],[x+w-.08,y+.08]].map(q=>P(...q)),wl=[[x+.08,y+h-.08],[x+.08,y+.08]].map(q=>P(...q));
+    g+=`<polygon points="${pts(c)}" style="fill:var(--panel);stroke:var(--line-2)"/>`;
+    g+=`<polygon points="${wall[0]} ${wall[1]} ${wall[1][0]},${wall[1][1]-14} ${wall[0][0]},${wall[0][1]-14}" style="fill:var(--raised);stroke:var(--line-2)"/>`;
+    g+=`<polygon points="${wl[0]} ${wl[1]} ${wl[1][0]},${wl[1][1]-14} ${wl[0][0]},${wl[0][1]-14}" style="fill:var(--hover);stroke:var(--line-2)"/>`;
+    const [lx,ly]=P(x+w/2,y+h/2);
+    g+=`<text x="${lx}" y="${ly+16}" text-anchor="middle" font-family="Martian Mono" font-size="8" font-weight="300" style="fill:var(--text-3)">${n.toUpperCase()}</text>`;
+    for(const [ex,ey,busy] of emp){const [px,py]=P(ex,ey);g+=busy?`<rect x="${px-4}" y="${py-14}" width="8" height="12" style="fill:var(--text)"/>`:`<rect x="${px-4}" y="${py-14}" width="8" height="12" fill="none" stroke-dasharray="2" style="stroke:var(--text)"/>`}
+  }
+  const [a1,a2]=P(3.5,1),[b1,b2]=P(3.5,4.4),[c1,c2]=P(4,3);
+  g+=`<path id="route" d="M${a1} ${a2} L${b1} ${b2} L${c1} ${c2}" fill="none" stroke-dasharray="2 4" style="stroke:var(--line-2)"/>`;
+  g+=`<rect x="-4" y="-4" width="8" height="8" fill="none" style="stroke:var(--text)"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></rect>`;
+  const [jx,jy]=P(.8,.6);g+=`<text x="${jx}" y="${jy-20}" text-anchor="middle" font-size="9" style="fill:var(--text)">♛</text>`;
+  $('#stage').insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 440 300" preserveAspectRatio="xMidYMid meet">${g}</svg>`);
+  const A='<svg viewBox="0 0 13 17"><path d="M1 1v14l4-4 3 6 2-1-3-6h5z" style="fill:var(--text);stroke:var(--text)"/></svg>';
+  const T=[
+   ['Programación','Ana, Leo',`<div class="w" style="left:6%;top:10%;width:58%;height:78%"></div><div class="w" style="left:58%;top:30%;width:36%;height:56%"></div>${A.replace('<svg','<svg style="left:40%;top:40%"')}`,true],
+   ['Navegador','Kai · te espera',`<div class="w" style="left:8%;top:8%;width:84%;height:84%"></div>${A.replace('<svg','<svg style="left:55%;top:58%"')}`,true],
+   ['Laboratorio','tmp-3',`<div class="tl" style="top:8px">$ npm test checkout<br>✓ 14 · ✗ 1<br>$ _</div>`,false],
+   ['Reuniones','vacía',`<div class="tl" style="top:42%;text-align:center">sin reunión</div>`,false]];
+  $('#rgrid').innerHTML=T.map(([n,w,inner,on],i)=>`<div class="thumb ${i===0?'on':''}"><div class="scr">${inner}</div><div class="nm"><span>${n} <span class="t3">· ${w}</span></span>${on?'<span class="live m"><i></i>vivo</span>':''}</div></div>`).join('');
+}
+document.addEventListener('click',e=>{const v=e.target.closest('[data-v]');if(v)location.hash=v.dataset.v==='oficina'?'oficina':'chat'});
+addEventListener('keydown',e=>{if(e.ctrlKey&&(e.key==='1'||e.key==='2')){e.preventDefault();location.hash=e.key==='2'?'oficina':'chat'}});
 addEventListener('hashchange',()=>render(location.hash.slice(1)));
 render(location.hash.slice(1)||'chat');
 </script>
