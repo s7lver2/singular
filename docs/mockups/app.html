@@ -1841,6 +1841,90 @@ kbd.k2{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:5px;
 .bcm.on{opacity:1}.bcm.on .masc{animation:bhop .55s var(--eo)}.bcm.on span{color:var(--text)}
 @keyframes bhop{40%{transform:translateY(-16px)}}
 
+/* Proveedores: de grandes a lista */
+.tsc .lay.gone.nos{transform:none}
+.tpbig{position:absolute;inset:0;display:flex;gap:40px;align-items:center;justify-content:center;transition:opacity .3s var(--eo)}
+.tpbig .tl{visibility:hidden}
+.tpbig .tvs2{white-space:nowrap;font-family:var(--mono);font-size:10px;color:var(--text-3);margin-top:3px;text-align:center}
+.tpbig.out{opacity:0;pointer-events:none}
+.tpmain{position:absolute;inset:0;display:grid;grid-template-columns:340px 1fr;gap:20px;padding:28px}
+.tplist{display:flex;flex-direction:column;gap:10px;justify-content:center;position:relative;z-index:1}
+.tpr{display:flex;align-items:center;gap:12px;height:64px;padding:0 14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);text-align:left;color:var(--text);transition:box-shadow .25s,opacity .3s}
+.tpr.on{box-shadow:inset 0 0 0 1.5px var(--text)}.tpr:not(.on){opacity:.5}
+.tpr>*:not(.lw){transition:opacity .45s var(--eo) .55s}
+.tpr .lw{position:relative;width:36px;height:36px;border-radius:11px;background:var(--base);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;flex:none;will-change:transform}
+.tpr .lw .lgo{width:18px;height:18px}
+.tpr .tx{flex:1;display:flex;flex-direction:column;min-width:0}.tpr b{font-weight:500;font-size:14px}.tpr .tx .m{font-size:9.5px;color:var(--text-3)}
+.tpr .tvs{font-family:var(--mono);font-size:10px;color:var(--text-3);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.tpr .tvs .lnk{font:inherit;color:var(--text);text-decoration:underline;text-underline-offset:2px}
+.tpr.ok .tvs{color:var(--text)}
+.tpr .ok9{position:absolute;right:-6px;bottom:-6px;width:17px;height:17px;border-radius:50%;background:var(--text);color:var(--inv);display:grid;place-items:center;box-shadow:0 0 0 3px var(--panel);transform:scale(0);transition:transform .5s var(--eo)}
+.tpr .ok9 .ic{width:10px;height:10px}
+.tpr.ok .ok9{transform:none}
+.tpr.bad{box-shadow:inset 0 0 0 1.5px var(--text-2);animation:tshake .4s}
+.tpmain.big .tpr{box-shadow:none}.tpmain.big .tpr>*:not(.lw){opacity:0;transition:none}
+.tpmain.big .lw .lgo{animation:tpop .75s var(--eo) both}
+.tpmain.big .lw{box-shadow:inset 0 0 0 .5px var(--line)}
+.thub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .5s var(--eo) .5s}
+.tpmain.big .thub{opacity:0;transition:none}
+.thc{position:relative;width:120px;height:120px;border-radius:36px;background:var(--base);box-shadow:inset 0 0 0 1px var(--line-2);display:grid;place-items:center}
+.thc .lg3{width:58px;height:58px}
+.thc::after{content:"";position:absolute;inset:0;border-radius:36px;box-shadow:0 0 0 1.5px var(--text);opacity:0}
+.thc.pulse::after{animation:tpulse .9s var(--eo)}
+.thub b{font-weight:500}.thub .m{font-size:10px;color:var(--text-3)}
+.tlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tlines path{fill:none;stroke:var(--line-2);stroke-width:1.5;stroke-linecap:round}
+.tlines path.on{stroke:var(--text-3)}
+.tlines .pk{fill:var(--text)}
+.tlines .xx{stroke:var(--text);stroke-width:1.5;stroke-linecap:round;animation:upop .5s var(--eo) both;transform-box:fill-box;transform-origin:center}
+/* Errores animados */
+.aerr{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;overflow:visible}
+.aerr circle:first-child{stroke-dasharray:1;stroke-dashoffset:1;animation:adraw .6s var(--eo) .1s forwards;transform:rotate(-90deg);transform-origin:center;transform-box:fill-box}
+.aerr path{stroke-dasharray:1;stroke-dashoffset:1;animation:adraw .35s var(--eo) .55s forwards}
+.aerr .dt{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:center;animation:upop .45s var(--eo) .85s both}
+@keyframes adraw{to{stroke-dashoffset:0}}
+.aok{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.aok *{stroke-dasharray:1;stroke-dashoffset:1;animation:adraw .5s var(--eo) forwards}.aok path{animation-delay:.35s}
+.cwarn{animation:cwin .5s var(--eo) both;transform-origin:top center}
+@keyframes cwin{from{opacity:0;transform:translateY(-8px) scale(.98);clip-path:inset(0 0 100% 0 round 10px)}to{clip-path:inset(0 0 0 0 round 10px)}}
+.cwarn>.ic,.cwarn>svg{animation:upop .5s var(--eo) .15s both}
+.cwarn.bad{animation:cwin .5s var(--eo) both,tshake .45s .55s}
+.cwarn.bye{animation:cwout .28s var(--eo) forwards}
+@keyframes cwout{to{opacity:0;transform:translateY(-6px) scale(.98)}}
+.fail2{border-radius:var(--r2);box-shadow:inset 0 0 0 1px var(--text-2);padding:14px 16px;animation:cwin .5s var(--eo) both,tshake .45s 1.1s}
+.fail2.again{animation:tshake .45s}
+.fail2 .fh{display:flex;gap:11px;align-items:flex-start}
+.fail2 .fh b{font-weight:500}.fail2 .fh .t3{font-size:13px;margin-top:1px}
+.fcode{margin-left:auto;font-size:10px;height:20px;padding:0 7px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line-2);display:inline-flex;align-items:center;color:var(--text-2);white-space:nowrap}
+.fpath{display:flex;align-items:center;margin:14px 0 12px}
+.fn{display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line-2);font-size:12px;white-space:nowrap;animation:enter .4s var(--eo) both;transition:box-shadow .3s}
+.fn .ic,.fn .lgo{width:13px;height:13px}.flg{display:contents}.fn .m{font-size:9.5px;color:var(--text-3)}
+.fn.bad{box-shadow:inset 0 0 0 1.5px var(--text)}
+.fseg{flex:1;min-width:22px;height:12px;position:relative;margin:0 4px}
+.fseg i{position:absolute;top:50%;height:1px;width:50%;background:var(--text-3);transform-origin:left;animation:fgrow .35s var(--eo) both}
+.fseg i:first-child{left:0}.fseg i:nth-child(2){left:50%}
+@keyframes fgrow{from{transform:scaleX(0)}}
+.fseg.brk i:first-child{animation:fgrow .35s var(--eo) both,fbl .5s var(--eo) .95s forwards}
+.fseg.brk i:nth-child(2){animation:fgrow .35s var(--eo) both,fbr .5s var(--eo) .95s forwards}
+@keyframes fbl{to{transform:translateX(-5px) rotate(-14deg) scaleX(.7)}}
+@keyframes fbr{to{transform:translateX(9px) rotate(12deg) scaleX(.6)}}
+.fseg .x{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;display:grid;place-items:center;opacity:0;animation:upop .45s var(--eo) 1.1s both}
+.fseg .x .ic{width:12px;height:12px}
+.fseg.fix i{background:var(--text);animation:fgrow .45s var(--eo) both}.fseg.fix .x{display:none}
+.fn .ld{width:13px;height:13px}
+.fsave{display:flex;gap:7px;align-items:center;font-size:12.5px;color:var(--text-2)}
+.fretry{display:flex;flex-direction:column;gap:6px;margin:12px 0 2px}
+.fretry .m{font-size:10px;color:var(--text-3)}.fretry b{color:var(--text);font-weight:400;font-variant-numeric:tabular-nums}
+.fbar{height:2px;border-radius:1px;background:var(--line);overflow:hidden}
+.fbar i{display:block;height:100%;background:var(--text-2);transform-origin:left}
+.fdet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--eo)}
+.fdet>div{overflow:hidden}
+.fdet pre{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--base);font:10.5px/1.7 var(--mono);color:var(--text-2);white-space:pre-wrap}
+.fail2.det .fdet{grid-template-rows:1fr}
+.fail2 .acts{margin-top:12px}
+.fail2.fixed{box-shadow:inset 0 0 0 1px var(--line-2)}
+.fail2.fixed .fpath,.fail2.fixed .fretry,.fail2.fixed .acts,.fail2.fixed .fdet,.fail2.fixed .fsave{display:none}
+
 /* Uso: slider de barras (ref 557) */
 .usl{padding:16px 0 18px}.usl+.usl{box-shadow:inset 0 1px 0 var(--line)}
 .usl .uh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
@@ -2362,6 +2446,7 @@ body:not(.shownotes) .notes{opacity:0;transform:translateY(8px);pointer-events:n
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const AERR='<svg class="aerr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" pathLength="1"/><path d="M12 7v6" pathLength="1"/><circle class="dt" cx="12" cy="16.6" r="1.2"/></svg>',AOK='<svg class="aok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" pathLength="1"/><path d="m7.5 12.5 3 3 6-6.5" pathLength="1"/></svg>';
 const I=(n,c='')=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const fmt=n=>n.toLocaleString('es-ES');
 let GEN=0; // cancela bucles asíncronos al cambiar de pantalla
@@ -2433,9 +2518,15 @@ cargando:`<div class="you">Migra la base de datos a Postgres.</div>
  <div class="loading"><span class="dm big glyph" id="glyph" style="width:34px;height:34px;gap:2px"></span><span class="scr" id="scr">leyendo el repo</span></div>
  <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px"><div class="sk" style="width:86%"></div><div class="sk" style="width:72%"></div><div class="sk" style="width:40%"></div></div></div>`,
 error:`<div class="you">Migra la base de datos a Postgres.</div>
- <div class="fail"><div class="h">${I('circle-alert')}<b style="font-weight:500">El jefe no ha podido responder</b><span class="m" style="margin-left:auto">402 · Nous</span></div>
- <div class="t2">Nous rechaza la petición por saldo insuficiente. Tu mensaje se ha guardado.</div>
- <div class="acts"><button class="btn solid">${I('rotate-cw','s')}Reintentar</button><button class="btn line">${I('cpu','s')}Usar Nemotron 3.5 esta vez</button><button class="btn" data-go="proveedores">${I('plug','s')}Abrir proveedores</button></div></div>`};
+ <div class="fail2" role="alert"><div class="fh">${AERR}<div><b>El jefe no ha podido responder</b><div class="t3">Nous rechaza la petición: no te queda saldo en Nous.</div></div><span class="fcode m">402 · intento <span class="fat">1</span> de 3</span></div>
+ <div class="fpath"><span class="fn" style="animation-delay:.2s">${I('users','s')}Tú</span><span class="fseg"><i style="animation-delay:.35s"></i><i style="animation-delay:.45s"></i></span><span class="fn" style="animation-delay:.5s">${AV('Jefe')}Jefe<span class="m">Hermes 4</span></span><span class="fseg brk"><i style="animation-delay:.65s"></i><i style="animation-delay:.75s"></i><span class="x">${I('x','s')}</span></span><span class="fn bad fprov" style="animation-delay:.8s"><span class="flg"></span><span class="fpn">Nous</span><span class="m fpm">sin saldo</span></span></div>
+ <div class="fsave">${I('check','s')}Tu mensaje está guardado: no se pierde nada.</div>
+ <div class="fretry"><span class="m">Reintento automático en <b class="fsec">15</b> s</span><span class="fbar"><i></i></span></div>
+ <div class="acts"><button class="btn solid" data-f="retry">${I('rotate-cw','s')}Reintentar ahora</button><button class="btn line" data-f="alt">${I('cpu','s')}Usar Nemotron 3.5 esta vez</button><button class="btn" data-go="proveedores">${I('plug','s')}Recargar saldo</button><button class="btn" data-f="det">Detalles</button></div>
+ <div class="fdet"><div><pre>POST inference-api.nousresearch.com/v1/chat/completions
+402 Payment Required
+{"error":{"type":"insufficient_quota","message":"Balance too low"}}
+modelo: hermes-4-405b · 14:32:07</pre></div></div></div>`};
 
 const PANES=[['Oficina','building-2','Las salas en directo, en isométrico'],['Salas','monitor','Pantallas y terminales de cada sala'],['Bandeja','package','Entregables que esperan revisión'],['Tareas','list-checks','El plan del jefe, tarea a tarea'],['Navegador','globe','El navegador compartido con Kai'],['Log','scroll-text','Todo lo que pasa, línea a línea'],['Contexto','brain','Qué ocupa la memoria del jefe']];
 let OPEN=['Oficina','Navegador','Log','Contexto'],ACT='Oficina',PG=0;
@@ -2606,7 +2697,7 @@ function render(name){
   if(s.home)return home(g);
   if(s.page){const h=$('#area h1');if(h&&!RM)scrambleOnce(h,h.textContent);return PAGES[s.page](g)}
   if(s.office)return officeView(g);
-  $('#msgs').innerHTML=MSGS[s.msgs];$('#msgs').classList.add('stg');[...$('#msgs').children].forEach((c,i)=>c.style.setProperty('--i',i));icons($('#msgs'));
+  $('#msgs').innerHTML=MSGS[s.msgs];if(s.msgs==='error')setTimeout(()=>failWire($('#msgs')),0);$('#msgs').classList.add('stg');[...$('#msgs').children].forEach((c,i)=>c.style.setProperty('--i',i));icons($('#msgs'));
   if(s.slash){$('#cbox').insertAdjacentHTML('afterbegin',`<div class="slash"><div>${I('at-sign','s')}<span>/say <span class="t3">empleado</span></span><span class="m">hablar directo</span></div><div>${I('arrow-up-down','s')}<span>/mode</span><span class="m">cambiar modo</span></div><div>${I('users','s')}<span>/new</span><span class="m">crear empleado</span></div><div>${I('monitor','s')}<span>/room</span><span class="m">abrir sala</span></div></div>`);$('#cin').value='/';$('#cbox').classList.add('has')}
   composer($('#cbox'),['Escribe al jefe. @ menciona, / comandos'],g,true);
   setPane(s.pane,g);
@@ -2838,9 +2929,9 @@ function modelPicker(box){
 }
 /* Adjuntar: menú, arrastrar y soltar, fichas */
 function clearWarn(box){box._w?.remove();box._w=null}
-function warn(box,kind,ic,title,body,acts){clearWarn(box);const w=document.createElement('div');w.className='cwarn '+(kind||'');
+function warn(box,kind,ic,title,body,acts){clearWarn(box);const w=document.createElement('div');w.className='cwarn '+(kind||'');w.setAttribute('role',kind==='bad'?'alert':'status');if(kind==='bad')ic=AERR;
   w.innerHTML=`${ic}<div style="flex:1;min-width:0"><b>${title}</b><div class="t2">${body}</div><div class="acts">${acts.map(([l,p],i)=>`<button class="btn ${p?'solid':'line'}" data-i="${i}">${l}</button>`).join('')}</div></div><button class="x2" aria-label="Cerrar">${I('x','s')}</button>`;
-  box.before(w);box._w=w;$$('.acts button',w).forEach(b=>b.onclick=()=>{w.remove();acts[+b.dataset.i][2]()});$('.x2',w).onclick=()=>w.remove()}
+  box.before(w);box._w=w;const bye=()=>{w.classList.add('bye');setTimeout(()=>w.remove(),280)};$$('.acts button',w).forEach(b=>b.onclick=()=>{bye();acts[+b.dataset.i][2]()});$('.x2',w).onclick=bye}
 /* ---------- Chat: enviar, pensar, responder en streaming, menciones y comandos ---------- */
 const REPLIES=[['Hecho: se lo paso a Ana, que ya tiene el contexto del pago. Te aviso cuando haya entregable con su prueba.',['Ana']],
  ['Buena idea. Lo apunto como tarea nueva y lo hará Kai en cuanto termine la revisión del móvil.',['Kai']],
@@ -3489,7 +3580,7 @@ const PAGES={
    const av=$('#aver',S);if(av){const T='versión 0.1 · F0.5 · todo corre en tu equipo';let k=0;(function ty(){if(g!==GEN||!av.isConnected)return;av.textContent=T.slice(0,k);if(k++<T.length)setTimeout(ty,RM?0:22)})();
      const lg=$('.lg3',S);lg.onclick=()=>{lg.style.display='none';void lg.offsetWidth;lg.style.display=''};
      $('#aupd',S).onclick=e=>{const b=e.currentTarget;b.innerHTML=`${LD.ring(.3,1)}Buscando…`;setTimeout(()=>b.innerHTML=`${I('check','s')}Estás al día`,1300)};$('#atut',S).onclick=()=>tutorial()}
-   const qr=$('#qr',S);if(qr&&!pair){const gen=()=>{const seed=Math.random()*99;qr.innerHTML=Array.from({length:625},(_,i)=>{const x=i%25,y=i/25|0,f=(a,b)=>x>=a&&x<a+7&&y>=b&&y<b+7,fin=f(0,0)||f(18,0)||f(0,18);let on;if(fin){const cx=x<7?x:x-18,cy=y<7?y:y-18;on=cx===0||cx===6||cy===0||cy===6||(cx>=2&&cx<=4&&cy>=2&&cy<=4)}else on=rnd(i+seed)>.52;return `<i class="${on?'on':''}" style="animation-delay:${(x+y)*14}ms"></i>`}).join('')};gen();$('#qrr',S).onclick=gen}
+   const qr=$('#qr',S);if(qr&&!$('#mstp',S)){const gen=()=>{const seed=Math.random()*99;qr.innerHTML=Array.from({length:625},(_,i)=>{const x=i%25,y=i/25|0,f=(a,b)=>x>=a&&x<a+7&&y>=b&&y<b+7,fin=f(0,0)||f(18,0)||f(0,18);let on;if(fin){const cx=x<7?x:x-18,cy=y<7?y:y-18;on=cx===0||cx===6||cy===0||cy===6||(cx>=2&&cx<=4&&cy>=2&&cy<=4)}else on=rnd(i+seed)>.52;return `<i class="${on?'on':''}" style="animation-delay:${(x+y)*14}ms"></i>`}).join('')};gen();$('#qrr',S).onclick=gen}
   };
   $$('button',nav).forEach(b=>b.onclick=()=>show(b.dataset.n));requestAnimationFrame(()=>show('Apariencia'));
  }};
@@ -3587,6 +3678,22 @@ $('#launch').onclick=e=>{if(e.target.id==='launch')lclose()};
 
 /* ---------- Tema con barrido circular ---------- */
 const TH=['','oled','light'],TN={'':'oscuro',oled:'OLED',light:'claro'};
+/* ---------- Error del chat: reintento, alternativa y detalles ---------- */
+function failWire(root){const F=$('.fail2',root);if(!F)return;let at=1,tm=0,left=15,busy=0;const bar=$('.fbar i',F),sec=$('.fsec',F),pv=$('.fprov',F),sg=$$('.fseg',F)[1];$('.flg',F).innerHTML=LG('nousresearch');
+  const count=n=>{clearInterval(tm);left=n;sec.textContent=n;bar.style.transition='none';bar.style.transform='none';void bar.offsetWidth;bar.style.transition=`transform ${n}s linear`;bar.style.transform='scaleX(0)';
+    tm=setInterval(()=>{if(!F.isConnected)return clearInterval(tm);sec.textContent=--left;if(left<=0){clearInterval(tm);retry()}},1000)};
+  const retry=()=>{if(busy||at>=3)return;busy=1;clearInterval(tm);$('.fretry .m',F).innerHTML='Reintentando…';pv.classList.remove('bad');$('.fpm',F).innerHTML=LD.ring(.3,1);
+    setTimeout(()=>{if(!F.isConnected)return;busy=0;at++;$('.fat',F).textContent=at;pv.classList.add('bad');$('.fpm',F).textContent='sin saldo';sg.classList.remove('brk');void sg.offsetWidth;sg.classList.add('brk');F.classList.remove('again');void F.offsetWidth;F.classList.add('again');
+      if(at>=3){$('.fretry',F).innerHTML='<span class="m">Tres intentos fallidos. Prueba con otro modelo o recarga saldo.</span>'}else{$('.fretry .m',F).innerHTML='Reintento automático en <b class="fsec">30</b> s';count(30)}},1400)};
+  F.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;
+    if(f==='det'){F.classList.toggle('det');b.textContent=F.classList.contains('det')?'Ocultar detalles':'Detalles'}
+    if(f==='retry')retry();
+    if(f==='alt'){clearInterval(tm);busy=1;pv.classList.remove('bad');pv.innerHTML=`${LD.ring(.3,1)}<span>Nemotron 3.5 Super</span><span class="m">OpenRouter</span>`;sg.classList.remove('brk');sg.classList.add('fix');
+      setTimeout(()=>{if(!F.isConnected)return;pv.innerHTML=`${I('check','s')}<span>Nemotron 3.5 Super</span><span class="m">OpenRouter</span>`;icons(pv)},1100);
+      setTimeout(()=>{if(!F.isConnected)return;F.classList.add('fixed');F.setAttribute('role','status');$('.aerr',F).outerHTML=AOK;$('.fh b',F).textContent='Resuelto con Nemotron 3.5 Super';$('.fh .t3',F).textContent='Solo para este mensaje. El jefe vuelve a Hermes 4 cuando recargues.';$('.fcode',F).remove();
+        const w=document.createElement('div');w.className='mwrap';w.style.animation='enter .4s var(--eo) both';w.innerHTML=`<div class="who-h">${AV('Jefe')}<b>Jefe</b><span class="m">Nemotron 3.5 Super</span></div><p class="t2" style="margin-top:4px"></p>`;F.after(w);
+        const tx='Vale. Primero hago una copia de la base actual, luego Leo prepara el esquema en Postgres en su sala y lo pruebo con datos de ejemplo antes de tocar nada tuyo.',pe=$('p',w);let i=0;(function ty(){if(!pe.isConnected)return;pe.textContent=tx.slice(0,i+=3);if(i<tx.length)setTimeout(ty,24)})()},1900)}});
+  count(15)}
 /* ---------- Vórtice: partículas que caen hacia un punto (arranque y tutorial) ---------- */
 function vortex(cv,o={}){const x=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),P=[],hole=o.hole||60;let W=0,H=0,cx=0,cy=0,R=0,sp=o.sp||1,live=1;
   const fit=()=>{const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
@@ -3613,7 +3720,7 @@ function bootMatrix(cv){const x=cv.getContext('2d'),dpr=Math.min(2,devicePixelRa
       x.globalAlpha=a;x.fillRect(d.x-z/2,d.y-z/2,z,z)}
     RM||requestAnimationFrame(f)};f();
   return{upd:v=>{p=v;RM&&f()},fin:()=>{end=1;RM&&f()},stop:()=>live=0}}
-function boot(done,v){if($('.boot'))return;try{v=v||new URLSearchParams(location.search).get('boot')||localStorage.getItem('sg-boot')}catch(e){}if(!BOOTV.includes(v))v='vórtice';
+function boot(done,v){if($('.boot'))return;try{v=v||new URLSearchParams(location.search).get('boot');if(!v){const i=((+localStorage.getItem('sg-booti')||0)+1)%BOOTV.length;localStorage.setItem('sg-booti',i);v=BOOTV[i]}}catch(e){}if(!BOOTV.includes(v))v='vórtice';const db=$('#dboot');if(db)db.textContent='arranque: '+v;
   const B=document.createElement('div');B.className='boot';const N=56,CR=[['mini','ANA'],['tensor','KAI'],['opus','JEFE'],['qwen','LEO'],['sol','IRIS']],WK=[2,0,1,3,4];
   const ST=v==='equipo'?['Despertando al jefe','Despertando a Ana','Despertando a Kai','Despertando a Leo','Despertando a Iris']:v==='matriz'?['Leyendo la configuración','Montando Podman','Cargando las imágenes base','Abriendo las salas','Conectando con Claude Code']:['Arrancando el demonio','Montando Podman','Abriendo las salas','Despertando a los empleados','Conectando con Claude Code'];
   const vis=v==='equipo'?`<div class="bcrew">${CR.map(([c,n],k)=>`<div class="bcm" style="--k:${k}">${MZ(c,'sleep')}<span>${n}</span></div>`).join('')}</div>`:v==='matriz'?'<canvas></canvas>':`<canvas></canvas>${LG3()}`;
@@ -3647,16 +3754,37 @@ function tutorial(){if($('.tut'))return;const T=document.createElement('div');T.
     h:()=>`<canvas class="tamb"></canvas><div class="twel">${LG3()}<div class="abt" style="padding:0"><div class="nmx2">${[...'Singular'].map((c,k)=>`<span style="--k:${k}">${c}</span>`).join('')}</div></div><div class="bby2">by singularity</div><div class="crew3">${['opus','mini','tensor','qwen','sol'].map((c,k)=>`<span style="--k:${k}">${MZ(c,k?'idle':'walk')}</span>`).join('')}</div></div>`,
     run:d=>vortex($('.tamb',d),{at:$('.lg3',d),hole:70,n:170})},
    {k:'PASO 1 DE 7',t:'Conecta tu proveedor gratuito',d:'Busco lo que ya tienes instalado. Marca los que quieras usar: uso tu sesión, sin claves y sin pagar aparte.',
-    h:()=>`<div class="lay" id="tl1"><div class="tscan"><div class="radar" id="trad"></div><div class="tlog" id="tlog"></div></div></div><div class="lay gone" id="tl2"><div class="tpw"><div class="tph"><span class="m">3 ENCONTRADOS EN ESTE EQUIPO</span><span class="t3">Toca una tarjeta para incluirla o quitarla</span></div><div class="tprov2">${TPV.map(([l,n,v,pa],k)=>`<button class="tpc on" style="--k:${k}" aria-pressed="true"><span class="tcb">${I('check','s')}</span><span class="tg m">v${v}</span><span class="lg">${LG(l)}</span><b>${n}</b><span class="pa m">${pa}</span><span class="tps">se conectará</span><i class="pr"></i></button>`).join('')}</div></div></div>`,
-    run:(d,W,nx,next)=>{nx.disabled=true;nx.textContent='Buscando…';const lg=$('#tlog',d),rd=$('#trad',d);
+    h:()=>`<div class="lay" id="tl1"><div class="tscan"><div class="radar" id="trad"></div><div class="tlog" id="tlog"></div></div></div><div class="lay gone nos" id="tl2"><div class="tpmain big"><svg class="tlines"></svg><div class="tplist">${TPV.map(([l,n,v,pa],k)=>`<button class="tpr on" data-k="${k}" aria-pressed="true"><span class="tcb">${I('check','s')}</span><span class="lw">${LG(l)}<span class="ok9">${I('check','s')}</span></span><span class="tx"><b>${n}</b><span class="m">${pa}</span></span><span class="tvs">v${v}</span></button>`).join('')}</div><div class="thub"><div class="thc"></div><b>Singular</b><span class="m" id="thst">elige y conecta</span></div></div><div class="tpbig">${TPV.map(([l,n,v],k)=>`<div class="tpv" style="animation-delay:${k*140}ms"><div class="tl"></div><div><b>${n}</b><div class="tvs2">encontrado · ${v}</div></div></div>`).join('')}</div></div>`,
+    run:(d,W,nx,next)=>{nx.disabled=true;nx.textContent='Buscando…';const lg=$('#tlog',d),rd=$('#trad',d),NS='http://www.w3.org/2000/svg';
       const L=[['','$ singular detecta'],['','buscando en PATH y en ~/.config…'],...TPV.map(([l,n,v,pa])=>[l,`<b>${n}</b> ${v} · ${pa}`]),['','3 encontrados']];
       L.forEach(([l,x],k)=>W(260+k*330,()=>{lg.insertAdjacentHTML('beforeend',`<div>${l?LG(l):'<span style="width:13px"></span>'}<span>${x}</span></div>`);if(l){const a=k*1.7,r=20+k*9;rd.insertAdjacentHTML('beforeend',`<i class="bl3" style="left:${65+Math.cos(a)*r}px;top:${65+Math.sin(a)*r}px"></i>`)}}));
-      const cards=()=>$$('.tpc',d),sel=()=>cards().filter(t=>t.classList.contains('on')),lab=()=>{const n=sel().length;nx.textContent=n?`Conectar ${n===3?'los 3':n===1?'1':'los '+n}`:'Saltar este paso';nx.onclick=n?conn:next};
-      W(260+L.length*330+350,()=>{$('#tl1',d).classList.add('gone');$('#tl2',d).classList.remove('gone');nx.disabled=false;lab();
-        cards().forEach(t=>t.onclick=()=>{if(d.classList.contains('busy'))return;const on=t.classList.toggle('on');t.setAttribute('aria-pressed',on);$('.tps',t).textContent=on?'se conectará':'no se conectará';lab()})});
-      const conn=()=>{d.classList.add('busy');nx.disabled=true;nx.textContent='Conectando…';const S=sel();TUT.p=S.length;cards().filter(t=>!S.includes(t)).forEach(t=>$('.tps',t).textContent='omitido');
-        S.forEach((t,k)=>{W(k*450,()=>{t.classList.add('ing');$('.tps',t).innerHTML=`${LD.dots3()}conectando`});W(k*450+1350,()=>{t.classList.replace('ing','ok');$('.tps',t).textContent='conectado'})});
-        W(S.length*450+1500,()=>{nx.disabled=false;nx.textContent='Siguiente';nx.onclick=next})}}},
+      const main=$('.tpmain',d),big=$('.tpbig',d),rows=()=>$$('.tpr',d),sel=()=>rows().filter(t=>t.classList.contains('on')),st=(r,x,ld)=>{$('.tvs',r).innerHTML=(ld?LD.dots3():'')+x};
+      const lab=()=>{const n=sel().length;nx.textContent=n?`Conectar ${n===3?'los 3':n===1?'1':'los '+n}`:'Saltar este paso';nx.onclick=n?conn:next};
+      const T0=260+L.length*330+350;
+      W(T0,()=>{$('#tl1',d).classList.add('gone');$('#tl2',d).classList.remove('gone');const tl=$$('.tpbig .tl',d);
+        $$('.tpr .lw',d).forEach((l,k)=>{const A=tl[k].getBoundingClientRect(),B=l.getBoundingClientRect();l.style.transition='none';l.style.transform=`translate(${A.left+A.width/2-B.left-B.width/2}px,${A.top+A.height/2-B.top-B.height/2}px) scale(${A.width/B.width})`;$('.lgo',l).style.animationDelay=k*140+'ms'})});
+      W(T0+1700,()=>{big.classList.add('out');main.classList.remove('big');$('.thc',d).innerHTML=LG3();
+        $$('.tpr .lw',d).forEach((l,k)=>{l.style.transition=`transform .95s cubic-bezier(.22,1,.36,1) ${k*90}ms`;l.style.transform=''});
+        W(900,()=>{nx.disabled=false;lab();rows().forEach(t=>t.onclick=()=>{if(d.classList.contains('busy'))return;const on=t.classList.toggle('on');t.setAttribute('aria-pressed',on);lab()})})});
+      let herm=0,nok=0;const hub=()=>{const h=$('.thc',d);h.classList.remove('pulse');void h.offsetWidth;h.classList.add('pulse');$('#thst',d).textContent=nok?`${nok} conectado${nok>1?'s':''}`:'sin conectar'};
+      const pk=(P,Lg,reach,dur)=>{const c=[0,1,2].map(()=>{const e=document.createElementNS(NS,'circle');e.setAttribute('r','2.6');e.setAttribute('class','pk');P.parentNode.appendChild(e);return e}),t0=performance.now();
+        (function f(t){const q=(t-t0)/dur;if(q>=1||!P.isConnected){c.forEach(e=>e.remove());return}c.forEach((e,i)=>{const u=((q*1.6+i*.22)%1)*reach,pt=P.getPointAtLength(u*Lg);e.setAttribute('cx',pt.x);e.setAttribute('cy',pt.y);e.style.opacity=u<.04?u*25:1});requestAnimationFrame(f)})(t0)};
+      const ok=(r,P)=>{r.classList.remove('ing','bad');r.classList.add('ok');P.classList.add('on');P.style.strokeDasharray='none';$$('.xx',P.parentNode).forEach(x=>x.remove());nok++;TUT.p=nok;st(r,'conectado');hub();
+        const e=document.createElementNS(NS,'circle');e.setAttribute('r','2');e.setAttribute('class','pk');e.innerHTML=`<animateMotion dur="2.6s" repeatCount="indefinite" path="${P.getAttribute('d')}"/>`;P.parentNode.appendChild(e)};
+      const bad=(r,P,Lg)=>{r.classList.remove('ing');r.classList.add('bad');const g=Lg*.55;P.style.strokeDasharray=`${g} 14 ${Lg}`;const m=P.getPointAtLength(g+7);
+        P.parentNode.insertAdjacentHTML('beforeend',`<g class="xx"><line x1="${m.x-4}" y1="${m.y-4}" x2="${m.x+4}" y2="${m.y+4}"/><line x1="${m.x+4}" y1="${m.y-4}" x2="${m.x-4}" y2="${m.y+4}"/></g>`);
+        $('.tvs',r).innerHTML='sesión caducada · <span class="lnk" role="button" tabindex="0">volver a entrar</span>';
+        $('.lnk',r).onclick=e=>{e.stopPropagation();r.classList.remove('bad');r.classList.add('ing');st(r,'abriendo el navegador',1);$$('.xx',P.parentNode).forEach(x=>x.remove());P.style.strokeDasharray=`${Lg}`;P.style.strokeDashoffset=0;
+          W(1300,()=>{st(r,'verificando',1);pk(P,Lg,1,900)});W(2300,()=>{herm=1;ok(r,P);nx.textContent='Siguiente'})}};
+      const conn=()=>{d.classList.add('busy');nx.disabled=true;nx.textContent='Conectando…';const S=sel(),svg=$('.tlines',d),mr=main.getBoundingClientRect(),hb=$('.thc',d).getBoundingClientRect();
+        rows().filter(t=>!S.includes(t)).forEach(t=>st(t,'omitido'));$('#thst',d).textContent='conectando…';
+        S.forEach((r,k)=>{const R=r.getBoundingClientRect(),x1=R.right-mr.left+8,y1=R.top+R.height/2-mr.top,x2=hb.left-mr.left-10,y2=hb.top+hb.height/2-mr.top+(k-(S.length-1)/2)*16;
+          const P=document.createElementNS(NS,'path');P.setAttribute('d',`M${x1} ${y1}C${x1+80} ${y1} ${x2-80} ${y2} ${x2} ${y2}`);svg.appendChild(P);const Lg=P.getTotalLength();P.style.strokeDasharray=Lg;P.style.strokeDashoffset=Lg;
+          const fails=r.dataset.k==='2'&&!herm,t0=k*650;
+          W(t0,()=>{r.classList.add('ing');st(r,'abriendo sesión',1);P.style.transition='stroke-dashoffset .7s var(--eo)';P.style.strokeDashoffset=0});
+          W(t0+750,()=>{st(r,fails?'comprobando el token':'verificando',1);pk(P,Lg,fails?.55:1,950)});
+          W(t0+1750,()=>fails?bad(r,P,Lg):ok(r,P))});
+        W((S.length-1)*650+1950,()=>{if(!nok)$('#thst',d).textContent='sin conectar';nx.disabled=false;nx.textContent='Siguiente';nx.onclick=next})}}},
    {k:'PASO 2 DE 7',t:'Trae tus conversaciones',d:'Importo tu historial de Claude Code, Codex y Hermes para que el jefe sepa en qué andabas. Se queda en tu equipo: nada sale de aquí.',
     h:()=>`<div class="tim"><div class="tisrc">${TIM.map(([l,n,c,pa],k)=>`<button class="tis on" style="animation-delay:${k*90}ms" aria-pressed="true"><span class="tcb">${I('check','s')}</span>${LG(l)}<span class="tx"><b>${n}</b><span class="m">${pa}</span></span><span class="n m"></span></button>`).join('')}<div class="tiopt"><span class="t3">Desde hace</span><div class="seg" id="tirg"><span class="th"></span><button>30 días</button><button class="on">90 días</button><button>siempre</button></div></div></div><div class="tisk"><div class="tihd"><span class="m">EN SINGULAR</span><b id="tict">0</b></div><div class="tistream" id="tist"><span class="t3">Aún no hay nada importado</span></div><div class="tiprj" id="tipj"></div></div></div>`,
     run:(d,W,nx,next)=>{let f=TIF[1];const S=$$('.tis',d),cnt=k=>Math.round(TIM[k][2]*f),tot=()=>S.reduce((a,t,k)=>a+(t.classList.contains('on')?cnt(k):0),0);
@@ -3726,7 +3854,7 @@ $('#ri-bar').onclick=bar;$('#dbar').onclick=bar;$('#rk').onclick=launch;$('#dk')
 $$('.rail .ri').forEach(b=>{b.onmouseenter=()=>{if($('#win').classList.contains('wide'))return;const r=b.getBoundingClientRect(),t=$('#tip');t.textContent=b.dataset.tip;t.style.left=r.right+10+'px';t.style.top=r.top+r.height/2-12+'px';t.classList.add('on')};b.onmouseleave=()=>$('#tip').classList.remove('on')});
 
 /* ---------- Navegación ---------- */
-$$('.demo [data-s]').forEach(b=>b.onclick=()=>location.hash=b.dataset.s);$('#dtut').onclick=()=>tutorial();$('#dboot').onclick=e=>{let v;try{v=localStorage.getItem('sg-boot')}catch(_){}const n=BOOTV[(BOOTV.indexOf(v)+1)%BOOTV.length];try{localStorage.setItem('sg-boot',n)}catch(_){}e.currentTarget.textContent='arranque: '+n;boot(null,n)};
+$$('.demo [data-s]').forEach(b=>b.onclick=()=>location.hash=b.dataset.s);$('#dtut').onclick=()=>tutorial();$('#dboot').onclick=()=>boot();
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();$('#pop').classList.remove('on');location.hash=g.dataset.go}
   const v=e.target.closest('[data-v]');if(v)location.hash=v.dataset.v==='oficina'?'oficina':'chat';
   if(!e.target.closest('#pop,#qbtn'))$('#pop').classList.remove('on')});
