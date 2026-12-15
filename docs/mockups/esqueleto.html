@@ -139,6 +139,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .seg button{display:inline-flex;gap:8px;align-items:center;height:26px;padding:0 12px;border-radius:6px;color:var(--text-3)}
 .seg button[aria-current=true]{background:var(--raised);color:var(--text);box-shadow:0 1px 0 var(--line-2)}
 .seg .m{font-size:9.5px}
+.dhead{display:flex;gap:10px;align-items:center;padding:7px 16px;cursor:pointer;min-width:0}
+.dhead:hover{background:var(--hover)}
+.dhead span:nth-child(3){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vbar .think{display:flex;gap:10px;align-items:center;min-width:0;flex:1;cursor:pointer;padding:4px 8px;border-radius:var(--r1)}
 .vbar .think:hover{background:var(--hover)}
 .vbar .think span:nth-child(3){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -277,6 +280,7 @@ body:not(.shownotes) .notes{display:none}
     </header>
     <div id="area" style="display:contents"></div>
     <div class="drawer" id="drawer">
+      <div class="dhead" id="dh"><span class="pulse"></span><b style="font-weight:500">Pensando</b><span class="t2">Ana · el test de pago falla por el timeout, subo a 30 s</span><span class="m" style="margin-left:auto">4 activos · Ctrl J</span></div>
             <div class="cols">
         <div class="cl"><b>Jefe</b><p>reparto: Ana pagos, Kai interfaz</p><p>espera el entregable de Ana</p></div>
         <div class="cl"><b>Ana</b> <span class="m">programación</span><p>pay.ts tiene 420 líneas</p><p>busco «timeout» en vez de leerlo entero</p><p>el test falla por el timeout</p></div>
@@ -286,8 +290,6 @@ body:not(.shownotes) .notes{display:none}
     </div>
     <footer class="vbar">
       <div class="seg" role="tablist" aria-label="Vista"><button data-v="chat" aria-current="true">Chat <span class="m">Ctrl 1</span></button><button data-v="oficina">Oficina <span class="m">Ctrl 2</span></button></div>
-      <div class="think" id="dh"><span class="pulse"></span><b style="font-weight:500">Pensando</b><span class="t2">Ana · el test de pago falla por el timeout, subo a 30 s</span></div>
-      <span class="m">4 activos · Ctrl J</span>
     </footer>
   </section>
 </div>
@@ -413,7 +415,7 @@ const SCREENS={
  chat:{pane:'Oficina',msgs:'base',notes:['Capas en vez de líneas: raíl, conversación y panel son tres tonos; casi no hay bordes.','Solo lleva borde lo que pide una acción (tarjetas de decisión, botones secundarios).','El plan y el equipo son listas, sin cajas anidadas.','Mono solo para metadatos, a 10,5 px y atenuada.']},
  sala:{pane:'Salas',msgs:'base',drawer:true,notes:['Cursores por forma: relleno, contorno y discontinuo (negro y blanco puro).','Cajón «Pensando» desplegado: columnas separadas por 1 px de luz, no por cajas.']},
  bandeja:{pane:'Bandeja',msgs:'base',notes:['Evidencia arriba, diff debajo; lo añadido se marca con un velo de luz y el signo, no con color.']},
- oficina:{office:true,notes:['La barra inferior cambia de vista sin perder el proyecto: Chat (Ctrl 1) u Oficina (Ctrl 2).','La oficina ocupa todo el ancho; a la derecha, las salas en vivo en miniatura. Clic en una = abrirla en grande.','Puedes hablar con el jefe desde aquí con el compositor flotante.','«Pensando» vive en la misma barra, en las dos vistas.']},
+ oficina:{office:true,notes:['La barra inferior cambia de vista sin perder el proyecto: Chat (Ctrl 1) u Oficina (Ctrl 2).','La oficina ocupa todo el ancho; a la derecha, las salas en vivo en miniatura. Clic en una = abrirla en grande.','Puedes hablar con el jefe desde aquí con el compositor flotante.','«Pensando» va aparte, justo encima de la barra; la barra solo cambia de vista.']},
  espera:{pane:'Oficina',msgs:'espera',queue:true,slash:true,notes:['«Te esperan» junta preguntas, aprobaciones y entregables de todos los proyectos.','La opción recomendada lleva contorno; el resto, solo superficie.']}};
 
 let CUR='chat';
