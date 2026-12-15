@@ -35,4 +35,4 @@ Estado: **F0.1 cerrada** (2026-12-15). Referencias visuales en `docs/REF.md` + `
 - Los empleados vóxel como "cara" del producto: por decidir.
 
 ## Por definir (fase 0.3–0.4)
-- Logo / wordmark (construido como en 62.mp4), tipografía (candidatas en el esqueleto: A Geist + Geist Mono, B Funnel Sans + Martian Mono, C Instrument Sans + JetBrains Mono), escala de grises, movimiento.
+- Logo / wordmark (construido como en 62.mp4), tipografía (**elegida: Funnel Sans + Martian Mono**), escala de grises, movimiento.

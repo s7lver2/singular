@@ -17,10 +17,10 @@
 [data-theme=light]{ /* claro: blanco roto, nunca #fff puro */
   --outer:#dcdbd8; --bg:#f2f1ee; --ink:#141414; --mute:#76746f; --faint:#b9b7b2; --line:#d8d6d1; --soft:#e9e8e4; --soft2:#e0dfdb;
 }
-:root{
-  --sans:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+:root{ /* B elegida: Funnel Sans + Martian Mono */
+  --sans:"Funnel Sans",system-ui,sans-serif; --mono:"Martian Mono",ui-monospace,monospace;
 }
-[data-font=b]{--sans:"Funnel Sans",system-ui,sans-serif; --mono:"Martian Mono",ui-monospace,monospace}
+[data-font=a]{--sans:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace}
 [data-font=c]{--sans:"Instrument Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace}
 :root{
 }
@@ -41,7 +41,36 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* Ventana */
 .win{flex:1;margin:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;display:grid;
-  grid-template-columns:248px 1fr;grid-template-rows:38px 1fr;overflow:hidden;min-height:0}
+  grid-template-columns:248px 1fr;grid-template-rows:38px auto 1fr;overflow:hidden;min-height:0}
+.top{grid-row:1}.side{grid-row:3;grid-column:1}.main,.home{grid-row:3;grid-column:2}
+.strip,.rail{display:none}
+.win[data-nav=tabs],.win[data-nav=hub]{grid-template-columns:0 1fr}
+.win[data-nav=rail]{grid-template-columns:52px 1fr}
+.win:not([data-nav=side]) .side{display:none}
+/* pestañas: proyectos en la barra superior, chats en una segunda fila */
+.win[data-nav=tabs] .strip{grid-column:1/3;grid-row:2;display:flex;align-items:center;gap:2px;padding:4px 10px;border-bottom:1px solid var(--line)}
+.ptab{display:inline-flex;gap:8px;align-items:center;padding:4px 10px;border-radius:6px;border:1px solid transparent}
+.ptab.on{border-color:var(--line);background:var(--soft)}
+.ctab{display:inline-flex;gap:8px;align-items:center;padding:4px 10px;border-radius:6px;color:var(--mute)}
+.ctab.on{color:var(--ink);background:var(--soft2)}
+.logo{width:18px;height:18px;border:1.5px solid var(--ink);border-radius:4px;display:inline-grid;place-items:center;font-size:9px}
+/* raíl mínimo + lanzador */
+.win[data-nav=rail] .rail{grid-row:3;grid-column:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;border-right:1px solid var(--line)}
+.rail button{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:10px;color:var(--mute)}
+.rail button.on{background:var(--soft2);color:var(--ink)}
+.rail .sp{flex:1}
+.launch{position:fixed;inset:0;background:#0008;display:none;z-index:8;align-items:flex-start;justify-content:center;padding-top:12vh}
+.launch.on{display:flex}
+.launch .box{width:560px;background:var(--bg);border:1px solid var(--ink);border-radius:12px;overflow:hidden}
+.launch .q{padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.launch .g{padding:6px 0}
+.launch .g .sec{padding:6px 14px 2px}
+.launch .r{display:flex;justify-content:space-between;padding:6px 14px}
+.launch .r.on{background:var(--soft2)}
+/* hub: Inicio como centro */
+.hubgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hubgrid .tile .c{display:flex;justify-content:space-between;padding:3px 0;color:var(--mute)}
+.hubgrid .tile .c b{font-weight:400;color:var(--ink)}
 .win.nosb{grid-template-columns:0 1fr}
 .top{grid-column:1/3;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid var(--line)}
 .dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;border:1px solid var(--faint);display:block}
@@ -176,7 +205,8 @@ body:not(.shownotes) .notes,body:not(.shownotes) .ann{display:none}
   <button data-s="bandeja">4 Bandeja</button>
   <button data-s="espera">5 Te esperan</button>
   <button id="theme">tema: oscuro</button>
-  <button id="font">fuente: A · Geist</button>
+  <button id="font">fuente: B · Funnel + Martian</button>
+  <button id="nav">nav: pestañas</button>
   <label><input type="checkbox" id="tn" checked> notas</label>
 </div>
 
@@ -185,7 +215,7 @@ body:not(.shownotes) .notes,body:not(.shownotes) .ann{display:none}
   <header class="top">
     <div class="dots"><i></i><i></i><i></i></div>
     <button class="mono mute" id="tsb" title="Ocultar barra lateral (Ctrl+B)">☰</button>
-    <div class="crumb" id="crumb">tienda-web <span>/ Rediseño del checkout</span></div>
+    <div id="tl" style="display:flex;gap:8px;align-items:center;min-width:0"></div>
     <span class="ann">A · título = proyecto / chat</span>
     <div class="sp"></div>
     <button class="pill mono">Ctrl K</button>
@@ -200,6 +230,8 @@ body:not(.shownotes) .notes,body:not(.shownotes) .ann{display:none}
     <span class="ann">B · una cola para TODOS los chats</span>
   </header>
 
+  <div class="strip" id="strip"></div>
+  <nav class="rail" id="rail"></nav>
   <!-- Barra lateral -->
   <aside class="side">
     <button class="new">Nuevo chat <span class="mono mute">Ctrl N</span></button>
@@ -244,7 +276,7 @@ body:not(.shownotes) .notes,body:not(.shownotes) .ann{display:none}
         <div class="heat" id="heat"></div>
       </div>
       <div class="grid2">
-        <div><div class="sec" style="padding:0 0 8px">Recientes</div>
+        <div id="recent"><div class="sec" style="padding:0 0 8px">Recientes</div>
           <div class="tile"><div class="h">tienda-web <span class="mono mute">3 trabajando</span></div><div class="mute">Rediseño del checkout · hace 2 min</div></div>
           <div class="tile" style="margin-top:8px"><div class="h">blog <span class="mono">⚑ 1</span></div><div class="mute">Arreglo del login · hace 1 h</div></div>
         </div>
@@ -382,11 +414,12 @@ const SCREENS={
 function render(name){
   const s=SCREENS[name]||SCREENS.chat;
   document.querySelectorAll('.demo button').forEach(b=>b.setAttribute('aria-current',b.dataset.s===name));
-  $('#crumb').innerHTML=s.crumb||'tienda-web <span>/ Rediseño del checkout</span>';
-  $('#notes').innerHTML='<h4>Qué ves · por qué</h4><ul>'+s.notes.map(n=>'<li>'+n+'</li>').join('')+'</ul>';
+  CUR=name;navChrome(s);
+  $('#notes').innerHTML='<h4>Qué ves · por qué</h4><ul>'+s.notes.concat(NAVN[NAV]).map(n=>'<li>'+n+'</li>').join('')+'</ul>';
   $('#pop').classList.toggle('on',!!s.queue);
   const area=$('#area');
   area.innerHTML=$(s.home?'#t-inicio':'#t-conv').innerHTML;
+  if(s.home&&NAV==='hub'){$('#recent').outerHTML=HUB}
   if(s.home){
     const h=$('#heat');let x='';for(let i=0;i<7*40;i++){const v=Math.max(0,Math.sin(i*.37)+Math.sin(i*.11)-.3);x+=`<i style="background:color-mix(in srgb,var(--ink) ${Math.round(Math.min(1,v*.6)*100)}%,transparent)"></i>`}h.innerHTML=x;return;
   }
@@ -406,10 +439,53 @@ document.querySelectorAll('.demo button').forEach(b=>b.onclick=()=>{location.has
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.dataset.go}});
 $('#qbtn').onclick=()=>$('#pop').classList.toggle('on');
 $('#tsb').onclick=()=>$('#win').classList.toggle('nosb');
-const TH=[['','oscuro'],['oled','OLED'],['light','claro']],FO=[['','A · Geist'],['b','B · Funnel + Martian'],['c','C · Instrument + JetBrains']];let ti=0,fi=0;
+const TH=[['','oscuro'],['oled','OLED'],['light','claro']],FO=[['','B · Funnel + Martian'],['a','A · Geist'],['c','C · Instrument + JetBrains']];let ti=0,fi=0;
 $('#theme').onclick=e=>{ti=(ti+1)%3;document.documentElement.dataset.theme=TH[ti][0];e.target.textContent='tema: '+TH[ti][1]};
 $('#font').onclick=e=>{fi=(fi+1)%3;document.documentElement.dataset.font=FO[fi][0];e.target.textContent='fuente: '+FO[fi][1]};
 $('#tn').onchange=e=>document.body.classList.toggle('shownotes',e.target.checked);
+
+let NAV='tabs',CUR='chat';
+const NAVS=[['tabs','pestañas'],['rail','raíl + lanzador'],['hub','hub'],['side','lateral (antes)']];
+const NAVN={
+ tabs:['NAV · pestañas: proyectos arriba (como un navegador), chats del proyecto en la segunda fila. Lo global (Inicio, Empleados, Proveedores, Ajustes) en el menú del logo.'],
+ rail:['NAV · raíl: solo 5 iconos fijos. Los chats se cambian con el lanzador (Ctrl K, pulsa el botón) o el desplegable del título. Máximo espacio para el trabajo.'],
+ hub:['NAV · hub: sin navegación permanente. «← Inicio» vuelve al centro de mando con todos los proyectos y sus chats; dentro de un chat solo trabajas.'],
+ side:['NAV · lateral: la versión anterior, para comparar.']};
+const SQ='<span class="who"><i class="f"></i><i class="f"></i><i></i></span>';
+const HUB=`<div id="recent" style="grid-column:1/3"><div class="sec" style="padding:0 0 8px">Proyectos <span>+ nuevo · Empleados · Proveedores · Ajustes</span></div><div class="hubgrid">
+ <div class="tile"><div class="h">tienda-web <span class="mono mute">auto</span></div><div class="c" data-go="chat"><b>Rediseño del checkout</b>${SQ}</div><div class="c"><b>Migrar a Postgres</b><span class="who"><i class="f"></i></div><div class="c"><b>Auditoría de seguridad</b>✓</div><div class="c">+ nuevo chat</div></div>
+ <div class="tile"><div class="h">blog <span class="mono mute">plan</span></div><div class="c"><b>Arreglo del login</b>⚑</div><div class="c"><b>Newsletter semanal</b>⏱ 03:00</div><div class="c">+ nuevo chat</div></div>
+ <div class="tile"><div class="h">investigación-llm <span class="mono mute">default</span></div><div class="c"><b>Comparar embeddings</b></div><div class="c">+ nuevo chat</div></div>
+</div></div>`;
+function navChrome(s){
+  const w=$('#win');w.dataset.nav=NAV;
+  const chat='Rediseño del checkout',home=!!s.home;
+  let tl='';
+  if(NAV==='tabs'){
+    tl=`<button class="logo" title="Inicio · Empleados · Proveedores · Ajustes">◼</button>
+      <button class="ptab ${home?'':'on'}" data-go="chat">tienda-web ${SQ}</button><button class="ptab">blog <span class="mono">⚑</span></button><button class="ptab">investigación-llm</button><button class="ptab mute">+</button>`;
+    $('#strip').innerHTML=home?`<span class="ctab on">Inicio</span>`:
+     `<span class="ctab on">${chat} ${SQ}</span><span class="ctab">Migrar a Postgres</span><span class="ctab">Auditoría de seguridad ✓</span><span class="ctab">+ Nuevo chat</span><span style="flex:1"></span><span class="ctab mono">todos los chats ▾</span><span class="ann">G · chats del proyecto</span>`;
+  }else if(NAV==='rail'){
+    tl=home?'<b>Inicio</b>':`<b>tienda-web</b><span class="mute">/</span><button class="pill">${chat} ▾</button>`;
+    $('#rail').innerHTML=`<button class="logo" style="width:28px;height:28px">◼</button><button class="${home?'on':''}" data-go="inicio" title="Inicio">IN</button><button class="${home?'':'on'}" data-go="chat" title="Proyectos y chats">PR</button><button title="Empleados">EM</button><button title="Proveedores">PV</button><span class="sp"></span><button title="Ajustes">AJ</button>`;
+  }else if(NAV==='hub'){
+    tl=home?'<b>Singular</b>':`<button class="pill" data-go="inicio">← Inicio</button><b>tienda-web</b><span class="mute">/</span><button class="pill">${chat} ▾</button>`;
+  }else{
+    tl=`<div class="crumb">${home?'Inicio':'tienda-web <span>/ '+chat+'</span>'}</div>`;
+  }
+  $('#tl').innerHTML=tl;
+  $('#nav').textContent='nav: '+NAVS.find(n=>n[0]===NAV)[1];
+}
+const LAUNCH=`<div class="launch" id="launch"><div class="box"><div class="q">› ir a…<span class="mute"> chats, proyectos, empleados, acciones</span></div>
+ <div class="g"><div class="sec">Chats recientes</div><div class="r on"><span>Rediseño del checkout <span class="mute">tienda-web</span></span>${SQ}</div><div class="r"><span>Arreglo del login <span class="mute">blog</span></span><span class="mono">⚑</span></div><div class="r"><span>Migrar a Postgres <span class="mute">tienda-web</span></span></div></div>
+ <div class="g"><div class="sec">Proyectos</div><div class="r"><span>tienda-web</span><span class="mono mute">3 chats</span></div><div class="r"><span>blog</span><span class="mono mute">2 chats</span></div></div>
+ <div class="g"><div class="sec">Acciones</div><div class="r"><span>Nuevo chat en tienda-web</span><span class="mono mute">Ctrl N</span></div><div class="r"><span>Abrir sala: programación</span></div><div class="r"><span>Hablar con Ana (/say)</span></div></div></div></div>`;
+document.body.insertAdjacentHTML('beforeend',LAUNCH);
+document.querySelectorAll('.pill.mono').forEach(b=>{if(b.textContent.includes('Ctrl'))b.onclick=()=>$('#launch').classList.add('on')});
+$('#launch').onclick=e=>{if(e.target.id==='launch')e.target.classList.remove('on')};
+addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();$('#launch').classList.toggle('on')}if(e.key==='Escape')$('#launch').classList.remove('on')});
+$('#nav').onclick=()=>{const i=NAVS.findIndex(n=>n[0]===NAV);NAV=NAVS[(i+1)%NAVS.length][0];render(CUR)};
 addEventListener('hashchange',()=>render(location.hash.slice(1)));
 render(location.hash.slice(1)||'chat');
 </script>
