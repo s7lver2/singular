@@ -2,326 +2,310 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Singular — esqueleto de interfaz (wireframe)</title>
+<title>Singular · esqueleto v2</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Funnel+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600&family=Martian+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
-/* Wireframe: solo estructura. Estética real en F0.3. B/N puro. */
-:root{ /* Oscuro (por defecto): negro no tan negro */
-  --outer:#0e0e0e; --bg:#181818; --ink:#e7e7e5; --mute:#8f8f8c; --faint:#4f4f4d; --line:#2d2d2c; --soft:#202020; --soft2:#2a2a2a;
-}
-[data-theme=oled]{ /* OLED: negro puro */
-  --outer:#000; --bg:#000; --ink:#ececec; --mute:#8a8a8a; --faint:#444; --line:#222; --soft:#0e0e0e; --soft2:#1a1a1a;
-}
-[data-theme=light]{ /* claro: blanco roto, nunca #fff puro */
-  --outer:#dcdbd8; --bg:#f2f1ee; --ink:#141414; --mute:#76746f; --faint:#b9b7b2; --line:#d8d6d1; --soft:#e9e8e4; --soft2:#e0dfdb;
-}
-:root{ /* B elegida: Funnel Sans + Martian Mono */
-  --sans:"Funnel Sans",system-ui,sans-serif; --mono:"Martian Mono",ui-monospace,monospace;
-}
-[data-font=a]{--sans:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace}
-[data-font=c]{--sans:"Instrument Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace}
+/* Esqueleto v2. Negro y blanco. Jerarquía por capas de superficie, no por líneas. */
 :root{
+  --base:   oklch(0.155 0.003 260);   /* raíl, fondo exterior */
+  --surface:oklch(0.185 0.003 260);   /* conversación */
+  --panel:  oklch(0.170 0.003 260);   /* panel derecho */
+  --raised: oklch(0.225 0.003 260);   /* compositor, popovers, filas activas */
+  --hover:  oklch(0.255 0.003 260);
+  --text:   oklch(0.93 0.003 260);
+  --text-2: oklch(0.70 0.003 260);
+  --text-3: oklch(0.52 0.003 260);
+  --line:   oklch(1 0 0 / 0.07);
+  --line-2: oklch(1 0 0 / 0.14);
+  --inv:    oklch(0.16 0.003 260);
+  --shadow: 0 12px 40px oklch(0 0 0 / .5);
+  --sans:"Funnel Sans",system-ui,sans-serif; --mono:"Martian Mono",ui-monospace,monospace;
+  --r1:6px; --r2:10px;
+}
+[data-theme=oled]{
+  --base:oklch(0 0 0); --surface:oklch(0 0 0); --panel:oklch(0.105 0.002 260); --raised:oklch(0.15 0.003 260); --hover:oklch(0.19 0.003 260);
+  --line:oklch(1 0 0 / 0.09); --line-2:oklch(1 0 0 / 0.16); --inv:oklch(0 0 0);
+}
+[data-theme=light]{
+  --base:oklch(0.925 0.004 90); --surface:oklch(0.965 0.004 90); --panel:oklch(0.95 0.004 90); --raised:oklch(0.985 0.003 90); --hover:oklch(0.91 0.004 90);
+  --text:oklch(0.22 0.004 90); --text-2:oklch(0.45 0.004 90); --text-3:oklch(0.60 0.004 90);
+  --line:oklch(0 0 0 / 0.08); --line-2:oklch(0 0 0 / 0.16); --inv:oklch(0.97 0.003 90); --shadow:0 12px 40px oklch(0 0 0 / .12);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font:13px/1.45 var(--sans);color:var(--ink);background:var(--outer);display:flex;flex-direction:column}
+body{font:14px/1.5 var(--sans);color:var(--text);background:var(--base);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.mono{font-family:var(--mono);font-size:11px;letter-spacing:.02em}
-.mute{color:var(--mute)}
-.ann{font-family:var(--mono);font-size:10px;color:var(--bg);background:var(--ink);padding:1px 5px;border-radius:3px;white-space:nowrap}
+.m{font-family:var(--mono);font-size:10.5px;font-weight:300;letter-spacing:.01em;color:var(--text-3)}
+.t2{color:var(--text-2)}.t3{color:var(--text-3)}
 
-/* Barra de navegación del mockup (no es parte de la app) */
-.demo{display:flex;gap:4px;align-items:center;padding:8px 12px;background:#111;color:#fff;flex-wrap:wrap}
-.demo b{font-family:var(--mono);font-size:11px;margin-right:8px;opacity:.6;font-weight:400}
-.demo button{font-family:var(--mono);font-size:11px;padding:4px 9px;border:1px solid #444;border-radius:4px}
-.demo button[aria-current=true]{background:#fff;color:#111}
-.demo label{margin-left:auto;font-family:var(--mono);font-size:11px;opacity:.8;display:flex;gap:6px;align-items:center}
+.demo{display:flex;gap:4px;align-items:center;padding:7px 12px;background:#0d0d0d;color:#ddd;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px}
+.demo b{font-weight:400;opacity:.5;margin-right:8px}
+.demo button{padding:3px 9px;border:1px solid #333;border-radius:4px}
+.demo button[aria-current=true]{background:#ddd;color:#111}
+.demo .r{margin-left:auto;display:flex;gap:4px;align-items:center}
 
-/* Ventana */
-.win{flex:1;margin:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;display:grid;
-  grid-template-columns:248px 1fr;grid-template-rows:38px auto 1fr;overflow:hidden;min-height:0}
-.top{grid-row:1}.side{grid-row:3;grid-column:1}.main,.home{grid-row:3;grid-column:2}
-.strip,.rail{display:none}
-.win[data-nav=tabs],.win[data-nav=hub]{grid-template-columns:0 1fr}
-.win[data-nav=rail]{grid-template-columns:52px 1fr}
-.win:not([data-nav=side]) .side{display:none}
-/* pestañas: proyectos en la barra superior, chats en una segunda fila */
-.win[data-nav=tabs] .strip{grid-column:1/3;grid-row:2;display:flex;align-items:center;gap:2px;padding:4px 10px;border-bottom:1px solid var(--line)}
-.ptab{display:inline-flex;gap:8px;align-items:center;padding:4px 10px;border-radius:6px;border:1px solid transparent}
-.ptab.on{border-color:var(--line);background:var(--soft)}
-.ctab{display:inline-flex;gap:8px;align-items:center;padding:4px 10px;border-radius:6px;color:var(--mute)}
-.ctab.on{color:var(--ink);background:var(--soft2)}
-.logo{width:18px;height:18px;border:1.5px solid var(--ink);border-radius:4px;display:inline-grid;place-items:center;font-size:9px}
-/* raíl mínimo + lanzador */
-.win[data-nav=rail] .rail{grid-row:3;grid-column:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;border-right:1px solid var(--line)}
-.rail button{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:10px;color:var(--mute)}
-.rail button.on{background:var(--soft2);color:var(--ink)}
-.rail .sp{flex:1}
-.launch{position:fixed;inset:0;background:#0008;display:none;z-index:8;align-items:flex-start;justify-content:center;padding-top:12vh}
-.launch.on{display:flex}
-.launch .box{width:560px;background:var(--bg);border:1px solid var(--ink);border-radius:12px;overflow:hidden}
-.launch .q{padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px}
-.launch .g{padding:6px 0}
-.launch .g .sec{padding:6px 14px 2px}
-.launch .r{display:flex;justify-content:space-between;padding:6px 14px}
-.launch .r.on{background:var(--soft2)}
-/* hub: Inicio como centro */
-.hubgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.hubgrid .tile .c{display:flex;justify-content:space-between;padding:3px 0;color:var(--mute)}
-.hubgrid .tile .c b{font-weight:400;color:var(--ink)}
-.win.nosb{grid-template-columns:0 1fr}
-.top{grid-column:1/3;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid var(--line)}
-.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;border:1px solid var(--faint);display:block}
-.crumb{font-weight:600}.crumb span{font-weight:400;color:var(--mute)}
+.win{flex:1;display:grid;grid-template-columns:var(--railw,56px) 1fr;min-height:0;transition:grid-template-columns .2s cubic-bezier(.22,1,.36,1)}
+.win.wide{--railw:256px}
+
+.rail{background:var(--base);display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:10px 8px;gap:2px}
+.ri{display:flex;align-items:center;gap:12px;height:36px;padding:0 10px;border-radius:var(--r1);color:var(--text-2);white-space:nowrap;flex:none}
+.ri:hover{background:var(--hover);color:var(--text)}
+.ri.on{background:var(--raised);color:var(--text)}
+.ri .g{width:20px;flex:none;display:grid;place-items:center}
+.ri .g svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.4}
+.lab{opacity:0;transition:opacity .15s}
+.wide .lab{opacity:1}
+.ri .k{margin-left:auto}
+.mark{height:36px;display:flex;align-items:center;gap:12px;padding:0 10px;margin-bottom:8px;white-space:nowrap;flex:none}
+.mark i{width:20px;height:20px;flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.mark i b{background:var(--text);border-radius:1px}.mark i b:nth-child(2n){opacity:.25}
+.tree{flex:1;overflow:auto;min-height:0;opacity:0;pointer-events:none;transition:opacity .15s;margin-top:10px}
+.wide .tree{opacity:1;pointer-events:auto}
+.tree .h{display:flex;justify-content:space-between;padding:10px 10px 4px}
+.tree .p{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;color:var(--text)}
+.tree .c{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 10px 4px 22px;border-radius:var(--r1);color:var(--text-2);cursor:pointer}
+.tree .c:hover{background:var(--hover)}
+.tree .c.on{background:var(--raised);color:var(--text)}
+.tree .c span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{display:inline-flex;gap:2px}.who i{width:6px;height:6px;border:1px solid var(--text-2);display:block}.who i.f{background:var(--text-2)}
+
+.work{display:grid;grid-template-rows:44px 1fr;min-width:0;min-height:0;background:var(--surface);border-radius:var(--r2) 0 0 0;border-left:1px solid var(--line);border-top:1px solid var(--line);margin-top:6px;position:relative}
+.top{display:flex;align-items:center;gap:8px;padding:0 10px 0 16px}
+.crumb{display:flex;align-items:center;gap:6px;min-width:0}
+.crumb .pj{color:var(--text-2)}
+.crumb .ch{font-weight:500;display:inline-flex;gap:6px;align-items:center;padding:4px 8px;border-radius:var(--r1)}
+.crumb .ch:hover{background:var(--hover)}
 .top .sp{flex:1}
-.pill{border:1px solid var(--line);border-radius:6px;padding:3px 8px;display:inline-flex;gap:6px;align-items:center}
-.queue{position:relative}
-.queue .n{font-family:var(--mono);font-size:10px;background:var(--ink);color:var(--bg);border-radius:8px;padding:0 5px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--r1);color:var(--text-2);white-space:nowrap}
+.btn:hover{background:var(--hover);color:var(--text)}
+.btn.solid{background:var(--text);color:var(--inv);font-weight:500}
+.btn.line{box-shadow:inset 0 0 0 1px var(--line-2);color:var(--text)}
+.cnt{font-family:var(--mono);font-size:10px;background:var(--text);color:var(--inv);border-radius:9px;padding:0 6px;line-height:16px}
 
-/* Sidebar */
-.side{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.side .new{margin:10px;border:1px solid var(--ink);border-radius:7px;padding:7px 10px;text-align:left;display:flex;justify-content:space-between}
-.side .search{margin:0 10px 8px;border:1px solid var(--line);border-radius:7px;padding:6px 10px;color:var(--mute)}
-.nav a{display:flex;justify-content:space-between;padding:5px 14px;color:inherit;text-decoration:none}
-.nav a:hover,.chat:hover{background:var(--soft)}
-.sec{padding:12px 14px 4px;font-family:var(--mono);font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;display:flex;justify-content:space-between}
-.proj{padding:5px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
-.chat{padding:4px 14px 4px 26px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
-.chat.on{background:var(--soft2)}
-.chat .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.who{display:flex;gap:2px}.who i{width:7px;height:7px;border:1px solid var(--ink);display:block}
-.who i.f{background:var(--ink)}
-.side .grow{flex:1;overflow:auto}
-.side .me{border-top:1px solid var(--line);padding:10px 14px;display:flex;justify-content:space-between}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 46%;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.conv{display:flex;flex-direction:column;min-height:0;min-width:0}
+.msgs{flex:1;overflow:auto;padding:20px 32px 12px}
+.col{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.you{align-self:flex-end;background:var(--raised);border-radius:12px 12px 4px 12px;padding:9px 14px;max-width:80%}
+.who-h{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}
+.who-h b{font-weight:500}
+.plan{display:flex;flex-direction:column;gap:2px}
+.plan .h{margin-bottom:6px}
+.li{display:flex;gap:10px;align-items:center;padding:3px 0;color:var(--text-2)}
+.st{width:9px;height:9px;flex:none;border:1px solid currentColor}
+.st.ok{background:currentColor}
+.st.run{background:repeating-linear-gradient(45deg,currentColor 0 1.5px,transparent 1.5px 3.5px)}
+.st.ask{border-style:dashed}
+.li.d{color:var(--text-3)}.li.d span{text-decoration:line-through}
+.li.c{color:var(--text)}
+.team{background:var(--panel);border-radius:var(--r2);padding:6px}
+.team .h{display:flex;justify-content:space-between;padding:4px 8px 6px}
+.row{display:grid;grid-template-columns:14px 52px 1fr auto;gap:10px;align-items:center;padding:7px 8px;border-radius:var(--r1)}
+.row:hover{background:var(--hover)}
+.row b{font-weight:500}
+.row .d{color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.decide{box-shadow:inset 0 0 0 1px var(--line-2);border-radius:var(--r2);padding:14px 16px}
+.decide .h{display:flex;justify-content:space-between;margin-bottom:6px}
+.decide .h b{font-weight:500}
+.opt{display:flex;justify-content:space-between;width:100%;text-align:left;padding:8px 12px;border-radius:var(--r1);margin-top:6px;background:var(--raised)}
+.opt:hover{background:var(--hover)}
+.opt.rec{box-shadow:inset 0 0 0 1px var(--text-2)}
+.acts{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
 
-/* Área principal */
-.main{display:grid;grid-template-columns:1fr var(--pane,0px);grid-template-rows:1fr auto;min-height:0;min-width:0}
-.conv{display:flex;flex-direction:column;min-height:0;min-width:0;border-right:1px solid var(--line)}
-.main.nopane .conv{border-right:0}
-.msgs{flex:1;overflow:auto;padding:22px 28px;display:flex;flex-direction:column;gap:14px}
-.msg{max-width:640px}
-.msg.you{align-self:flex-end;background:var(--soft);border-radius:10px;padding:8px 12px}
-.msg .h{font-weight:600;margin-bottom:2px;display:flex;gap:8px;align-items:center}
-.crown{font-family:var(--mono);font-size:10px;border:1px solid var(--ink);border-radius:3px;padding:0 4px}
-.rows{border:1px solid var(--line);border-radius:8px;max-width:640px}
-.row{display:grid;grid-template-columns:16px 110px 92px 1fr auto;gap:8px;align-items:center;padding:6px 10px;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}
-.row .st{width:9px;height:9px;border:1px solid var(--ink);display:block}
-.row .st.run{background:repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 4px)}
-.row .st.ok{background:var(--ink)}
-.row .st.ask{border-style:dashed}
-.rows .hd{padding:6px 10px;display:flex;justify-content:space-between;background:var(--soft);border-radius:8px 8px 0 0}
-.card{border:1px solid var(--ink);border-radius:8px;padding:10px 12px;max-width:640px}
-.card .h{display:flex;justify-content:space-between;margin-bottom:6px}
-.btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.b{border:1px solid var(--ink);border-radius:6px;padding:4px 10px}
-.b.p{background:var(--ink);color:var(--bg)}
-.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin-top:6px}
-.opt:first-of-type{border-color:var(--ink)}
-.plan{border:1px solid var(--line);border-radius:8px;max-width:640px;padding:8px 12px}
-.plan li{list-style:none;display:flex;gap:8px;align-items:center;padding:2px 0}
-.plan li i{width:9px;height:9px;border:1px solid var(--ink);display:block}
-.plan li.d i{background:var(--ink)}.plan li.d{color:var(--mute);text-decoration:line-through}
-.plan li.c i{background:repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 4px)}
-
-/* Compositor */
-.comp{margin:0 28px 14px;border:1px solid var(--ink);border-radius:12px;padding:10px 12px}
-.comp .in{color:var(--mute);min-height:38px}
-.comp .bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.comp{margin:0 32px 16px}
+.comp .box{max-width:680px;margin:0 auto;background:var(--raised);border-radius:14px;padding:12px 12px 8px 16px;position:relative;box-shadow:0 0 0 1px var(--line)}
+.comp .in{color:var(--text-3);min-height:40px}
+.comp .bar{display:flex;align-items:center;gap:2px}
 .comp .bar .sp{flex:1}
-.send{width:28px;height:28px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
-.slash{position:absolute;bottom:100%;left:0;margin-bottom:6px;width:320px;background:var(--bg);border:1px solid var(--ink);border-radius:8px;padding:4px;box-shadow:0 6px 24px #0002}
-.slash div{display:flex;justify-content:space-between;padding:5px 8px;border-radius:5px}
-.slash div:first-child{background:var(--soft2)}
+.send{width:30px;height:30px;border-radius:8px;background:var(--text);color:var(--inv);display:grid;place-items:center}
+.slash{position:absolute;left:0;bottom:calc(100% + 8px);width:320px;background:var(--raised);border-radius:var(--r2);padding:6px;box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.slash div{display:flex;justify-content:space-between;padding:6px 10px;border-radius:var(--r1)}
+.slash div:first-child{background:var(--hover)}
 
-/* Panel derecho */
-.pane{display:flex;flex-direction:column;min-height:0;min-width:0}
-.ptabs{display:flex;align-items:center;gap:2px;padding:6px 8px;border-bottom:1px solid var(--line)}
-.ptabs button{padding:4px 9px;border-radius:6px}
-.ptabs button[aria-current=true]{background:var(--soft2);font-weight:600}
+.pane{background:var(--panel);display:flex;flex-direction:column;min-width:0;min-height:0;border-left:1px solid var(--line)}
+.ptabs{display:flex;align-items:center;gap:2px;padding:6px 8px;overflow:hidden}
+.ptabs button{padding:5px 10px;border-radius:var(--r1);color:var(--text-3)}
+.ptabs button:hover{color:var(--text)}
+.ptabs button[aria-current=true]{color:var(--text);background:var(--raised)}
 .ptabs .sp{flex:1}
-.pbody{flex:1;overflow:auto;position:relative;min-height:0}
-.ph{position:absolute;inset:10px;border:1px dashed var(--faint);border-radius:8px;display:grid;place-items:center;color:var(--mute);text-align:center}
+.pbody{flex:1;position:relative;min-height:0;overflow:auto}
 
-/* Cajón de pensamiento */
-.drawer{grid-column:1/3;border-top:1px solid var(--line)}
-.drawer .hd{display:flex;align-items:center;gap:10px;padding:6px 14px;cursor:pointer}
-.drawer .cols{display:none;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);height:170px}
+.drawer{grid-column:1/3;border-top:1px solid var(--line);background:var(--surface)}
+.drawer .h{display:flex;align-items:center;gap:12px;padding:8px 16px;cursor:pointer}
+.drawer .h b{font-weight:500}
+.drawer .cols{display:none;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);height:168px}
 .drawer.open .cols{display:grid}
-.drawer .col{border-right:1px solid var(--line);padding:8px 10px;overflow:hidden}
-.drawer .col:last-child{border-right:0}
-.drawer .col p{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:4px}
-.drawer .col p:last-child{color:var(--ink)}
+.drawer .cl{background:var(--surface);padding:10px 14px;overflow:hidden}
+.drawer .cl p{font-family:var(--mono);font-size:10.5px;font-weight:300;color:var(--text-3);margin-top:6px}
+.drawer .cl p:last-child{color:var(--text-2)}
+.pulse{width:6px;height:6px;flex:none;background:var(--text);animation:p 1.6s steps(2) infinite}
+@keyframes p{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
 
-/* Inicio */
-.home{overflow:auto;padding:48px 0}
-.home .wrap{max-width:760px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:28px}
-.home h1{font-size:26px;font-weight:500}
-.heat{display:grid;grid-template-rows:repeat(7,10px);grid-auto-flow:column;grid-auto-columns:10px;gap:3px}
-.heat i{border:1px solid var(--line);display:block}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.tile .h{display:flex;justify-content:space-between;font-weight:600}
+.home{overflow:auto;padding:56px 32px}
+.home .wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.home h1{font-size:28px;font-weight:500;letter-spacing:-.01em}
+.heat{display:grid;grid-template-rows:repeat(7,9px);grid-auto-flow:column;grid-auto-columns:9px;gap:3px}
+.heat i{background:var(--text);border-radius:1px}
+.split{display:grid;grid-template-columns:1.4fr 1fr;gap:32px}
+.lst .it{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.sec{display:flex;justify-content:space-between;margin-bottom:8px}
 
-/* Popover de la cola */
-.pop{position:absolute;top:30px;right:0;width:380px;background:var(--bg);border:1px solid var(--ink);border-radius:10px;box-shadow:0 10px 30px #0003;z-index:5;display:none}
+.iso{position:absolute;inset:0 0 40px;display:grid;place-items:center}
+.cap{position:absolute;left:12px;right:12px;bottom:12px;text-align:center}
+.desk{position:absolute;inset:4px 12px 62px;background:var(--base);border-radius:var(--r1);overflow:hidden}
+.desk .w{position:absolute;background:var(--surface);border-radius:4px;box-shadow:0 0 0 1px var(--line-2)}
+.desk .w .t{padding:5px 8px;border-bottom:1px solid var(--line)}
+.cur{position:absolute;display:flex;gap:3px;align-items:flex-start}
+.cur svg{width:13px;height:17px}
+.cur span{font-family:var(--mono);font-size:9.5px;margin-top:11px;padding:0 5px;border-radius:2px}
+.cur.a span{background:var(--text);color:var(--inv)}
+.cur.b span{box-shadow:inset 0 0 0 1px var(--text);color:var(--text);background:var(--base)}
+.cur.c span{outline:1px dashed var(--text);color:var(--text);background:var(--base)}
+.sbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:8px}
+.ev{margin:4px 12px 12px;background:var(--surface);border-radius:var(--r2);padding:4px 0}
+.ev div{display:flex;justify-content:space-between;padding:6px 12px}
+.diff{margin:0 12px;background:var(--base);border-radius:var(--r2);padding:10px 0;font-family:var(--mono);font-size:11px;font-weight:300}
+.diff div{padding:1px 12px;white-space:pre;color:var(--text-2)}
+.diff .a{background:oklch(1 0 0 / .06);color:var(--text)}.diff .a::before{content:"+  "}
+.diff .r{color:var(--text-3);text-decoration:line-through}.diff .r::before{content:"−  "}
+[data-theme=light] .diff .a{background:oklch(0 0 0 / .06)}
+
+.pop{position:absolute;top:40px;right:10px;width:380px;background:var(--raised);border-radius:var(--r2);box-shadow:var(--shadow),0 0 0 1px var(--line);z-index:6;display:none;padding:6px}
 .pop.on{display:block}
-.pop .it{padding:9px 12px;border-top:1px solid var(--line)}
-.pop .it:first-of-type{border-top:0}
+.pop .it{padding:10px}
+.pop .it+.it{border-top:1px solid var(--line)}
 .pop .it .h{display:flex;justify-content:space-between}
+.launch{position:fixed;inset:0;background:oklch(0 0 0 / .5);display:none;z-index:8;justify-content:center;align-items:flex-start;padding-top:14vh}
+.launch.on{display:flex}
+.launch .box{width:580px;background:var(--raised);border-radius:12px;box-shadow:var(--shadow),0 0 0 1px var(--line-2);overflow:hidden}
+.launch .q{padding:14px 16px;font-size:16px;border-bottom:1px solid var(--line)}
+.launch .g{padding:6px}
+.launch .g>.m{display:block;padding:8px 10px 4px}
+.launch .r{display:flex;justify-content:space-between;padding:7px 10px;border-radius:var(--r1)}
+.launch .r.on{background:var(--hover)}
 
-/* Oficina (placeholder) y sala */
-.iso{position:absolute;inset:0;display:grid;place-items:center}
-.desk{position:absolute;inset:12px 12px 64px;border:1px solid var(--ink);border-radius:6px;background:var(--soft);overflow:hidden}
-.desk .win2{position:absolute;border:1px solid var(--ink);background:var(--bg);border-radius:4px}
-.cur{position:absolute;display:flex;gap:4px;align-items:flex-start;font-family:var(--mono);font-size:10px}
-.cur svg{width:14px;height:18px}
-.cur span{background:var(--ink);color:var(--bg);padding:0 4px;border-radius:2px;margin-top:10px}
-.cur.b span{background:var(--bg);color:var(--ink);border:1px solid var(--ink)}
-.cur.c span{background:var(--bg);color:var(--ink);border:1px dashed var(--ink)}
-.sbar{position:absolute;left:12px;right:12px;bottom:12px;height:42px;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;gap:8px;padding:0 10px}
-.diff{font-family:var(--mono);font-size:11px;padding:10px 12px}
-.diff div{padding:0 6px;white-space:pre}
-.diff .a{background:var(--soft2)}.diff .a::before{content:"+ "}
-.diff .r{text-decoration:line-through;color:var(--mute)}.diff .r::before{content:"− "}
-.ev{margin:10px 12px;border:1px solid var(--line);border-radius:8px}
-.ev div{display:flex;justify-content:space-between;padding:5px 10px;border-top:1px solid var(--line)}
-.ev div:first-child{border-top:0}
-.notes{position:fixed;right:20px;bottom:20px;width:300px;background:#111;color:#fff;border:1px solid #444;border-radius:8px;padding:12px 14px;font-size:12px;z-index:9}
-.notes h4{font-family:var(--mono);font-size:10px;font-weight:400;opacity:.6;text-transform:uppercase;margin-bottom:6px}
-.notes li{margin-left:14px;margin-top:4px}
-body:not(.shownotes) .notes,body:not(.shownotes) .ann{display:none}
+.notes{position:fixed;right:16px;bottom:16px;width:290px;background:#0d0d0d;color:#ddd;border:1px solid #333;border-radius:8px;padding:12px 14px;font-size:12px;z-index:9}
+.notes h4{font-family:var(--mono);font-size:10px;font-weight:400;opacity:.5;margin-bottom:6px}
+.notes li{margin:4px 0 0 14px}
+body:not(.shownotes) .notes{display:none}
 </style>
 </head>
 <body class="shownotes">
 
 <div class="demo" role="toolbar" aria-label="Pantallas del mockup">
-  <b>SINGULAR · ESQUELETO</b>
+  <b>SINGULAR · ESQUELETO V2</b>
   <button data-s="inicio">1 Inicio</button>
   <button data-s="chat">2 Chat + Oficina</button>
   <button data-s="sala">3 Sala en vivo</button>
   <button data-s="bandeja">4 Bandeja</button>
   <button data-s="espera">5 Te esperan</button>
-  <button id="theme">tema: oscuro</button>
-  <button id="font">fuente: B · Funnel + Martian</button>
-  <button id="nav">nav: pestañas</button>
-  <label><input type="checkbox" id="tn" checked> notas</label>
+  <span class="r">
+    <button id="bar">raíl ⇄ barra</button>
+    <button id="kbtn">lanzador</button>
+    <button id="theme">tema: oscuro</button>
+    <label><input type="checkbox" id="tn" checked> notas</label>
+  </span>
 </div>
 
 <div class="win" id="win">
-  <!-- Barra superior -->
-  <header class="top">
-    <div class="dots"><i></i><i></i><i></i></div>
-    <button class="mono mute" id="tsb" title="Ocultar barra lateral (Ctrl+B)">☰</button>
-    <div id="tl" style="display:flex;gap:8px;align-items:center;min-width:0"></div>
-    <span class="ann">A · título = proyecto / chat</span>
-    <div class="sp"></div>
-    <button class="pill mono">Ctrl K</button>
-    <div class="queue">
-      <button class="pill" id="qbtn">Te esperan <span class="n">3</span></button>
+  <nav class="rail" aria-label="Navegación">
+    <div class="mark"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="lab" style="font-weight:600;letter-spacing:.02em">Singular</span></div>
+    <button class="ri" id="rk"><span class="g"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></span><span class="lab">Ir a…</span><span class="k m lab">Ctrl K</span></button>
+    <button class="ri" data-go="inicio" id="ri-home"><span class="g"><svg viewBox="0 0 16 16"><path d="M2 7.5 8 2l6 5.5V14H2z"/></svg></span><span class="lab">Inicio</span></button>
+    <button class="ri" data-go="chat" id="ri-chat"><span class="g"><svg viewBox="0 0 16 16"><path d="M2 3h12v8H6l-4 3z"/></svg></span><span class="lab">Chats</span><span class="k m lab">3 activos</span></button>
+    <button class="ri"><span class="g"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 14c.5-3 2.5-4.5 5-4.5s4.5 1.5 5 4.5"/></svg></span><span class="lab">Empleados</span></button>
+    <button class="ri"><span class="g"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11"/><path d="M2.5 8h11M8 2.5v11"/></svg></span><span class="lab">Proveedores</span></button>
+    <div class="tree">
+      <div class="h m"><span>PROYECTOS</span><span>+</span></div>
+      <div class="p"><span>tienda-web</span><span class="m">auto</span></div>
+      <div class="c on" data-go="chat"><span>Rediseño del checkout</span><span class="who"><i class="f"></i><i class="f"></i><i></i></span></div>
+      <div class="c"><span>Migrar a Postgres</span><span class="who"><i class="f"></i></span></div>
+      <div class="c"><span>Auditoría de seguridad</span><span class="m">✓</span></div>
+      <div class="p"><span>blog</span><span class="m">plan</span></div>
+      <div class="c"><span>Arreglo del login</span><span class="m" style="color:var(--text)">⚑</span></div>
+      <div class="c"><span>Newsletter semanal</span><span class="m">03:00</span></div>
+      <div class="p"><span>investigación-llm</span><span class="m">default</span></div>
+      <div class="c"><span>Comparar embeddings</span></div>
+    </div>
+    <button class="ri"><span class="g"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg></span><span class="lab">Ajustes</span></button>
+    <button class="ri" id="ri-bar" title="Expandir o recoger (Ctrl B)"><span class="g"><svg viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11"/><path d="M6 2.5v11"/></svg></span><span class="lab">Expandir</span><span class="k m lab">Ctrl B</span></button>
+  </nav>
+
+  <section class="work">
+    <header class="top">
+      <div class="crumb" id="crumb"></div>
+      <div class="sp"></div>
+      <button class="btn" id="qbtn">Te esperan <span class="cnt">3</span></button>
       <div class="pop" id="pop">
-        <div class="it"><div class="h"><b>Kai pregunta</b><span class="mono mute">tienda-web · 2 min</span></div><div class="mute">¿Stripe o Redsys para el pago?</div><div class="btns"><button class="b p">Responder</button></div></div>
-        <div class="it"><div class="h"><b>Aprobación · contratar 2 desechables</b><span class="mono mute">tienda-web</span></div><div class="btns"><button class="b p">Permitir</button><button class="b">Denegar</button></div></div>
-        <div class="it"><div class="h"><b>Entregable · Ana</b><span class="mono mute">blog · 1 h</span></div><div class="mute">Arreglo del login · 4 archivos · evidencia ✓</div><div class="btns"><button class="b">Abrir en bandeja</button></div></div>
+        <div class="it"><div class="h"><b>Kai pregunta</b><span class="m">tienda-web · 2 min</span></div><div class="t2">¿Stripe o Redsys para el pago?</div><div class="acts"><button class="btn solid">Responder</button></div></div>
+        <div class="it"><div class="h"><b>Contratar 2 desechables</b><span class="m">tienda-web</span></div><div class="acts"><button class="btn solid">Permitir</button><button class="btn line">Denegar</button></div></div>
+        <div class="it"><div class="h"><b>Entregable de Ana</b><span class="m">blog · 1 h</span></div><div class="t2">Arreglo del login · 4 archivos · evidencia coincide</div><div class="acts"><button class="btn line">Abrir en bandeja</button></div></div>
       </div>
-    </div>
-    <span class="ann">B · una cola para TODOS los chats</span>
-  </header>
-
-  <div class="strip" id="strip"></div>
-  <nav class="rail" id="rail"></nav>
-  <!-- Barra lateral -->
-  <aside class="side">
-    <button class="new">Nuevo chat <span class="mono mute">Ctrl N</span></button>
-    <div class="search">Buscar chats, empleados, archivos…</div>
-    <nav class="nav">
-      <a href="#inicio" data-go="inicio">Inicio</a>
-      <a href="#">Empleados <span class="mono mute">12</span></a>
-      <a href="#">Proveedores <span class="mono mute">7</span></a>
-    </nav>
-    <div class="sec">Proyectos <span>+</span></div>
-    <div class="grow">
-      <div class="proj">tienda-web <span class="mono mute">auto</span></div>
-      <div class="chat on" data-go="chat"><span class="t">Rediseño del checkout</span><span class="who"><i class="f"></i><i class="f"></i><i></i></span></div>
-      <div class="chat"><span class="t">Migrar a Postgres</span><span class="who"><i class="f"></i></span></div>
-      <div class="chat"><span class="t">Auditoría de seguridad</span><span class="mono mute">✓</span></div>
-      <div class="proj">blog <span class="mono mute">plan</span></div>
-      <div class="chat"><span class="t">Arreglo del login</span><span class="mono">⚑</span></div>
-      <div class="chat"><span class="t">Newsletter semanal</span><span class="mono mute">⏱ 03:00</span></div>
-      <div class="proj">investigación-llm <span class="mono mute">default</span></div>
-      <div class="chat"><span class="t">Comparar embeddings</span><span class="mono mute"></span></div>
-    </div>
-    <span class="ann" style="margin:0 10px 6px">C · cuadrados = empleados trabajando ahora</span>
-    <div class="me"><span>Ajustes</span><span class="mono mute">v0.1</span></div>
-  </aside>
-
-  <!-- Contenido (lo rellena el JS según la pantalla) -->
-  <section id="area" style="display:contents"></section>
+    </header>
+    <div id="area" style="display:contents"></div>
+  </section>
 </div>
+
+<div class="launch" id="launch"><div class="box">
+  <div class="q">Ir a… <span class="t3">chats, proyectos, empleados, acciones</span></div>
+  <div class="g"><span class="m">CHATS RECIENTES</span>
+    <div class="r on"><span>Rediseño del checkout <span class="t3">tienda-web</span></span><span class="who"><i class="f"></i><i class="f"></i><i></i></span></div>
+    <div class="r"><span>Arreglo del login <span class="t3">blog</span></span><span class="m" style="color:var(--text)">⚑</span></div>
+    <div class="r"><span>Migrar a Postgres <span class="t3">tienda-web</span></span></div></div>
+  <div class="g"><span class="m">ACCIONES</span>
+    <div class="r"><span>Nuevo chat en tienda-web</span><span class="m">Ctrl N</span></div>
+    <div class="r"><span>Abrir sala · programación</span></div>
+    <div class="r"><span>Hablar con Ana</span><span class="m">/say</span></div></div>
+</div></div>
 
 <aside class="notes" id="notes"></aside>
 
-<template id="t-inicio">
-  <div class="home">
-    <div class="wrap">
-      <h1>Buenas tardes. ¿Qué construimos?</h1>
-      <div class="comp" style="margin:0">
-        <div class="in">Describe el trabajo… (el jefe lo planifica y lo reparte)</div>
-        <div class="bar"><button class="pill">+ Adjuntar</button><button class="pill">Proyecto: nuevo ▾</button><div class="sp"></div><button class="pill">Jefe: Kimi K3.1 Pro ▾</button><button class="send">↑</button></div>
-      </div>
-      <div>
-        <div class="sec" style="padding:0 0 8px">Actividad · tokens por día <span>12,4 M este mes</span></div>
-        <div class="heat" id="heat"></div>
-      </div>
-      <div class="grid2">
-        <div id="recent"><div class="sec" style="padding:0 0 8px">Recientes</div>
-          <div class="tile"><div class="h">tienda-web <span class="mono mute">3 trabajando</span></div><div class="mute">Rediseño del checkout · hace 2 min</div></div>
-          <div class="tile" style="margin-top:8px"><div class="h">blog <span class="mono">⚑ 1</span></div><div class="mute">Arreglo del login · hace 1 h</div></div>
-        </div>
-        <div><div class="sec" style="padding:0 0 8px">Novedades</div>
-          <div class="tile"><div class="h">Singular 0.1.3</div><div class="mute">Nueva sala: hackers. Presets para Qwen.</div></div>
-          <div class="tile" style="margin-top:8px"><div class="h">Modelos nuevos detectados</div><div class="mute">MiniMax M4.1 · Solar Pro 4</div></div>
-        </div>
-      </div>
+<template id="t-home">
+  <div class="home"><div class="wrap">
+    <h1>Buenas noches. ¿Qué construimos?</h1>
+    <div class="comp" style="margin:0"><div class="box" style="max-width:none">
+      <div class="in">Describe el trabajo. El jefe lo planifica y lo reparte.</div>
+      <div class="bar"><button class="btn">+</button><button class="btn">Proyecto nuevo</button><span class="sp"></span><button class="btn">Kimi K3.1 Pro</button><button class="send">↑</button></div>
+    </div></div>
+    <div><div class="sec"><span class="m">ACTIVIDAD · TOKENS POR DÍA</span><span class="m">12,4 M este mes</span></div><div class="heat" id="heat"></div></div>
+    <div class="split">
+      <div class="lst"><div class="sec"><span class="m">RECIENTES</span></div>
+        <div class="it" data-go="chat" style="cursor:pointer"><span>Rediseño del checkout <span class="t3">tienda-web</span></span><span class="who"><i class="f"></i><i class="f"></i><i></i></span></div>
+        <div class="it"><span>Arreglo del login <span class="t3">blog</span></span><span class="m" style="color:var(--text)">⚑ 1</span></div>
+        <div class="it"><span>Comparar embeddings <span class="t3">investigación-llm</span></span><span class="m">ayer</span></div></div>
+      <div class="lst"><div class="sec"><span class="m">NOVEDADES</span></div>
+        <div class="it"><span>Sala hackers disponible</span><span class="m">0.1.3</span></div>
+        <div class="it"><span>Modelos nuevos: Solar Pro 4</span><span class="m">hoy</span></div></div>
     </div>
-  </div>
+  </div></div>
 </template>
 
 <template id="t-conv">
-  <div class="main" id="main">
+  <div class="main">
     <div class="conv">
-      <div class="msgs" id="msgs"></div>
-      <div class="comp" style="position:relative">
+      <div class="msgs"><div class="col" id="msgs"></div></div>
+      <div class="comp"><div class="box">
         <div class="slash" id="slash" hidden>
-          <div><span>/say <span class="mute">empleado</span></span><span class="mono mute">hablar directo</span></div>
-          <div><span>/mode</span><span class="mono mute">cambiar modo</span></div>
-          <div><span>/hire</span><span class="mono mute">contratar</span></div>
-          <div><span>/room</span><span class="mono mute">abrir sala</span></div>
+          <div><span>/say <span class="t3">empleado</span></span><span class="m">hablar directo</span></div>
+          <div><span>/mode</span><span class="m">cambiar modo</span></div>
+          <div><span>/hire</span><span class="m">contratar</span></div>
+          <div><span>/room</span><span class="m">abrir sala</span></div>
         </div>
-        <div class="in" id="cin">Escribe al jefe… <span class="mono">@</span> para mencionar · <span class="mono">/</span> comandos</div>
-        <div class="bar">
-          <button class="pill">+</button>
-          <button class="pill">🎙</button>
-          <div class="sp"></div>
-          <button class="pill">Modo: auto ▾</button>
-          <button class="pill">Jefe: Kimi K3.1 Pro ▾</button>
-          <button class="send">↑</button>
-        </div>
-      </div>
+        <div class="in" id="cin">Escribe al jefe. @ menciona, / comandos</div>
+        <div class="bar"><button class="btn">+</button><button class="btn">Voz</button><span class="sp"></span><button class="btn">auto</button><button class="btn">Kimi K3.1 Pro</button><button class="send">↑</button></div>
+      </div></div>
     </div>
-    <div class="pane" id="pane">
-      <div class="ptabs" id="ptabs"></div>
-      <div class="pbody" id="pbody"></div>
-    </div>
+    <aside class="pane"><div class="ptabs" id="ptabs"></div><div class="pbody" id="pbody"></div></aside>
     <div class="drawer" id="drawer">
-      <div class="hd" id="dhd"><span class="mono">▴</span><b>Pensando</b><span class="mute" id="dline">Ana: «el test de pago falla por el timeout, subo a 30 s…»</span><span class="sp" style="flex:1"></span><span class="mono mute">4 activos · Ctrl J</span></div>
+      <div class="h" id="dh"><span class="pulse"></span><b>Pensando</b><span class="t2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ana · el test de pago falla por el timeout, subo a 30 s</span><span style="flex:1"></span><span class="m">4 activos · Ctrl J</span></div>
       <div class="cols">
-        <div class="col"><b>♛ Jefe</b><p>reparto: Ana → pagos, Kai → UI</p><p>esperando entregable de Ana</p></div>
-        <div class="col"><b>Ana</b> <span class="mono mute">programación</span><p>leo checkout/pay.ts (420 l.)</p><p>busco «timeout» en vez de leer todo</p><p>el test de pago falla por el timeout…</p></div>
-        <div class="col"><b>Kai</b> <span class="mono mute">navegador</span><p>abro localhost:3000/checkout</p><p>el botón «Pagar» queda bajo el pliegue</p><p>pregunta pendiente: Stripe o Redsys</p></div>
-        <div class="col"><b>tmp-3</b> <span class="mono mute">laboratorio</span><p>npm test -- checkout</p><p>14 passed, 1 failed</p></div>
+        <div class="cl"><b>Jefe</b><p>reparto: Ana pagos, Kai interfaz</p><p>espera el entregable de Ana</p></div>
+        <div class="cl"><b>Ana</b> <span class="m">programación</span><p>pay.ts tiene 420 líneas</p><p>busco «timeout» en vez de leerlo entero</p><p>el test falla por el timeout</p></div>
+        <div class="cl"><b>Kai</b> <span class="m">navegador</span><p>abro localhost:3000/checkout</p><p>«Pagar» queda bajo el pliegue</p><p>espera respuesta: Stripe o Redsys</p></div>
+        <div class="cl"><b>tmp-3</b> <span class="m">laboratorio</span><p>npm test checkout</p><p>14 bien, 1 mal</p></div>
       </div>
     </div>
   </div>
@@ -330,162 +314,92 @@ body:not(.shownotes) .notes,body:not(.shownotes) .ann{display:none}
 <script>
 const $=s=>document.querySelector(s);
 const PANES=['Oficina','Salas','Bandeja','Tareas','Pizarra','Navegador','Docs','Log'];
+const ARROW='<svg viewBox="0 0 13 17"><path d="M1 1v14l4-4 3 6 2-1-3-6h5z" style="fill:var(--F);stroke:var(--text);stroke-width:1"/></svg>';
 
 const MSGS={
- base:`
-  <div class="msg you">Rediseña el checkout para que pagar sea en un paso. Usa la guía de estilo de docs/.</div>
-  <div class="msg"><div class="h">Jefe <span class="crown">♛</span><span class="mono mute">Kimi K3.1 Pro</span></div>
-   Lo divido en tres frentes. Ana se encarga del flujo de pago, Kai revisa la UI en el navegador y un desechable corre los tests.</div>
-  <div class="plan"><div class="sec" style="padding:0 0 4px">Plan · 2/5</div><ul>
-   <li class="d"><i></i>Leer guía de estilo y checkout actual</li>
-   <li class="d"><i></i>Diseñar el paso único</li>
-   <li class="c"><i></i>Implementar pago en un paso — Ana</li>
-   <li><i></i>Revisar UI en navegador — Kai</li>
-   <li><i></i>Tests y entrega</li></ul></div>
-  <span class="ann" style="align-self:flex-start">D · plan fijado, igual que la lista de tareas de Claude</span>
-  <div class="rows">
-   <div class="hd"><b>Equipo trabajando</b><span class="mono mute">3 · clic para expandir</span></div>
-   <div class="row"><i class="st run"></i><b>Ana</b><span class="mono mute">programación</span><span class="mute">editando checkout/pay.ts</span><span class="mono mute">4 min</span></div>
-   <div class="row"><i class="st ask"></i><b>Kai</b><span class="mono mute">navegador</span><span>espera tu respuesta</span><span class="mono">⚑</span></div>
-   <div class="row"><i class="st run"></i><b>tmp-3</b><span class="mono mute">laboratorio</span><span class="mute">npm test -- checkout</span><span class="mono mute">40 s</span></div>
-  </div>
-  <span class="ann" style="align-self:flex-start">E · las llamadas de herramientas se agrupan por empleado, no por tool</span>`,
- espera:`
-  <div class="card"><div class="h"><b>Kai pregunta</b><span class="mono mute">navegador · bloqueado</span></div>
-   ¿Qué pasarela de pago usamos?
-   <button class="opt">Stripe <span class="mute">(recomendado: ya hay SDK en el repo)</span></button>
-   <button class="opt">Redsys</button>
-   <button class="opt mute">Otra…</button></div>
-  <span class="ann" style="align-self:flex-start">F · la pregunta aparece en su sitio Y en «Te esperan»</span>
-  <div class="card"><div class="h"><b>El jefe quiere contratar 2 desechables</b><span class="mono mute">modo default</span></div>
-   Para paralelizar los tests de pagos y de envío. Modelo: Nemotron 3.5 Super · sala laboratorio.
-   <div class="btns"><button class="b p">Permitir</button><button class="b">Permitir siempre en este proyecto</button><button class="b">Denegar</button></div></div>`
-};
+base:`
+ <div class="you">Rediseña el checkout para que pagar sea un solo paso. Usa la guía de estilo de docs/.</div>
+ <div><div class="who-h"><b>Jefe</b><span class="m">Kimi K3.1 Pro</span></div>
+  <div>Lo divido en tres frentes: Ana se encarga del flujo de pago, Kai revisa la interfaz en el navegador y un desechable corre los tests.</div></div>
+ <div class="plan"><div class="h m">PLAN · 2 DE 5</div>
+  <div class="li d"><i class="st ok"></i><span>Leer la guía de estilo y el checkout actual</span></div>
+  <div class="li d"><i class="st ok"></i><span>Diseñar el paso único</span></div>
+  <div class="li c"><i class="st run"></i><span>Implementar el pago en un paso</span><span class="m">Ana</span></div>
+  <div class="li"><i class="st"></i><span>Revisar la interfaz en el navegador</span><span class="m">Kai</span></div>
+  <div class="li"><i class="st"></i><span>Tests y entrega</span></div></div>
+ <div class="team"><div class="h"><span class="m">EQUIPO · 3 TRABAJANDO</span><span class="m">ver todo</span></div>
+  <div class="row"><i class="st run"></i><b>Ana</b><span class="d">editando checkout/pay.ts <span class="t3">· programación</span></span><span class="m">4 min</span></div>
+  <div class="row"><i class="st ask"></i><b>Kai</b><span class="d" style="color:var(--text)">espera tu respuesta <span class="t3">· navegador</span></span><span class="m" style="color:var(--text)">⚑</span></div>
+  <div class="row"><i class="st run"></i><b>tmp-3</b><span class="d">npm test checkout <span class="t3">· laboratorio</span></span><span class="m">40 s</span></div></div>`,
+espera:`
+ <div class="decide"><div class="h"><b>Kai pregunta</b><span class="m">navegador · bloqueado</span></div>
+  <div class="t2">¿Qué pasarela de pago usamos?</div>
+  <button class="opt rec"><span>Stripe</span><span class="m">recomendada · ya hay SDK en el repo</span></button>
+  <button class="opt"><span>Redsys</span></button>
+  <button class="opt"><span class="t3">Otra…</span></button></div>
+ <div class="decide"><div class="h"><b>El jefe quiere contratar 2 desechables</b><span class="m">modo default</span></div>
+  <div class="t2">Para paralelizar los tests de pago y de envío. Nemotron 3.5 Super en la sala laboratorio.</div>
+  <div class="acts"><button class="btn solid">Permitir</button><button class="btn line">Siempre en este proyecto</button><button class="btn">Denegar</button></div></div>`};
 
 const PB={
- Oficina:`<div class="iso"><svg viewBox="0 0 400 300" width="92%" style="max-width:520px">
-   <g fill="none" style="stroke:var(--ink)" stroke-width="1">
-    <path d="M200 30 L370 120 L200 210 L30 120 Z"/>
-    <path d="M200 30 L200 210 M115 75 L285 165 M285 75 L115 165" style="stroke:var(--faint)"/>
-   </g>
-   <g font-family="monospace" font-size="9" style="fill:var(--ink)" text-anchor="middle">
-    <text x="200" y="75">♛ jefe</text><text x="285" y="122">programación</text><text x="115" y="122">navegador</text>
-    <text x="200" y="168">laboratorio</text><text x="200" y="232">paquetería ▢→</text></g>
-   <g style="fill:var(--ink)"><rect x="280" y="128" width="8" height="8"/><rect x="110" y="128" width="8" height="8" fill="none" style="stroke:var(--ink)" stroke-dasharray="2"/><rect x="196" y="174" width="8" height="8"/><rect x="196" y="81" width="8" height="8"/></g>
-  </svg></div>
-  <div class="ph" style="inset:auto 10px 10px 10px;height:34px">Oficina 3D vóxel (F0.6). Doble clic en una sala = abrirla · arrastrar empleado = reasignar</div>`,
- Salas:`<div class="desk">
-   <div class="win2" style="left:8%;top:8%;width:62%;height:62%"><div class="mono" style="padding:4px 8px;border-bottom:1px solid var(--ink)">localhost:3000/checkout</div></div>
-   <div class="win2" style="left:52%;top:46%;width:42%;height:44%"><div class="mono" style="padding:4px 8px;border-bottom:1px solid var(--ink)">terminal</div><div class="mono mute" style="padding:6px 8px">$ npm run dev</div></div>
-   <div class="cur" style="left:30%;top:34%"><svg viewBox="0 0 14 18"><path d="M1 1 L1 15 L5 11 L8 17 L10 16 L7 10 L13 10 Z" style="fill:var(--ink)"/></svg><span>Kai</span></div>
-   <div class="cur b" style="left:66%;top:66%"><svg viewBox="0 0 14 18"><path d="M1 1 L1 15 L5 11 L8 17 L10 16 L7 10 L13 10 Z" style="fill:var(--bg);stroke:var(--ink)"/></svg><span>Ana</span></div>
-   <div class="cur c" style="left:20%;top:70%"><svg viewBox="0 0 14 18"><path d="M1 1 L1 15 L5 11 L8 17 L10 16 L7 10 L13 10 Z" style="fill:var(--bg);stroke:var(--ink)" stroke-dasharray="2"/></svg><span>tú</span></div>
-  </div>
-  <div class="sbar"><b>Sala navegador</b><span class="mono mute">Debian · red: lista blanca · 2 dentro</span><span style="flex:1"></span><button class="b p">Tomar el control</button><button class="b">Snapshot</button><button class="b">exec</button></div>`,
- Bandeja:`<div style="padding:10px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between"><b>Pago en un paso · Ana</b><span class="mono mute">v1 · 3 archivos · +86 −41</span></div>
-  <div class="ev"><div><span>Re-ejecución limpia de <span class="mono">npm test</span></span><b>✓ coincide</b></div><div><span>Criterios de aceptación</span><b>3/3</b></div><div><span>Revisor</span><span class="mute">desactivado</span></div></div>
-  <div class="diff"><div class="mute">checkout/pay.ts</div><div class="r">const TIMEOUT = 10_000</div><div class="a">const TIMEOUT = 30_000</div><div>export async function pay(cart) {</div><div class="a">  return oneStep(cart)</div></div>
-  <div class="btns" style="padding:0 12px 12px"><button class="b p">Aceptar</button><button class="b">Aplicar parcial</button><button class="b">Rechazar con nota</button></div>`,
-};
+Oficina:`<div class="iso"><svg viewBox="0 0 400 280" width="88%" style="max-width:520px;overflow:visible">
+  <path d="M200 30 370 120 200 210 30 120Z" fill="none" style="stroke:var(--text-2)"/>
+  <path d="M200 30v180M115 75l170 90M285 75 115 165" fill="none" style="stroke:var(--line-2)"/>
+  <g font-family="Martian Mono" font-size="8" font-weight="300" text-anchor="middle" style="fill:var(--text-3)">
+   <text x="200" y="68">JEFE</text><text x="285" y="114">PROGRAMACIÓN</text><text x="115" y="114">NAVEGADOR</text><text x="200" y="160">LABORATORIO</text><text x="200" y="232">PAQUETERÍA</text></g>
+  <g style="fill:var(--text)"><rect x="196" y="76" width="8" height="8"/><rect x="281" y="122" width="8" height="8"/><rect x="196" y="168" width="8" height="8"/></g>
+  <rect x="111" y="122" width="8" height="8" fill="none" stroke-dasharray="2" style="stroke:var(--text)"/>
+ </svg></div><div class="cap m">OFICINA 3D VÓXEL EN F0.6 · DOBLE CLIC EN UNA SALA PARA ENTRAR</div>`,
+Salas:`<div class="desk">
+  <div class="w" style="left:6%;top:8%;width:62%;height:60%"><div class="t m">localhost:3000/checkout</div></div>
+  <div class="w" style="left:50%;top:46%;width:44%;height:44%"><div class="t m">terminal</div><div class="m" style="padding:8px">$ npm run dev</div></div>
+  <div class="cur a" style="left:30%;top:32%;--F:var(--text)">${ARROW}<span>Kai</span></div>
+  <div class="cur b" style="left:66%;top:66%;--F:var(--base)">${ARROW}<span>Ana</span></div>
+  <div class="cur c" style="left:18%;top:72%;--F:var(--base)">${ARROW}<span>tú</span></div></div>
+ <div class="sbar"><div><b style="font-weight:500">Navegador</b> <span class="m">debian · red en lista blanca · 2 dentro</span></div><span style="flex:1"></span><button class="btn solid">Tomar el control</button><button class="btn line">Snapshot</button><button class="btn">exec</button></div>`,
+Bandeja:`<div style="padding:10px 14px 8px;display:flex;justify-content:space-between;align-items:baseline"><b style="font-weight:500">Pago en un paso <span class="t3">· Ana</span></b><span class="m">v1 · 3 archivos · +86 −41</span></div>
+ <div class="ev"><div><span class="t2">Re-ejecución limpia de npm test</span><span>coincide</span></div><div><span class="t2">Criterios de aceptación</span><span>3 de 3</span></div><div><span class="t2">Revisor</span><span class="t3">desactivado</span></div></div>
+ <div class="diff"><div class="t3">checkout/pay.ts</div><div class="r">const TIMEOUT = 10_000</div><div class="a">const TIMEOUT = 30_000</div><div>export async function pay(cart) {</div><div class="a">  return oneStep(cart)</div></div>
+ <div class="acts" style="padding:14px 12px"><button class="btn solid">Aceptar</button><button class="btn line">Aplicar parcial</button><button class="btn">Rechazar con nota</button></div>`};
 
 const SCREENS={
- inicio:{crumb:'Inicio <span></span>',home:true,notes:[
-  'Igual que Claude: abres y escribes ya. Pero el compositor también elige proyecto (o crea uno).',
-  'Mejora: actividad (tokens/día) y proyectos con su estado real.',
-  'La barra lateral nunca cambia: proyectos → chats, como las sesiones de Claude.']},
- chat:{pane:'Oficina',msgs:'base',notes:[
-  'Lo cómodo de Claude: conversación a la izquierda, lo que produce se abre en un panel a la derecha sin perder el chat.',
-  'Mejora: el panel tiene pestañas fijas (Oficina, Salas, Bandeja…) y recuerda la última por chat. Arrastrar una pestaña fuera = ventana aparte.',
-  'Abajo, el cajón «Pensando» (Ctrl J): plegado es una línea; desplegado, una columna por empleado.',
-  'Solo habla el jefe; el equipo aparece como filas compactas.']},
- sala:{pane:'Salas',msgs:'base',drawer:true,notes:[
-  'Sala en vivo dentro del panel: un cursor por agente, distinguido por forma y etiqueta (B/N puro, sin colores).',
-  'Tomar el control pausa a los agentes de esa sala.',
-  'Cajón desplegado: pensamiento de todos en vivo.']},
- bandeja:{pane:'Bandeja',msgs:'base',notes:[
-  'Como el panel de diff de Claude Code, pero con EVIDENCIA arriba: lo que la sala ejecutó de verdad, no lo que dice el agente.',
-  'Aceptar / aplicar parcial / rechazar con nota (vuelve como v2).']},
- espera:{pane:'Oficina',msgs:'espera',queue:true,slash:true,notes:[
-  'Como los permisos y preguntas de Claude: tarjetas dentro de la conversación, con opción recomendada primero.',
-  'Mejora clave: «Te esperan» junta preguntas, aprobaciones y entregables de TODOS los proyectos.',
-  'El compositor: / abre comandos (/say, /mode, /hire, /room), @ menciona empleados.']},
-};
+ inicio:{home:true,notes:['Raíl recogido por defecto: 5 iconos y todo el ancho para el trabajo.','Ctrl B (o el botón de abajo) lo convierte en barra con proyectos y chats.','Ctrl K abre el lanzador desde cualquier sitio.']},
+ chat:{pane:'Oficina',msgs:'base',notes:['Capas en vez de líneas: raíl, conversación y panel son tres tonos; casi no hay bordes.','Solo lleva borde lo que pide una acción (tarjetas de decisión, botones secundarios).','El plan y el equipo son listas, sin cajas anidadas.','Mono solo para metadatos, a 10,5 px y atenuada.']},
+ sala:{pane:'Salas',msgs:'base',drawer:true,notes:['Cursores por forma: relleno, contorno y discontinuo (negro y blanco puro).','Cajón «Pensando» desplegado: columnas separadas por 1 px de luz, no por cajas.']},
+ bandeja:{pane:'Bandeja',msgs:'base',notes:['Evidencia arriba, diff debajo; lo añadido se marca con un velo de luz y el signo, no con color.']},
+ espera:{pane:'Oficina',msgs:'espera',queue:true,slash:true,notes:['«Te esperan» junta preguntas, aprobaciones y entregables de todos los proyectos.','La opción recomendada lleva contorno; el resto, solo superficie.']}};
 
+let CUR='chat';
 function render(name){
-  const s=SCREENS[name]||SCREENS.chat;
-  document.querySelectorAll('.demo button').forEach(b=>b.setAttribute('aria-current',b.dataset.s===name));
-  CUR=name;navChrome(s);
-  $('#notes').innerHTML='<h4>Qué ves · por qué</h4><ul>'+s.notes.concat(NAVN[NAV]).map(n=>'<li>'+n+'</li>').join('')+'</ul>';
+  CUR=name in SCREENS?name:'chat';const s=SCREENS[CUR];
+  document.querySelectorAll('.demo [data-s]').forEach(b=>b.setAttribute('aria-current',b.dataset.s===CUR));
+  $('#ri-home').classList.toggle('on',!!s.home);$('#ri-chat').classList.toggle('on',!s.home);
+  $('#crumb').innerHTML=s.home?'<b style="font-weight:500">Inicio</b>':'<span class="pj">tienda-web</span><span class="t3">/</span><button class="ch">Rediseño del checkout <span class="t3">▾</span></button>';
+  $('#notes').innerHTML='<h4>QUÉ VES · POR QUÉ</h4><ul>'+s.notes.map(n=>'<li>'+n+'</li>').join('')+'</ul>';
   $('#pop').classList.toggle('on',!!s.queue);
-  const area=$('#area');
-  area.innerHTML=$(s.home?'#t-inicio':'#t-conv').innerHTML;
-  if(s.home&&NAV==='hub'){$('#recent').outerHTML=HUB}
-  if(s.home){
-    const h=$('#heat');let x='';for(let i=0;i<7*40;i++){const v=Math.max(0,Math.sin(i*.37)+Math.sin(i*.11)-.3);x+=`<i style="background:color-mix(in srgb,var(--ink) ${Math.round(Math.min(1,v*.6)*100)}%,transparent)"></i>`}h.innerHTML=x;return;
-  }
+  $('#area').innerHTML=$(s.home?'#t-home':'#t-conv').innerHTML;
+  if(s.home){let x='';for(let i=0;i<7*48;i++){const v=Math.max(0,Math.sin(i*.37)+Math.sin(i*.11)-.2);x+=`<i style="opacity:${Math.max(.07,Math.min(1,v*.55)).toFixed(2)}"></i>`}$('#heat').innerHTML=x;return}
   $('#msgs').innerHTML=MSGS[s.msgs];
-  $('#slash').hidden=!s.slash; if(s.slash)$('#cin').innerHTML='/';
+  $('#slash').hidden=!s.slash;if(s.slash)$('#cin').textContent='/';
   setPane(s.pane);
-  const d=$('#drawer');d.classList.toggle('open',!!s.drawer);
-  $('#dhd').onclick=()=>d.classList.toggle('open');
+  const d=$('#drawer');d.classList.toggle('open',!!s.drawer);$('#dh').onclick=()=>d.classList.toggle('open');
 }
 function setPane(p){
-  const main=$('#main');main.style.setProperty('--pane','46%');
-  $('#ptabs').innerHTML=PANES.map(n=>`<button aria-current="${n===p}">${n}</button>`).join('')+'<span class="sp"></span><button class="mono mute" title="Sacar a ventana">⧉</button><button class="mono mute" title="Cerrar panel">×</button>';
-  $('#pbody').innerHTML=PB[p]||`<div class="ph">${p}<br><span class="mono">pendiente de mockup</span></div>`;
+  $('#ptabs').innerHTML=PANES.map(n=>`<button aria-current="${n===p}">${n}</button>`).join('')+'<span class="sp"></span><button title="Sacar a ventana">⧉</button>';
+  $('#pbody').innerHTML=PB[p]||`<div class="cap m" style="top:45%">${p.toUpperCase()} · PENDIENTE</div>`;
   $('#ptabs').querySelectorAll('button[aria-current]').forEach(b=>b.onclick=()=>setPane(b.textContent));
 }
-document.querySelectorAll('.demo button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.s});
+const bar=()=>{const w=$('#win');w.classList.toggle('wide');$('#ri-bar .lab').textContent=w.classList.contains('wide')?'Recoger':'Expandir'};
+const launch=()=>$('#launch').classList.toggle('on');
+document.querySelectorAll('.demo [data-s]').forEach(b=>b.onclick=()=>location.hash=b.dataset.s);
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.dataset.go}});
+$('#ri-bar').onclick=bar;$('#bar').onclick=bar;$('#rk').onclick=launch;$('#kbtn').onclick=launch;
+$('#launch').onclick=e=>{if(e.target.id==='launch')launch()};
 $('#qbtn').onclick=()=>$('#pop').classList.toggle('on');
-$('#tsb').onclick=()=>$('#win').classList.toggle('nosb');
-const TH=[['','oscuro'],['oled','OLED'],['light','claro']],FO=[['','B · Funnel + Martian'],['a','A · Geist'],['c','C · Instrument + JetBrains']];let ti=0,fi=0;
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.ctrlKey&&k==='k'){e.preventDefault();launch()}if(e.ctrlKey&&k==='b'){e.preventDefault();bar()}if(e.ctrlKey&&k==='j'){e.preventDefault();$('#drawer')?.classList.toggle('open')}if(e.key==='Escape')$('#launch').classList.remove('on')});
+const TH=[['','oscuro'],['oled','OLED'],['light','claro']];let ti=0;
 $('#theme').onclick=e=>{ti=(ti+1)%3;document.documentElement.dataset.theme=TH[ti][0];e.target.textContent='tema: '+TH[ti][1]};
-$('#font').onclick=e=>{fi=(fi+1)%3;document.documentElement.dataset.font=FO[fi][0];e.target.textContent='fuente: '+FO[fi][1]};
 $('#tn').onchange=e=>document.body.classList.toggle('shownotes',e.target.checked);
-
-let NAV='tabs',CUR='chat';
-const NAVS=[['tabs','pestañas'],['rail','raíl + lanzador'],['hub','hub'],['side','lateral (antes)']];
-const NAVN={
- tabs:['NAV · pestañas: proyectos arriba (como un navegador), chats del proyecto en la segunda fila. Lo global (Inicio, Empleados, Proveedores, Ajustes) en el menú del logo.'],
- rail:['NAV · raíl: solo 5 iconos fijos. Los chats se cambian con el lanzador (Ctrl K, pulsa el botón) o el desplegable del título. Máximo espacio para el trabajo.'],
- hub:['NAV · hub: sin navegación permanente. «← Inicio» vuelve al centro de mando con todos los proyectos y sus chats; dentro de un chat solo trabajas.'],
- side:['NAV · lateral: la versión anterior, para comparar.']};
-const SQ='<span class="who"><i class="f"></i><i class="f"></i><i></i></span>';
-const HUB=`<div id="recent" style="grid-column:1/3"><div class="sec" style="padding:0 0 8px">Proyectos <span>+ nuevo · Empleados · Proveedores · Ajustes</span></div><div class="hubgrid">
- <div class="tile"><div class="h">tienda-web <span class="mono mute">auto</span></div><div class="c" data-go="chat"><b>Rediseño del checkout</b>${SQ}</div><div class="c"><b>Migrar a Postgres</b><span class="who"><i class="f"></i></div><div class="c"><b>Auditoría de seguridad</b>✓</div><div class="c">+ nuevo chat</div></div>
- <div class="tile"><div class="h">blog <span class="mono mute">plan</span></div><div class="c"><b>Arreglo del login</b>⚑</div><div class="c"><b>Newsletter semanal</b>⏱ 03:00</div><div class="c">+ nuevo chat</div></div>
- <div class="tile"><div class="h">investigación-llm <span class="mono mute">default</span></div><div class="c"><b>Comparar embeddings</b></div><div class="c">+ nuevo chat</div></div>
-</div></div>`;
-function navChrome(s){
-  const w=$('#win');w.dataset.nav=NAV;
-  const chat='Rediseño del checkout',home=!!s.home;
-  let tl='';
-  if(NAV==='tabs'){
-    tl=`<button class="logo" title="Inicio · Empleados · Proveedores · Ajustes">◼</button>
-      <button class="ptab ${home?'':'on'}" data-go="chat">tienda-web ${SQ}</button><button class="ptab">blog <span class="mono">⚑</span></button><button class="ptab">investigación-llm</button><button class="ptab mute">+</button>`;
-    $('#strip').innerHTML=home?`<span class="ctab on">Inicio</span>`:
-     `<span class="ctab on">${chat} ${SQ}</span><span class="ctab">Migrar a Postgres</span><span class="ctab">Auditoría de seguridad ✓</span><span class="ctab">+ Nuevo chat</span><span style="flex:1"></span><span class="ctab mono">todos los chats ▾</span><span class="ann">G · chats del proyecto</span>`;
-  }else if(NAV==='rail'){
-    tl=home?'<b>Inicio</b>':`<b>tienda-web</b><span class="mute">/</span><button class="pill">${chat} ▾</button>`;
-    $('#rail').innerHTML=`<button class="logo" style="width:28px;height:28px">◼</button><button class="${home?'on':''}" data-go="inicio" title="Inicio">IN</button><button class="${home?'':'on'}" data-go="chat" title="Proyectos y chats">PR</button><button title="Empleados">EM</button><button title="Proveedores">PV</button><span class="sp"></span><button title="Ajustes">AJ</button>`;
-  }else if(NAV==='hub'){
-    tl=home?'<b>Singular</b>':`<button class="pill" data-go="inicio">← Inicio</button><b>tienda-web</b><span class="mute">/</span><button class="pill">${chat} ▾</button>`;
-  }else{
-    tl=`<div class="crumb">${home?'Inicio':'tienda-web <span>/ '+chat+'</span>'}</div>`;
-  }
-  $('#tl').innerHTML=tl;
-  $('#nav').textContent='nav: '+NAVS.find(n=>n[0]===NAV)[1];
-}
-const LAUNCH=`<div class="launch" id="launch"><div class="box"><div class="q">› ir a…<span class="mute"> chats, proyectos, empleados, acciones</span></div>
- <div class="g"><div class="sec">Chats recientes</div><div class="r on"><span>Rediseño del checkout <span class="mute">tienda-web</span></span>${SQ}</div><div class="r"><span>Arreglo del login <span class="mute">blog</span></span><span class="mono">⚑</span></div><div class="r"><span>Migrar a Postgres <span class="mute">tienda-web</span></span></div></div>
- <div class="g"><div class="sec">Proyectos</div><div class="r"><span>tienda-web</span><span class="mono mute">3 chats</span></div><div class="r"><span>blog</span><span class="mono mute">2 chats</span></div></div>
- <div class="g"><div class="sec">Acciones</div><div class="r"><span>Nuevo chat en tienda-web</span><span class="mono mute">Ctrl N</span></div><div class="r"><span>Abrir sala: programación</span></div><div class="r"><span>Hablar con Ana (/say)</span></div></div></div></div>`;
-document.body.insertAdjacentHTML('beforeend',LAUNCH);
-document.querySelectorAll('.pill.mono').forEach(b=>{if(b.textContent.includes('Ctrl'))b.onclick=()=>$('#launch').classList.add('on')});
-$('#launch').onclick=e=>{if(e.target.id==='launch')e.target.classList.remove('on')};
-addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();$('#launch').classList.toggle('on')}if(e.key==='Escape')$('#launch').classList.remove('on')});
-$('#nav').onclick=()=>{const i=NAVS.findIndex(n=>n[0]===NAV);NAV=NAVS[(i+1)%NAVS.length][0];render(CUR)};
 addEventListener('hashchange',()=>render(location.hash.slice(1)));
 render(location.hash.slice(1)||'chat');
 </script>

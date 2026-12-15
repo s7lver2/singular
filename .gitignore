@@ -2,3 +2,6 @@
 *.log
 target/
 node_modules/
+
+# claudechan (clon propio, se instala con tools/install.sh)
+/workflow/
