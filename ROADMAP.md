@@ -66,6 +66,8 @@ Construcción: subagentes Hermes con QC (`hermes-crew`). Commit por fase cerrada
 | 4.8 | Bandeja: diff, aceptar, rechazar con nota, aplicar por hunk | aplicar medio parche al proyecto real |
 | 4.9 | Terminal en vivo de la sala + tomar el control | escribes en la terminal del agente y él ve tu comando |
 | 4.10 | Evidencia (P214): registro de comandos, re-ejecución limpia | entregable con "tests OK" falso llega marcado ⚠ |
+| 4.11 | Salas Android: emulador sin cabeza (AVD/KVM, o Redroid en Linux) con `adb` como herramienta y pantalla en vivo | el agente instala un APK, lo abre y entrega captura + log |
+| 4.12 | Salas macOS e iOS: VM macOS (Virtualization.framework) y simulador iOS dentro de ella; solo en un Mac (licencia de Apple) o en un Mac remoto conectado | el agente compila con Xcode, abre la app en el simulador y entrega captura |
 
 ## F5 · Ergonomía por modelo
 | # | Fase | Hito ✔ |
