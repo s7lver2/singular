@@ -1,12 +1,12 @@
 # Singularity / Singular — identidad de marca
 
-Estado: borrador 1 (2026-12-15). Referencias visuales en `docs/REF.md` + `docs/refs/`. Informe de referencias:
+Estado: **F0.1 cerrada** (2026-12-15). Referencias visuales en `docs/REF.md` + `docs/refs/`. Informe de referencias:
 `docs/refs/INFORME.md` (pendiente).
 
 ## Compañía
 - **Singularity**: equipo de investigación centrado en inteligencia artificial. De momento solo una marca.
 - El nombre representa la búsqueda de la singularidad.
-- **Singular**: primer producto (orquestación de agentes de IA). ❓ ver "Dudas".
+- **Singular**: primer producto (orquestación de agentes de IA). Compañía = Singularity, producto = Singular.
 - Valor innegociable: **open source**.
 
 ## Personalidad
@@ -35,7 +35,3 @@ Estado: borrador 1 (2026-12-15). Referencias visuales en `docs/REF.md` + `docs/r
 
 ## Por definir (fase 0.3–0.4)
 - Logo / wordmark (construido como en 62.mp4), tipografía, escala de grises, movimiento.
-
-## Dudas
-- Dijiste "el nombre de la empresa es singular": ¿la compañía es **Singular** (y no Singularity), o Singularity es el
-  equipo y Singular el producto?

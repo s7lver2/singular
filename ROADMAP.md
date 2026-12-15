@@ -9,7 +9,7 @@ Construcción: subagentes Hermes con QC (`hermes-crew`). Commit por fase cerrada
 ## F0 · Diseño y mockups (antes de cualquier código de producto)
 | # | Fase | Hito ✔ |
 |---|---|---|
-| 0.1 | Marca Singularity: responder bloque A de `RONDA2.md`, rellenar `MARCA.md` | `MARCA.md` completo y aprobado por ti |
+| 0.1 ✅ | Marca Singularity: responder bloque A de `RONDA2.md`, rellenar `MARCA.md` | `MARCA.md` completo y aprobado por ti |
 | 0.2 | Arquitectura de información: vistas, navegación, flujos clave (crear proyecto, hablar con el jefe, aprobar entregable, entrar a una sala, móvil) | `docs/design/flujos.md` con mapa de vistas + 5 flujos paso a paso, aprobado |
 | 0.3 | 3 direcciones visuales arriesgadas (paleta, tipografía, forma, movimiento) | 3 láminas HTML estáticas lado a lado; eliges una (o mezcla) |
 | 0.4 | Logo / wordmark Singularity + Singular en la dirección elegida | SVGs en `docs/design/brand/` aprobados |
