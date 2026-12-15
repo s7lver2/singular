@@ -165,6 +165,38 @@ Fuente: respuestas a `PREGUNTAS.md` (2026-12-15). "Config." = configurable; el v
   similares) como forma de usar sus proveedores y logins.
 - **P221** sustituida por `ROADMAP.md`.
 
+## Ronda 2 (2026-12-15)
+**Modos (B):** mismos nombres que Claude Code (default, acceptEdits, plan, auto/bypass); qué permite cada uno es
+configurable a medida (defaults por discutir); el modo va **por proyecto**.
+
+**Defaults (C):** desechables → un modelo barato fijo · recursividad apagada · temperatura del jefe en posiciones ·
+revisor desactivado · grabación desactivada · presupuesto ninguno · fallback de modelo **pregunta** · detección de
+prompt injection **activada**.
+
+**Edificio (D):** de serie: oficina del jefe + oficinas normales (mesas de los empleados que no están en ningún
+contenedor) · planta única ampliable · sala hackers = pentesting/seguridad · **taller eliminado**: programación (programar)
+y laboratorio (testear) · reformar cambia contenedor y decoración (ambas config.) · capacidad máxima por sala · plantillas
+de edificio sí · el jefe **no** crea/reforma salas por su cuenta.
+
+**Oficina 3D (E):** vóxel, mucho más grande y detallada · cámara mixta · sin sonido · coger y soltar empleados en
+cualquier parte del edificio; clic muestra su info · el jefe lleva un cosmético (corona que levita) ·
+"vida" = interacciones con significado: p. ej. mitosis visible cuando el jefe pide 2 del mismo tipo y los de alrededor
+aplauden; choques: si es el jefe se disculpan mucho, si es otro empleado, menos.
+
+**Contenedores (F):** runtime propio aprobado · macOS fuera · distro configurable, Debian por defecto · imagen básica =
+coreutils, git, python, node, ripgrep + lo que necesiten los agentes · código montado o dentro: config. · snapshot
+automático antes de acciones destructivas.
+
+**App (G):** el chat muestra solo al jefe; abajo, una barra desplegable con el pensamiento de todos los empleados en
+tiempo real · notificaciones nativas (config.) · ventana única con paneles arrastrables a ventanas aparte · pantalla de
+**Inicio**: gráfico tipo contribuciones de GitHub con tokens por día, proyectos recientes, novedades · onboarding con
+entrevista del jefe: config.
+
+**Biblioteca (H):** cuándo documentar: config. · por proyecto + global (config.) · Markdown en git + índice vectorial
+en SQLite.
+
+**Login (I):** CLI oficial como subproceso aceptado; lista amplia de servicios con login.
+
 ## Repo y forma de construir
 - Repo nuevo `E:\singular`. No hay que cerrar nada de Claudussy antes.
 - **Construcción con subagentes Hermes** (MiniMax M4, Nemotron 3.5 Super, Solar) en lugar de Sonnet, con planes,
