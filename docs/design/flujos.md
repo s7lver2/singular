@@ -3,6 +3,12 @@
 Estado: borrador para aprobar (2026-12-15). Base: `DECISIONES.md`, `MARCA.md`, `docs/refs/INFORME.md`.
 Aquí no hay estética: solo **qué hay, dónde vive y cómo se llega**. El aspecto se decide en F0.3.
 
+> **Actualización 2026-12-15:** la estructura de ventana de §1 queda sustituida por el esqueleto de
+> `docs/mockups/esqueleto.html`: raíl de iconos que se expande a barra (Ctrl B), lanzador (Ctrl K), conmutador
+> **Chat | Oficina** centrado en la barra del título (Ctrl 1 / Ctrl 2), vista Oficina con salas en vivo y compositor
+> flotante, fila «Pensando» abajo (Ctrl J), panel derecho con pestañas, «Te esperan» global. Fuente Funnel Sans +
+> Martian Mono; temas oscuro (por defecto), OLED y claro. Los flujos de §3 siguen valiendo.
+
 ## 0. Principios
 1. **Un foco por pantalla.** Cada vista tiene un elemento principal; el resto es contexto plegable.
 2. **El proyecto es el edificio.** Todo lo que pertenece a un proyecto vive dentro de él; fuera solo queda lo global.
