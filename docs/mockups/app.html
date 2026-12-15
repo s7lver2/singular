@@ -793,6 +793,196 @@ body:not(.masc-color) .masc svg{filter:grayscale(1) contrast(1.05)}
 .mtog{width:30px;height:18px}
 .mtog::after{width:12px;height:12px}.mtog.on::after{transform:translateX(12px)}
 
+
+/* ===== Ronda 5 ===== */
+.home .box{z-index:10}
+.home .pp{transform-origin:top left}
+.seg .th.snap{transition:none}
+/* Arrastrar y soltar */
+.fchip .ft,.ghost .ft{width:22px;height:26px;border-radius:4px;background:var(--hover);display:grid;place-items:center;font-family:var(--mono);font-size:7.5px;color:var(--text-2)}
+.ghost{position:fixed;left:0;top:0;z-index:300;pointer-events:none;display:flex;gap:8px;align-items:center;padding:6px 12px 6px 7px;border-radius:9px;background:var(--raised);box-shadow:var(--shadow),0 0 0 1px var(--line-2);font-size:12.5px;white-space:nowrap;will-change:transform}
+.ghost small{display:block;color:var(--text-3);font-size:11px;line-height:1.1}
+.ghost.fly{transition:transform .62s cubic-bezier(.6,0,.2,1),opacity .62s}
+.ghost.track{transition:transform .12s linear}
+.fchip.pre{opacity:0}
+.fchip.land{animation:land .45s var(--eo) both}
+@keyframes land{from{opacity:.4;transform:scale(.86)}to{opacity:1;transform:none}}
+.drop{outline:none}
+.drop svg.ants{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);overflow:visible}
+.drop svg.ants rect{fill:none;stroke:var(--text-2);stroke-width:1.5;stroke-dasharray:6 6;animation:ants .9s linear infinite}
+@keyframes ants{to{stroke-dashoffset:-12}}
+.drop.hit .dc{animation:hit .5s var(--eo)}
+@keyframes hit{40%{transform:scale(1.04)}}
+.drop .dc .ic{width:26px;height:26px}
+/* Dictado a lo ancho */
+.vband{height:96px;width:100%;bottom:0;left:0;right:0;border-radius:0 0 var(--r3) var(--r3);z-index:0}
+.cbar2{position:relative;z-index:1}
+/* Popups: modo, esfuerzo */
+.mdc .ic{color:var(--text-2)}
+.mdc.plan{box-shadow:inset 0 0 0 1px var(--line-2);color:var(--text)}
+.mdc.yolo{color:var(--text);background:repeating-linear-gradient(135deg,var(--hover) 0 4px,transparent 4px 8px)}
+.momenu{width:330px}
+.mrow{display:grid;grid-template-columns:28px 1fr 16px;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 10px;border-radius:var(--r1);color:var(--text-2);transition:background var(--t1),color var(--t1)}
+.mrow:hover,.mrow.on{background:var(--hover);color:var(--text)}
+.mrow .mi{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:var(--base);box-shadow:inset 0 0 0 1px var(--line)}
+.mrow.on .mi{background:var(--text);color:var(--inv);box-shadow:none}
+.mrow small{display:block;color:var(--text-3);font-size:11.5px;line-height:1.35}
+.mrow .ok{opacity:0}.mrow.on .ok{opacity:1}
+.mrow.danger .mi{background:repeating-linear-gradient(135deg,var(--hover) 0 3px,var(--base) 3px 6px)}
+.mfoot2{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;box-shadow:0 -1px 0 var(--line);color:var(--text-3);font-size:12px}
+.emenu{width:360px}
+.emenu .in2{position:relative}
+.emenu .ultc{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;pointer-events:none}
+.emenu.ult .ultc{opacity:.5}
+.emenu .in2>*{position:relative}
+.trk .ticks i.u{background:var(--text-4);opacity:.6}
+.trk .ticks i.u.l{background:var(--text);opacity:1}
+.emenu.ult .trk .ticks i.u{animation:mt .6s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-.07s);transform-origin:bottom}
+.trk .tens{position:absolute;bottom:19px;height:1px;background:var(--text-3);transform-origin:left;opacity:0;transition:opacity .15s;pointer-events:none}
+.trk.drag .tens{opacity:1}
+.trk.strain .thumb{animation:strain .09s linear infinite}
+@keyframes strain{50%{margin-left:1px}}
+.trk .lbls{position:absolute;left:0;right:0;bottom:-16px;height:12px}
+.trk .lbls span{position:absolute;transform:translateX(-50%);font-family:var(--mono);font-size:9px;color:var(--text-4);transition:color .2s}
+.trk .lbls span.on{color:var(--text)}
+.trk .bdg.ult{letter-spacing:.06em}
+.spark2{position:absolute;width:3px;height:3px;background:var(--text);border-radius:1px;pointer-events:none;animation:spk .7s var(--eo) forwards}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.ends{margin-top:8px}
+.effm i{--k:0}
+.effm.ult i{background:var(--text);animation:mt .55s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-.08s);transform-origin:bottom}
+.efc.ult span{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--text)}
+.box .ultb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .4s;overflow:visible;z-index:2}
+.box.ultra .ultb{opacity:1}
+.box .ultb rect{fill:none;stroke:var(--text-2);stroke-width:1;stroke-dasharray:2 5;animation:ants 1.2s linear infinite}
+/* Selector de modelos: contexto y precio */
+.mhead{display:grid;grid-template-columns:1fr 92px 84px 16px;gap:12px;padding:6px 18px 2px;font-family:var(--mono);font-size:9.5px;color:var(--text-4)}
+.mo{grid-template-columns:1fr 92px 84px 16px}
+.mo .cx,.mo .pz{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:10.5px;color:var(--text-3)}
+.cxb{display:block;height:3px;border-radius:2px;background:var(--line-2);overflow:hidden}
+.cxb i{display:block;height:100%;background:var(--text-2);border-radius:2px}
+.mo:hover .cxb i,.mo.on .cxb i{background:var(--text)}
+.tier{display:inline-flex;gap:2px;align-items:center}
+.tier i{width:6px;height:6px;border-radius:1.5px;box-shadow:inset 0 0 0 1px var(--text-4)}
+.tier i.on{background:var(--text-2);box-shadow:none}
+.mo:hover .tier i.on,.mo.on .tier i.on{background:var(--text)}
+.pz .ic{width:11px;height:11px}
+/* Modelos (página) */
+.mtop{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.pstack{display:flex;align-items:center;gap:4px;margin-left:auto}
+.pstack .ltile{width:28px;height:28px;position:relative}
+.pstack .ltile .lgo{width:15px;height:15px}
+.pstack .ltile::after{content:"";position:absolute;right:-2px;bottom:-2px;width:7px;height:7px;border-radius:50%;background:var(--text);box-shadow:0 0 0 2px var(--surface)}
+.pstack .ltile.err::after{background:var(--surface);box-shadow:0 0 0 2px var(--surface),inset 0 0 0 1.5px var(--text)}
+.mtbl{width:100%;border-collapse:collapse}
+.mtbl th{text-align:left;font-family:var(--mono);font-size:10px;font-weight:300;color:var(--text-3);padding:8px 10px}
+.mtbl td{padding:10px;box-shadow:inset 0 1px 0 var(--line);vertical-align:middle}
+.mtbl tr.r{animation:enter .4s var(--eo) both;transition:opacity .2s}
+.mtbl tr.r:hover td{background:var(--hover)}
+.mtbl tr.r td:first-child{border-radius:var(--r1) 0 0 var(--r1)}.mtbl tr.r td:last-child{border-radius:0 var(--r1) var(--r1) 0}
+.mtbl tr.off td{opacity:.45}.mtbl tr.off td:last-child{opacity:1}
+.mtbl .nm{display:flex;gap:10px;align-items:center}
+.mtbl .nm b{font-weight:500;display:block}
+.mtbl .nm small{color:var(--text-3);font-size:12px}
+.mtbl .cxw{display:flex;flex-direction:column;gap:5px;width:110px;font-family:var(--mono);font-size:11px;color:var(--text-2)}
+.mtbl .new td{animation:newr 1.6s var(--eo)}
+@keyframes newr{0%{background:var(--hover)}100%{background:transparent}}
+.tagx{font-family:var(--mono);font-size:9.5px;color:var(--text-3);box-shadow:inset 0 0 0 1px var(--line-2);border-radius:4px;padding:0 5px;margin-left:6px}
+.apop{position:absolute;right:0;top:calc(100% + 8px);width:380px;background:var(--raised);border-radius:var(--r3);box-shadow:var(--shadow),0 0 0 1px var(--line-2);z-index:30;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity var(--t1),transform var(--t2) var(--eo);overflow:hidden}
+.apop.on{opacity:1;transform:none;pointer-events:auto}
+.apop .slides{display:flex;width:200%;transition:transform .4s var(--eo)}
+.apop .slides>div{width:50%;padding:14px}
+.apop.s2 .slides{transform:translateX(-50%)}
+.pgrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.pgrid2 button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:var(--r2);font-size:12.5px;color:var(--text-2);transition:background var(--t1),color var(--t1);position:relative}
+.pgrid2 button:hover{background:var(--hover);color:var(--text)}
+.pgrid2 button .ok2{position:absolute;right:6px;top:6px;color:var(--text-3)}
+.kin{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:var(--r1);background:var(--base);box-shadow:inset 0 0 0 1px var(--line);font-family:var(--mono);font-size:12px;color:var(--text-3);margin-top:10px}
+.kin .cur{width:6px;height:14px;background:var(--text-2);animation:blink 1s steps(2) infinite}
+/* Empleados: ficha simple */
+.es{background:var(--panel);border-radius:var(--r3);padding:22px;position:sticky;top:0;display:flex;flex-direction:column;gap:18px}
+.es.swap{animation:enter .35s var(--eo) both}
+.es .top{display:flex;gap:16px;align-items:center}
+.es .top .masc{width:72px;height:72px}
+.es h2{font-size:22px;font-weight:500;letter-spacing:-.015em;line-height:1.15}
+.es .now2{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:var(--r2);background:var(--base)}
+.es .now2 .m{margin-left:auto}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;font-size:13.5px}
+.kv dt{color:var(--text-3)}
+.kv dd{display:flex;gap:8px;align-items:center}
+.soulp{font-family:var(--mono);font-size:11.5px;font-weight:300;line-height:1.8;color:var(--text-2);padding:12px 14px;border-radius:var(--r2);box-shadow:inset 0 0 0 1px var(--line);white-space:pre-wrap;position:relative}
+.soulp .h1{color:var(--text);font-weight:400}
+.soulp .ed{position:absolute;right:8px;top:8px}
+/* Ajustes con personalidad */
+.set2{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px}
+.snav2{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;gap:2px}
+.snav2 .ind{position:absolute;left:0;right:0;top:0;height:36px;border-radius:var(--r1);background:var(--raised);transition:transform var(--t2) var(--eo)}
+.snav2 button{position:relative;display:flex;gap:10px;align-items:center;height:36px;padding:0 10px;border-radius:var(--r1);color:var(--text-3);transition:color var(--t1)}
+.snav2 button:hover,.snav2 button.on{color:var(--text)}
+.snav2 .me{display:flex;gap:10px;align-items:center;padding:4px 6px 16px;margin-bottom:8px;box-shadow:inset 0 -1px 0 var(--line)}
+.snav2 .me .masc{width:36px;height:36px;cursor:pointer}
+.shd{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
+.shd h2{font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.05}
+.say{display:flex;gap:10px;align-items:flex-start;margin:14px 0 6px;max-width:560px}
+.say .masc{width:30px;height:30px;flex:none}
+.say p{background:var(--raised);border-radius:4px 12px 12px 12px;padding:9px 13px;color:var(--text-2);font-size:13px;min-height:38px}
+.sgrp{padding:22px 0;box-shadow:inset 0 1px 0 var(--line);animation:enter .45s var(--eo) both;animation-delay:calc(var(--i,0)*50ms)}
+.sgrp>.lab2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.sgrp>.lab2 b{font-weight:500}
+.sgrp>.lab2 .t3{font-size:12.5px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pick{border-radius:var(--r2);padding:8px;text-align:left;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow var(--t1),transform var(--t2) var(--eo);display:flex;flex-direction:column;gap:8px}
+.pick:hover{transform:translateY(-2px)}
+.pick.on{box-shadow:inset 0 0 0 1.5px var(--text)}
+.pick .pcap{display:flex;justify-content:space-between;align-items:center;padding:0 4px 2px;font-size:13px}
+.pick .pcap .ok{opacity:0;transition:opacity var(--t1)}.pick.on .pcap .ok{opacity:1}
+.tmini{height:92px;border-radius:7px;background:var(--base);position:relative;overflow:hidden;display:grid;grid-template-columns:18px 1fr;color:var(--text)}
+.tmini .r{background:var(--base);display:flex;flex-direction:column;gap:4px;padding:6px 5px}
+.tmini .r i{height:6px;border-radius:2px;background:var(--hover)}
+.tmini .w{background:var(--surface);border-radius:5px 0 0 0;margin-top:6px;padding:8px;display:flex;flex-direction:column;gap:5px}
+.tmini .w i{height:4px;border-radius:2px;background:var(--line-2)}
+.tmini .w i.t{width:50%;background:var(--text)}
+.tmini .w .bx{margin-top:auto;height:14px;border-radius:4px;background:var(--raised);box-shadow:0 0 0 1px var(--line)}
+.crewl{display:flex;justify-content:center;align-items:flex-end;gap:2px;height:92px;border-radius:7px;background:var(--base);padding-bottom:10px}
+.crewl .masc{width:40px;height:40px}
+.crewl.cl .masc svg{filter:none!important}
+.crewl.mono .masc svg{filter:grayscale(1)!important}
+.dens{display:flex;flex-direction:column;justify-content:center;gap:var(--g);height:60px;padding:0 10px;border-radius:7px;background:var(--base)}
+.dens i{height:5px;border-radius:2px;background:var(--line-2)}
+.dens i:first-child{width:60%;background:var(--text-3)}
+.swrow{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 0}
+.swrow+.swrow{box-shadow:inset 0 1px 0 var(--line)}
+.swrow .t3{font-size:12.5px}
+.rmdemo{width:60px;height:4px;border-radius:2px;background:var(--line-2);position:relative;margin-right:14px}
+.rmdemo i{position:absolute;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--text);animation:rmd 1.6s var(--eo) infinite alternate}
+@keyframes rmd{to{transform:translateX(50px)}}
+.rmdemo.off i{animation:none}
+.chainx{display:flex;gap:6px;align-items:center}
+.chainx .masc{width:28px;height:28px}
+.chainx .ic{color:var(--text-4)}
+.chainx.off{opacity:.35}
+.shield{display:flex;gap:16px;align-items:center;padding:16px;border-radius:var(--r2);background:var(--base)}
+.shield .big3{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--text);color:var(--inv)}
+.shield .big3 .ic{width:24px;height:24px}
+.chk{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.chk div{display:flex;gap:10px;align-items:center;animation:enter .4s var(--eo) both}
+.keys{display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:center}
+.cap2{display:inline-flex;gap:4px}
+.cap2 kbd{font-size:12px;min-width:30px;height:30px;display:inline-grid;place-items:center;padding:0 8px;border-radius:7px;color:var(--text-2);background:var(--raised);box-shadow:inset 0 0 0 1px var(--line-2),0 2px 0 var(--line-2);transition:transform .08s,box-shadow .08s,background .08s}
+.cap2 kbd.dn{transform:translateY(2px);box-shadow:inset 0 0 0 1px var(--text-3);background:var(--hover);color:var(--text)}
+.qr{display:grid;grid-template-columns:repeat(25,1fr);gap:1px;width:170px;height:170px;padding:10px;background:var(--raised);border-radius:var(--r2)}
+.qr i{border-radius:1px;opacity:0;animation:qr .3s var(--eo) forwards}
+.qr i.on{background:var(--text)}
+@keyframes qr{to{opacity:1}}
+.about{display:flex;gap:22px;align-items:center}
+.about .lg2{width:72px;height:72px;color:var(--text)}
+.cred{display:grid;grid-template-columns:1fr auto;gap:8px 20px;font-size:13px;margin-top:10px}
+.cred .m{color:var(--text-3)}
+
+.box{container-type:inline-size}
+.cbar2 .chip{white-space:nowrap;flex:none}
+@container (max-width:560px){.cbar2 .prj span,.cbar2 .mdc span,.cbar2 .mdl span:not(.masc){display:none}}
 /* Notas */
 .notes{position:fixed;right:16px;bottom:64px;width:290px;background:#0b0b0c;color:#d5d5d8;border-radius:10px;padding:12px 14px;font-size:12px;z-index:45;box-shadow:0 0 0 1px #2a2a2e,0 10px 30px #0008;transition:opacity var(--t2),transform var(--t2) var(--eo)}
 .notes h4{font-family:var(--mono);font-size:10px;font-weight:300;opacity:.5;margin-bottom:6px;letter-spacing:.06em}
@@ -806,7 +996,7 @@ body:not(.shownotes) .notes{opacity:0;transform:translateY(8px);pointer-events:n
 
 <div class="demo" role="toolbar" aria-label="Pantallas del mockup">
   <b>SINGULAR · APP F0.5</b>
-  <button data-s="inicio">Inicio</button><button data-s="chat">Chat</button><button data-s="sala">Sala</button><button data-s="bandeja">Bandeja</button><button data-s="espera">Te esperan</button><button data-s="oficina">Vista Oficina</button><button data-s="tareas">Tareas</button><button data-s="log">Log</button><button data-s="empleados">Empleados</button><button data-s="proveedores">Proveedores</button><button data-s="ajustes">Ajustes</button><button data-s="vacio">vacío</button><button data-s="cargando">cargando</button><button data-s="error">error</button>
+  <button data-s="inicio">Inicio</button><button data-s="chat">Chat</button><button data-s="sala">Sala</button><button data-s="bandeja">Bandeja</button><button data-s="espera">Te esperan</button><button data-s="oficina">Vista Oficina</button><button data-s="tareas">Tareas</button><button data-s="log">Log</button><button data-s="empleados">Empleados</button><button data-s="proveedores">Modelos</button><button data-s="ajustes">Ajustes</button><button data-s="vacio">vacío</button><button data-s="cargando">cargando</button><button data-s="error">error</button>
   <span class="r"><button id="dbar">raíl / barra</button><button id="dk">lanzador</button><button id="dtheme">tema: oscuro</button><label><input type="checkbox" id="tn" checked> notas</label></span>
 </div>
 
@@ -818,7 +1008,7 @@ body:not(.shownotes) .notes{opacity:0;transform:translateY(8px);pointer-events:n
     <button class="ri" data-go="inicio" id="ri-home" data-tip="Inicio"><span class="g" data-i="house"></span><span class="lab">Inicio</span></button>
     <button class="ri" data-go="chat" id="ri-chat" data-tip="Chats"><span class="g" data-i="message-square"></span><span class="lab">Chats</span><span class="k m lab">3 activos</span></button>
     <button class="ri" data-go="empleados" id="ri-empleados" data-tip="Empleados"><span class="g" data-i="users"></span><span class="lab">Empleados</span></button>
-    <button class="ri" data-go="proveedores" id="ri-proveedores" data-tip="Proveedores"><span class="g" data-i="plug"></span><span class="lab">Proveedores</span></button>
+    <button class="ri" data-go="proveedores" id="ri-proveedores" data-tip="Modelos"><span class="g" data-i="plug"></span><span class="lab">Modelos</span></button>
     <div class="tree">
       <div class="h m"><span>PROYECTOS</span><button class="btn sq" style="height:22px;width:22px" data-ic="plus" aria-label="Nuevo proyecto"></button></div>
       <div class="p"><span>tienda-web</span><span class="m">auto</span></div>
@@ -1008,7 +1198,7 @@ const SCREENS={
  log:{pane:'Log',msgs:'base',notes:['El log sigue llegando: cada línea nueva entra con un destello breve.','Lo que necesita tu atención va en texto pleno.']},
  oficina:{office:1,notes:['Chat | Oficina arriba, con pulgar deslizante (Ctrl 1 / Ctrl 2).','Los empleados respiran; el que espera parpadea; el paquete recorre la paquetería.','Salas en vivo a la derecha con sus cursores moviéndose.']},
  empleados:{page:'empleados',rail:'empleados',title:'Empleados',notes:['Clic en un empleado: el detalle cambia con un fundido corto.','El alma es un archivo del proyecto.']},
- proveedores:{page:'proveedores',rail:'proveedores',title:'Proveedores',notes:['Clic en un proveedor para ver sus modelos y quién los usa.']},
+ proveedores:{page:'proveedores',rail:'proveedores',title:'Modelos',notes:['Una sola lista con todos los modelos; el proveedor va debajo del nombre.','«Añadir proveedor» abre un popup en dos pasos: elegir y conectar.']},
  ajustes:{page:'ajustes',rail:'ajustes',title:'Ajustes',notes:['El indicador de sección se desliza; los segmentados y los interruptores funcionan.','El tema se cambia desde aquí también, con el barrido circular.']},
  vacio:{pj:'blog',ch:'Chat nuevo',pane:'Oficina',msgs:'vacio',notes:['La matriz de puntos dibuja glifos mientras espera, como en la referencia 655.']},
  cargando:{ch:'Migrar a Postgres',pane:'Oficina',msgs:'cargando',notes:['El estado se va reescribiendo con un efecto de desordenar letras.']},
@@ -1045,7 +1235,9 @@ function icons(root){stz(root);$$('[data-ic]',root).forEach(e=>{e.insertAdjacent
 function moveRailInd(el){const ind=$('#rind');if(!el){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.transform=`translateY(${el.offsetTop}px)`}
 
 /* Segmentados con pulgar */
-function segSet(seg,i){const bs=$$('button',seg),b=bs[i];if(!b)return;bs.forEach((x,j)=>x.classList.toggle('on',j===i));const th=$('.th',seg);th.style.width=b.offsetWidth+'px';th.style.transform=`translateX(${b.offsetLeft}px)`}
+const SRO=new ResizeObserver(es=>es.forEach(e=>{const sg=e.target;if(sg._i!=null)segSet(sg,sg._i,1)}));
+function segSet(seg,i,quiet){const bs=$$('button',seg),b=bs[i];if(!b)return;seg._i=i;if(!seg._ro){seg._ro=1;SRO.observe(seg)}bs.forEach((x,j)=>x.classList.toggle('on',j===i));const th=$('.th',seg);if(!th)return;
+  if(!b.offsetWidth)return;const fresh=!parseFloat(th.style.width)||quiet;if(fresh)th.classList.add('snap');th.style.width=b.offsetWidth+'px';th.style.transform=`translateX(${b.offsetLeft}px)`;if(fresh){void th.offsetWidth;th.classList.remove('snap')}}
 function segWire(seg,cb){$$('button',seg).forEach((b,i)=>b.addEventListener('click',()=>{segSet(seg,i);cb&&cb(i,b)}));requestAnimationFrame(()=>segSet(seg,Math.max(0,$$('button',seg).findIndex(b=>b.classList.contains('on')))))}
 
 /* Panel derecho con subrayado deslizante */
@@ -1062,8 +1254,8 @@ function setPane(p,g){
 /* ---------- Compositor con texto que se escribe solo ---------- */
 function cbarHTML(k){return `<div class="files"></div><div class="cbar2" style="display:flex;align-items:center;gap:2px">
   <button class="chip att" aria-label="Adjuntar">${I('paperclip')}</button>
-  <button class="chip prj">${I('building-2','s')}tienda-web${I('chevron-down','s')}</button>
-  ${k==='chat'?`<button class="chip">auto${I('chevron-down','s')}</button>`:''}
+  <button class="chip prj">${I('building-2','s')}<span>tienda-web</span>${I('chevron-down','s')}</button>
+  <button class="chip mdc"></button>
   <span class="sp" style="flex:1"></span>
   <button class="chip mdl"></button><button class="chip efc"></button>
   <button class="vx" aria-label="Cancelar dictado">${I('x')}</button>
@@ -1077,7 +1269,8 @@ function cbarHTML(k){return `<div class="files"></div><div class="cbar2" style="
     <button class="it2" data-f="notas.md|MD|3 KB">${I('scroll-text','s')}Pegar del portapapeles</button></div>
     <div class="m" style="padding:8px 14px 10px;box-shadow:0 -1px 0 var(--line)">O arrastra archivos aquí</div></div>
   <div class="pp pmenu"><div class="pad">${['tienda-web','blog','investigación-llm'].map((n,i)=>`<button class="it2">${I('building-2','s')}${n}${i===0?I('check','s'):''}</button>`).join('')}<button class="it2">${I('plus','s')}Proyecto nuevo</button></div></div>
-  <div class="pp mmenu"></div><div class="pp emenu"></div>`}
+  <div class="pp mmenu"></div><div class="pp emenu"></div><div class="pp momenu"></div>
+  <svg class="ultb"><rect x=".5" y=".5" width="calc(100% - 1px)" height="calc(100% - 1px)" rx="14"/></svg>`}
 function composer(box,phrases,g,still){
   const cb=$('.cbar',box);if(cb&&!cb.dataset.done){cb.dataset.done=1;cb.outerHTML=cbarHTML(cb.dataset.k)}
   const ta=$('textarea',box),ph=$('.ph',box),send=$('.send',box);
@@ -1096,69 +1289,113 @@ function composer(box,phrases,g,still){
 const LG=(n,c='')=>`<svg class="lgo ${c}" aria-hidden="true"><use href="#l-${n}"/></svg>`;
 const MODELS=[['Moonshot','kimi',[['Kimi K3.1 Pro','256 k','0,60 €/M','jefe']]],['MiniMax','minimax',[['MiniMax M4','1 M','0,30 €/M',''],['MiniMax M4 Lite','256 k','0,08 €/M','']]],['NVIDIA NIM','nvidia',[['Nemotron 3.5 Super','256 k','gratis','']]],['Alibaba','qwen',[['Qwen 4','128 k','local','']]],['Anthropic','claude',[['Claude Sonnet 5.5','1 M','suscripción','']]],['Nous','nousresearch',[['Solar Pro 4','128 k','sin saldo','dis']]]];
 const MCH={'Kimi K3.1 Pro':'opus','MiniMax M4':'mini','MiniMax M4 Lite':'mini','Nemotron 3.5 Super':'tensor','Qwen 4':'qwen','Claude Sonnet 5.5':'sonnet','Solar Pro 4':'sol'};
-const EFF=[['bajo','Responde enseguida, apenas razona','~0,5× tokens'],['medio','Equilibrado entre velocidad y calidad','1× tokens'],['alto','Piensa antes de actuar','~2× tokens'],['máx','Razonamiento máximo, más lento','~4× tokens']];
-const MSEL={m:'Kimi K3.1 Pro',e:2,f:false};
-const effMini=e=>`<span class="effm">${[0,1,2,3,4,5,6,7].map(i=>`<i class="${i<(e+1)*2?'on':''}" style="height:${4+i}px"></i>`).join('')}</span>`;
+const EFF=[['bajo','Responde enseguida, apenas razona','~0,5× tokens'],['medio','Equilibrado entre velocidad y calidad','1× tokens'],['alto','Piensa antes de actuar','~2× tokens'],['extra','Revisa su propio trabajo antes de entregar','~3× tokens'],['máx','Razonamiento máximo, más lento','~4× tokens'],['ultracode','El jefe monta un equipo en paralelo y cada entrega pasa revisión cruzada','~10× tokens · varios empleados']];const EN=EFF.length-1;
+const MODES=[['ask','hand','Preguntar','Pide permiso antes de cada acción'],['edit','file-diff','Aceptar ediciones','Edita solo; pregunta antes de comandos y red'],['plan','map','Plan','Primero te enseña el plan; no toca nada hasta que lo apruebes'],['auto','sparkles','Auto','Trabaja solo y pregunta únicamente lo arriesgado'],['yolo','shield-off','Sin permisos','Nunca pregunta. Solo en salas desechables']];
+const MSEL={m:'Kimi K3.1 Pro',e:2,f:false,mode:3};
+const effMini=e=>`<span class="effm ${e===EN?'ult':''}">${[0,1,2,3,4,5,6,7].map(i=>`<i class="${i<Math.round((e+1)/EFF.length*8)?'on':''}" style="height:${4+i}px;--k:${i}"></i>`).join('')}</span>`;
 function chipHTML(){return `${MZ(MCH[MSEL.m],'idle','sm')}<span>${MSEL.m}</span>${I('chevron-down','s')}`}
 function effHTML(){return `${effMini(MSEL.e)}<span>${EFF[MSEL.e][0]}</span>${MSEL.f?I('zap','s'):''}${I('chevron-down','s')}`}
+function modeHTML(){const m=MODES[MSEL.mode];return `${I(m[1],'s')}<span>${m[2]}</span>${I('chevron-down','s')}`}
 function ppOpen(box,menu,chip){const was=menu.classList.contains('on');$$('.pp.on',box).forEach(m=>m.classList.remove('on'));if(was)return false;
-  const W=box.clientWidth,mw=menu.offsetWidth||300;let L=chip.offsetLeft+chip.offsetWidth-mw;L=Math.max(0,Math.min(W-mw,L));menu.style.left=L+'px';menu.classList.add('on');return true}
+  const W=box.clientWidth,mw=menu.offsetWidth||300;let L=chip.offsetLeft+chip.offsetWidth-mw;if(L<0)L=chip.offsetLeft;L=Math.max(0,Math.min(W-mw,L));menu.style.left=L+'px';menu.style.right='auto';menu.classList.add('on');return true}
+const ctxN=c=>c.includes('M')?parseFloat(c)*1000:parseFloat(c);
+const ctxBar=c=>`<span class="cxb"><i style="width:${Math.round(Math.log2(ctxN(c)/64)/Math.log2(1000/64)*100)}%"></i></span>`;
+function priceHTML(pr){const v=parseFloat(pr.replace(',','.'));
+  if(pr==='local')return `<span>${I('hard-drive','s')} local</span><span class="t3">en tu equipo</span>`;
+  if(pr==='suscripción')return `<span>${I('infinity','s')} plan</span><span class="t3">tu suscripción</span>`;
+  if(pr==='sin saldo')return `<span>${I('circle-alert','s')} sin saldo</span>`;
+  const t=pr==='gratis'?0:v<.1?1:v<.4?2:v<1?3:4;return `<span class="tier">${[1,2,3,4].map(i=>`<i class="${i<=t?'on':''}"></i>`).join('')}</span><span>${pr==='gratis'?'gratis':pr.replace(' €/M',' €')}</span>`}
 function modelPicker(box){
-  const chip=$('.mdl',box),menu=$('.mmenu',box),ec=$('.efc',box),em=$('.emenu',box);if(!chip)return;chip.innerHTML=chipHTML();ec.innerHTML=effHTML();
-  menu.innerHTML=`<label class="msrch">${I('search','s')}<input placeholder="Buscar modelo"></label>
-   <div class="mlist" style="max-height:320px">${MODELS.map(([p,lg,ms])=>`<div class="grp2"><span class="g m">${LG(lg)}${p.toUpperCase()}</span>`+ms.map(([n,ctx,pr,tag])=>`<button class="mo ${n===MSEL.m?'on':''} ${tag==='dis'?'dis':''}" data-n="${n}"><span>${n}${tag==='jefe'?' <span class="badge" style="margin-left:6px">jefe</span>':''}</span><span class="m">${ctx} · ${pr}</span><span class="ok">${I('check','s')}</span></button>`).join('')+'</div>').join('')}</div>`;
-  em.innerHTML=`<div class="in2"><div><div class="effh"><span>Esfuerzo</span><span class="m" id="effx"></span></div>
-     <div class="trk anim"><div class="ticks">${'<i></i>'.repeat(40)}</div>${[0,1,2,3].map(i=>`<span class="snap" style="left:${i/3*100}%"></span>`).join('')}<span class="thumb"></span><span class="bdg"></span></div>
-     <div class="ends"><span>rápido</span><span>profundo</span></div><div class="effs" id="effs"></div></div>
+  const chip=$('.mdl',box),menu=$('.mmenu',box),ec=$('.efc',box),em=$('.emenu',box),mc=$('.mdc',box),mm=$('.momenu',box);if(!chip)return;
+  const sync=()=>{chip.innerHTML=chipHTML();ec.innerHTML=effHTML();ec.classList.toggle('ult',MSEL.e===EN);box.classList.toggle('ultra',MSEL.e===EN);mc.innerHTML=modeHTML();mc.className='chip mdc '+MODES[MSEL.mode][0]};sync();
+  /* Modelo */
+  menu.innerHTML=`<label class="msrch">${I('search','s')}<input placeholder="Buscar modelo"></label><div class="mhead"><span>MODELO</span><span>CONTEXTO</span><span>€ / M TOKENS</span><span></span></div>
+   <div class="mlist" style="max-height:300px">${MODELS.map(([p,lg,ms])=>`<div class="grp2"><span class="g m">${LG(lg)}${p.toUpperCase()}</span>`+ms.map(([n,ctx,pr,tag])=>`<button class="mo ${n===MSEL.m?'on':''} ${tag==='dis'?'dis':''}" data-n="${n}"><span>${n}${tag==='jefe'?' <span class="badge" style="margin-left:6px">jefe</span>':''}</span><span class="cx"><span>${ctx}</span>${ctxBar(ctx)}</span><span class="pz">${priceHTML(pr)}</span><span class="ok">${I('check','s')}</span></button>`).join('')+'</div>').join('')}</div>`;
+  /* Modo */
+  mm.innerHTML=`<div class="pad">${MODES.map(([k,ic,n,d],i)=>`<button class="mrow ${i===MSEL.mode?'on':''} ${k==='yolo'?'danger':''}" data-i="${i}"><span class="mi">${I(ic,'s')}</span><span>${n}<small>${d}</small></span><span class="ok">${I('check','s')}</span></button>`).join('')}</div><div class="mfoot2"><span>Cambia de modo sin abrir esto</span><span><kbd>Shift</kbd> <kbd>Tab</kbd></span></div>`;
+  const setMode=i=>{MSEL.mode=i;$$('.mrow',mm).forEach(r=>r.classList.toggle('on',+r.dataset.i===i));sync()};
+  $$('.mrow',mm).forEach(r=>r.onclick=()=>{setMode(+r.dataset.i);setTimeout(()=>mm.classList.remove('on'),160)});
+  const ta=$('textarea',box);ta&&ta.addEventListener('keydown',e=>{if(e.key==='Tab'&&e.shiftKey){e.preventDefault();setMode((MSEL.mode+1)%MODES.length);mc.animate([{transform:'scale(.94)'},{transform:'none'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'})}});
+  /* Esfuerzo: 6 niveles, cuesta más cuanto más profundo */
+  const NT=50,US=Math.round(NT*(EN-.5)/EN);
+  em.innerHTML=`<canvas class="ultc"></canvas><div class="in2"><div><div class="effh"><span>Esfuerzo</span><span class="m" id="effx"></span></div>
+     <div class="trk anim"><div class="ticks">${Array.from({length:NT},(_,k)=>`<i class="${k>=US?'u':''}" style="--k:${k}"></i>`).join('')}</div><span class="tens"></span>${EFF.map((_,i)=>`<span class="snap" style="left:${i/EN*100}%"></span>`).join('')}<span class="thumb"></span><span class="bdg"></span>
+     <div class="lbls">${EFF.map((e,i)=>`<span style="left:${i/EN*100}%">${i===EN?'ultra':e[0]}</span>`).join('')}</div></div>
+     <div style="height:22px"></div><div class="effs" id="effs"></div></div>
      <div class="fastrow"><div style="display:flex;gap:10px;align-items:flex-start">${I('zap')}<div>Modo rápido<div class="t3">La misma respuesta, antes. Cuesta más.</div></div></div><button class="tgl ${MSEL.f?'on':''}" aria-label="Modo rápido"></button></div></div>`;
-  const trk=$('.trk',em),ticks=$$('.ticks i',trk),th=$('.thumb',trk),bdg=$('.bdg',trk);
-  function paint(v){const W=trk.clientWidth,x=v/3*W;th.style.left=x+'px';bdg.style.left=Math.min(W-24,Math.max(24,x))+'px';const lv=Math.round(v);bdg.textContent=EFF[lv][0];
-    ticks.forEach((t,i)=>{const tx=i/(ticks.length-1)*W,d=Math.abs(tx-x);t.classList.toggle('l',tx<=x);t.style.height=(6+(tx<=x?6:0)+Math.max(0,1-d/46)*12)+'px'});
-    $('#effs',em).innerHTML=`<b>${EFF[lv][1]}.</b>`;$('#effx',em).textContent=EFF[lv][2]}
-  const sync=()=>{chip.innerHTML=chipHTML();ec.innerHTML=effHTML()};
-  function setV(v,snap){if(snap){MSEL.e=Math.round(v);trk.classList.add('anim');paint(MSEL.e);sync()}else{trk.classList.remove('anim');paint(v)}}
-  let drag=false;const vx=e=>{const r=trk.getBoundingClientRect();return Math.max(0,Math.min(3,(e.clientX-r.left)/r.width*3))};
-  trk.onpointerdown=e=>{drag=true;trk.setPointerCapture(e.pointerId);setV(vx(e))};trk.onpointermove=e=>{if(drag)setV(vx(e))};trk.onpointerup=e=>{drag=false;setV(vx(e),true)};
+  const trk=$('.trk',em),ticks=$$('.ticks i',trk),th=$('.thumb',trk),bdg=$('.bdg',trk),tens=$('.tens',trk),lbls=$$('.lbls span',trk),uc=$('.ultc',em);
+  function paint(v,cx){const W=trk.clientWidth,x=v/EN*W;th.style.left=x+'px';bdg.style.left=Math.min(W-30,Math.max(30,x))+'px';const lv=Math.min(EN,Math.round(v));bdg.textContent=EFF[lv][0];bdg.classList.toggle('ult',lv===EN);
+    ticks.forEach((t,i)=>{const tx=i/(NT-1)*W,d=Math.abs(tx-x);t.classList.toggle('l',tx<=x);t.style.height=(6+(tx<=x?5:0)+(i>=US?4:0)+Math.max(0,1-d/40)*12)+'px'});
+    lbls.forEach((l,i)=>l.classList.toggle('on',i===lv));
+    if(cx!=null){tens.style.left=x+'px';tens.style.width=Math.max(0,cx-x)+'px';trk.classList.toggle('strain',cx-x>26)}
+    $('#effs',em).innerHTML=`<b>${EFF[lv][1]}.</b>`;$('#effx',em).textContent=EFF[lv][2];em.classList.toggle('ult',lv===EN)}
+  /* Resistencia: el valor avanza menos que el cursor cuanto más a la derecha */
+  const res=u=>EN*Math.pow(u,1.75);
+  function burst(){const W=trk.clientWidth;for(let k=0;k<22;k++){const sp=document.createElement('i');sp.className='spark2';const a=Math.PI*(1+Math.random()),r=20+Math.random()*50;sp.style.left=W+'px';sp.style.bottom='18px';sp.style.setProperty('--dx',Math.cos(a)*r+'px');sp.style.setProperty('--dy',Math.sin(a)*r+'px');trk.appendChild(sp);setTimeout(()=>sp.remove(),720)}}
+  function setV(v,snap,cx){if(snap){let lv=Math.round(v);if(lv===EN&&v<EN-.25)lv=EN-1;const was=MSEL.e;MSEL.e=lv;trk.classList.add('anim');trk.classList.remove('drag','strain');paint(lv);sync();if(lv===EN&&was!==EN){burst();ultFx()}}else{trk.classList.remove('anim');trk.classList.add('drag');paint(v,cx)}}
+  let drag=false;const ux=e=>{const r=trk.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};
+  trk.onpointerdown=e=>{drag=true;trk.setPointerCapture(e.pointerId);const u=ux(e);setV(res(u),0,u*trk.clientWidth)};
+  trk.onpointermove=e=>{if(drag){const u=ux(e);setV(res(u),0,u*trk.clientWidth)}};
+  trk.onpointerup=e=>{drag=false;setV(res(ux(e)),true)};
+  /* Ultracode: matriz de puntos que se enciende detrás */
+  let ug=0;function ultFx(){const my=++ug,x=uc.getContext('2d');(function fr(t){if(my!==ug||!em.classList.contains('ult')||!em.isConnected)return;const d=devicePixelRatio||1,w=uc.clientWidth,h=uc.clientHeight;if(!w){requestAnimationFrame(fr);return}if(uc.width!==w*d){uc.width=w*d;uc.height=h*d}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.fillStyle=COL;
+    const S=9,tt=t/1000;for(let yy=S/2;yy<h;yy+=S)for(let xx=S/2;xx<w;xx+=S){const v=Math.sin(xx*.05-tt*3)+Math.sin(yy*.09+tt*2)+Math.sin((xx-yy)*.03+tt);const a=Math.max(0,v/3);if(a>.15){x.globalAlpha=a*.7;x.fillRect(xx-1,yy-1,2,2)}}
+    x.globalAlpha=1;if(!RM)requestAnimationFrame(fr)})(0)}
   chip.onclick=e=>{e.stopPropagation();ppOpen(box,menu,chip)};
-  ec.onclick=e=>{e.stopPropagation();if(ppOpen(box,em,ec))requestAnimationFrame(()=>paint(MSEL.e))};
+  ec.onclick=e=>{e.stopPropagation();if(ppOpen(box,em,ec))requestAnimationFrame(()=>{paint(MSEL.e);if(MSEL.e===EN)ultFx()})};
+  mc.onclick=e=>{e.stopPropagation();ppOpen(box,mm,mc)};
   $$('.pp',box).forEach(m=>m.onclick=e=>e.stopPropagation());
   $('.msrch input',menu).oninput=e=>{const q=e.target.value.toLowerCase();$$('.grp2',menu).forEach(g=>{let any=0;$$('.mo',g).forEach(b=>{const v=b.dataset.n.toLowerCase().includes(q);b.style.display=v?'':'none';any|=v});g.style.display=any?'':'none'})};
   $$('.mo',menu).forEach(b=>b.onclick=()=>{if(b.classList.contains('dis'))return;MSEL.m=b.dataset.n;$$('.mo',menu).forEach(x=>x.classList.toggle('on',x===b));sync();setTimeout(()=>menu.classList.remove('on'),180)});
   $('.tgl',em).onclick=e=>{MSEL.f=e.currentTarget.classList.toggle('on');sync()};
 }
 /* Adjuntar: menú, arrastrar y soltar, fichas */
+function ghostCard(n,t,sz){const g=document.createElement('div');g.className='ghost';g.innerHTML=`<span class="ft">${t}</span><span>${n}<small>${sz}</small></span>`;document.body.appendChild(g);return g}
+const gMove=(g,x,y,r=0,s=1)=>g.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
 function attach(box){
-  const files=$('.files',box),am=$('.amenu',box),pm=$('.pmenu',box),add=f=>{const [n,t,sz]=f.split('|');const c=document.createElement('span');c.className='fchip';c.innerHTML=`<span class="ft">${t}</span><span>${n}<small>${sz}</small></span><button aria-label="Quitar">${I('x','xs')}</button>`;$('button',c).onclick=()=>c.remove();files.appendChild(c)};
+  const files=$('.files',box),am=$('.amenu',box),pm=$('.pmenu',box);
+  /* Crea la ficha y hace volar una copia desde (x,y) hasta su sitio */
+  const add=(f,x,y,g)=>{const [n,t,sz]=f.split('|');const c=document.createElement('span');c.className='fchip pre';c.innerHTML=`<span class="ft">${t}</span><span>${n}<small>${sz}</small></span><button aria-label="Quitar">${I('x','xs')}</button>`;
+    $('button',c).onclick=()=>{c.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.8)'}],{duration:180}).onfinish=()=>c.remove()};files.appendChild(c);
+    if(RM||x==null){c.classList.remove('pre');c.classList.add('land');return}
+    const r=c.getBoundingClientRect();g=g||ghostCard(n,t,sz);g.classList.remove('track');if(!g._p)gMove(g,x-60,y-18,-8,1.04);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{g.classList.add('fly');gMove(g,r.left,r.top,0,1)}));
+    setTimeout(()=>{g.remove();c.classList.remove('pre');c.classList.add('land')},640)};
   $('.att',box).onclick=e=>{e.stopPropagation();ppOpen(box,am,e.currentTarget)};
   $('.prj',box).onclick=e=>{e.stopPropagation();ppOpen(box,pm,e.currentTarget)};
-  $$('[data-f]',am).forEach(b=>b.onclick=()=>{add(b.dataset.f);am.classList.remove('on')});
+  $$('[data-f]',am).forEach(b=>b.onclick=()=>{const r=b.getBoundingClientRect();am.classList.remove('on');add(b.dataset.f,r.left+80,r.top+r.height/2)});
   const zone=box.closest('.conv,.home');if(!zone||zone.dataset.dz)return;zone.dataset.dz=1;zone.style.position='relative';
-  zone.insertAdjacentHTML('beforeend',`<div class="drop"><div class="dc">${I('package')}<b style="font-weight:500">Suelta los archivos aquí</b><span class="t3">Se adjuntan a tu mensaje para el jefe</span></div></div>`);
-  const dz=$('.drop',zone);let n=0;
+  zone.insertAdjacentHTML('beforeend',`<div class="drop"><svg class="ants"><rect x="0" y="0" width="100%" height="100%" rx="16"/></svg><div class="dc">${I('upload')}<b style="font-weight:500">Suelta para adjuntar</b><span class="t3">Se añaden a tu mensaje para el jefe</span></div></div>`);
+  const dz=$('.drop',zone);let n=0,fg=null,lx=0;
+  const follow=(x,y)=>{if(!fg){fg=ghostCard('Archivo','·','arrastrando');fg.classList.add('track');fg._p=1}const tilt=Math.max(-14,Math.min(14,(x-lx)*.9));lx=x;gMove(fg,x+12,y+10,tilt,1.04)};
   zone.addEventListener('dragenter',e=>{e.preventDefault();n++;dz.classList.add('on')});
-  zone.addEventListener('dragleave',()=>{if(--n<=0){n=0;dz.classList.remove('on')}});
-  zone.addEventListener('dragover',e=>e.preventDefault());
-  zone.addEventListener('drop',e=>{e.preventDefault();n=0;dz.classList.remove('on');[...(e.dataTransfer?.files||[])].forEach(f=>add(`${f.name}|${(f.name.split('.').pop()||'').toUpperCase().slice(0,4)}|${Math.max(1,Math.round(f.size/1024))} KB`))});
-  window.demoDrop=()=>{dz.classList.add('on');setTimeout(()=>{dz.classList.remove('on');add('diseño-checkout.fig|FIG|2,1 MB')},1400)};
+  zone.addEventListener('dragleave',()=>{if(--n<=0){n=0;dz.classList.remove('on');fg&&fg.remove();fg=null}});
+  zone.addEventListener('dragover',e=>{e.preventDefault();const c=e.dataTransfer?.items?.length||1;follow(e.clientX,e.clientY);if(fg)$('span:last-child',fg).firstChild.textContent=c>1?c+' archivos':'Archivo'});
+  zone.addEventListener('drop',e=>{e.preventDefault();n=0;dz.classList.add('hit');setTimeout(()=>dz.classList.remove('on','hit'),300);const g=fg;fg=null;
+    [...(e.dataTransfer?.files||[])].forEach((f,k)=>{const t=(f.name.split('.').pop()||'').toUpperCase().slice(0,4);if(k===0&&g){g.innerHTML=`<span class="ft">${t}</span><span>${f.name}<small>${Math.max(1,Math.round(f.size/1024))} KB</small></span>`}add(`${f.name}|${t}|${Math.max(1,Math.round(f.size/1024))} KB`,e.clientX,e.clientY,k===0?g:null)});if(g&&!(e.dataTransfer?.files||[]).length)g.remove()});
+  /* Demostración: un archivo entra volando desde fuera, se suelta y aterriza */
+  window.demoDrop=()=>{const R=zone.getBoundingClientRect(),g=ghostCard('diseño-checkout.fig','FIG','2,1 MB');g._p=1;gMove(g,R.right+40,R.top+60,10);dz.classList.add('on');
+    const path=[[R.right-160,R.top+R.height*.3,6],[R.left+R.width*.62,R.top+R.height*.45,-4],[R.left+R.width*.5-80,R.top+R.height*.5,0]];let k=0;
+    g.classList.add('fly');(function step(){if(k<path.length){const [x,y,r]=path[k++];gMove(g,x,y,r,1.06);setTimeout(step,420)}else{dz.classList.add('hit');setTimeout(()=>{dz.classList.remove('on','hit');g.classList.remove('fly');add('diseño-checkout.fig|FIG|2,1 MB',0,0,g)},320)}})()};
 }
 document.addEventListener('click',()=>$$('.pp.on').forEach(m=>m.classList.remove('on')));
 
 /* ---------- Dictado ---------- */
 function voice(box,ta,upd,g){
   const mic=$('.vmic',box),vx=$('.vx',box),cv=$('.vband',box),lab=$('.vlab',box);if(!mic)return;
-  let mode=null,amp=0,ctr=.5,parts=[],t0=0;const SAY='Quiero que el checkout acepte Bizum y que el botón de pagar se vea sin hacer scroll en móvil.';
+  let mode=null,amp=0,parts=[];const SAY='Quiero que el checkout acepte Bizum y que el botón de pagar se vea sin hacer scroll en móvil.';
   const ctx=cv.getContext('2d');
   function draw(t){if(g!==GEN)return;const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==Math.round(w*d)){cv.width=w*d;cv.height=h*d}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
-    if(!mode&&amp<.01)return;const tt=t/1000,colorful=document.body.classList.contains('masc-color');
-    const target=mode==='listen'?(.45+.55*Math.abs(Math.sin(tt*2.3)*Math.sin(tt*5.1+1))):mode==='think'?.35:0;amp+=(target-amp)*.08;
-    ctr=mode==='think'?((tt*.45)%1.2)-.1:.5+.28*Math.sin(tt*.9);
-    const S=3.2;
-    for(let x=S/2;x<w;x+=S){const u=x/w,bump=Math.exp(-Math.pow((u-ctr)/(mode==='think'?.09:.16),2)),hh=(2+bump*amp*30+(Math.sin(x*.3+tt*8)*.5+.5)*amp*4)*(mode==='think'?.8:1);
-      for(let y=h-1.5;y>h-hh&&y>0;y-=S){const k=(h-y)/hh,r=Math.max(.35,1.25*(1-k*.85));
-        ctx.globalAlpha=Math.min(1,(1-k)*1.2)*(.35+.65*bump);
-        ctx.fillStyle=colorful?`oklch(.78 .16 ${(200+u*220+tt*40)%360})`:COL;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill()}}
-    if(mode==='listen'&&Math.random()<amp*.9)parts.push({x:ctr*w+(Math.random()-.5)*w*.25,y:h-6,vy:-(.4+Math.random()*1.1),vx:(Math.random()-.5)*.6,l:1});
-    parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.l-=.025;if(p.l<=0)return false;ctx.globalAlpha=p.l*.8;ctx.fillStyle=colorful?`oklch(.8 .16 ${(p.x/w*220+200)%360})`:COL;ctx.fillRect(p.x,p.y,1.2,1.2);return true});
+    if(!mode&&amp<.01&&!parts.length)return;const tt=t/1000,L=document.documentElement.dataset.theme==='light'?.6:.8;
+    const target=mode==='listen'?(.55+.45*Math.abs(Math.sin(tt*2.3)*Math.sin(tt*5.1+1))):mode==='think'?.45:0;amp+=(target-amp)*.08;
+    const C=mode==='think'?[[((tt*.55)%1.4)-.2,.08,1],[((tt*.55+.7)%1.4)-.2,.08,.8]]:[[.18+.1*Math.sin(tt*.8),.12,.8],[.5+.18*Math.sin(tt*1.1+1),.16,1],[.82+.1*Math.sin(tt*.9+2),.12,.85]];
+    const S=4,hs=[];
+    for(let x=S/2;x<w;x+=S){const u=x/w;let bump=0;C.forEach(([c,wd,a])=>bump=Math.max(bump,a*Math.exp(-Math.pow((u-c)/wd,2))));
+      const ripple=(Math.sin(u*26-tt*7)*.5+.5)*(Math.sin(u*9+tt*3)*.5+.5);const hh=5+amp*(bump*58+ripple*14);hs.push([x,hh,bump]);
+      const hue=(190+u*260+tt*30)%360;ctx.fillStyle=`oklch(${L} .17 ${hue})`;
+      for(let y=h-2;y>h-hh&&y>0;y-=S){const k=(h-y)/hh,r=Math.max(.5,1.7*(1-k*.8));ctx.globalAlpha=Math.min(1,(1-k)*1.4)*(.45+.55*Math.max(bump,ripple*.6));ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill()}}
+    if(mode)for(let q=0;q<5;q++){if(Math.random()>amp)continue;const [x,hh,bp]=hs[(Math.random()*hs.length)|0];parts.push({x,y:h-hh,vy:-(.6+Math.random()*1.6)*(.6+bp),vx:(Math.random()-.5)*.8,l:1,s:1+Math.random()*1.6})}
+    parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy*=.985;p.l-=.018;if(p.l<=0||p.y<0)return false;ctx.globalAlpha=p.l;ctx.fillStyle=`oklch(${L+.05} .17 ${(190+p.x/w*260+tt*30)%360})`;ctx.fillRect(p.x,p.y,p.s,p.s);return true});
     ctx.globalAlpha=1;requestAnimationFrame(draw)}
   function stop(){mode=null;box.classList.remove('rec','think2');mic.innerHTML=I('mic')}
   vx.onclick=()=>{ta.value='';upd();stop()};
@@ -1239,7 +1476,7 @@ const PROV=[
  {n:'OpenRouter',lg:'openrouter',a:'sin configurar',off:1,ms:0,q:0,use:'',mods:[],ep:'openrouter.ai/api/v1',mes:'—'}];
 const MLOGO={'Kimi K3.1 Pro':'kimi','MiniMax M4':'minimax','Nemotron 3.5':'nvidia','Qwen 4':'qwen'};
 const spark=(seed,n=14)=>`<span class="spk">${Array.from({length:n},(_,i)=>`<i style="height:${(15+85*Math.max(.1,(Math.sin(i*.7+seed)+1)/2*rnd(i+seed*9))).toFixed(0)}%;animation-delay:${i*25}ms"></i>`).join('')}</span>`;
-function tabsWire(bar,cb){const bs=$$('button',bar),ul=$('.ul',bar);const go=i=>{bs.forEach((b,j)=>b.classList.toggle('on',j===i));const b=bs[i];ul.style.width=b.offsetWidth-20+'px';ul.style.transform=`translateX(${b.offsetLeft+10}px)`;cb(i)};bs.forEach((b,i)=>b.onclick=()=>go(i));requestAnimationFrame(()=>go(0))}
+function tabsWire(bar,cb){const bs=$$('button',bar),ul=$('.ul',bar);let cur=0;new ResizeObserver(()=>{const b=bs[cur];if(b&&b.offsetWidth){ul.style.width=b.offsetWidth-20+'px';ul.style.transform=`translateX(${b.offsetLeft+10}px)`}}).observe(bar);const go=i=>{cur=i;bs.forEach((b,j)=>b.classList.toggle('on',j===i));const b=bs[i];ul.style.width=b.offsetWidth-20+'px';ul.style.transform=`translateX(${b.offsetLeft+10}px)`;cb(i)};bs.forEach((b,i)=>b.onclick=()=>go(i));requestAnimationFrame(()=>go(0))}
 /* Fondo ASCII (referencia 608): el glifo como píxel, poco contraste */
 function ascii(cv,g){const x=cv.getContext('2d'),G=' .:-=+*#%@';
   (function fr(t){if(g!==GEN||!cv.isConnected)return;const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
@@ -1256,93 +1493,102 @@ const PAGES={
    <div style="display:flex;gap:8px;align-items:center;margin-top:12px"><label class="fin" style="width:220px">${I('users','s')}<input placeholder="Nombre (opcional)"></label><span class="t3" style="font-size:12.5px">Sala: se crea a su medida al contratar.</span><span style="flex:1"></span><button class="btn" id="hcancel">Cancelar</button><button class="btn solid">${I('plus','s')}Contratar</button></div>`;
   segWire($('#hk'));$$('.tpl').forEach(t=>t.onclick=()=>$$('.tpl').forEach(x=>x.classList.toggle('on',x===t)));
   $('#hbtn').onclick=()=>$('#hire').classList.toggle('on');$('#hcancel').onclick=()=>$('#hire').classList.remove('on');
-  /* Organigrama */
-  const G=[['Programación','terminal',[1,3]],['Navegador','globe',[2]],['Laboratorio','cpu',[4,5]]];
-  const node=i=>{const e=EMP[i];return `<div class="onode ${i===sel?'on':''} ${e.kind==='desechable'?'tmp':''}" data-i="${i}" style="animation-delay:${i*60}ms">${MZ(MASC[e.n],MST[e.n])}<b><i class="st ${e.st}"></i>${e.n}</b><span class="m">${e.r}</span></div>`};
-  $('#org').innerHTML=`<svg class="lines"></svg><div class="orow" id="o1"><div class="ogrp"><span class="m">${I('crown','xs')}DESPACHO</span><div class="onodes">${node(0)}</div></div></div>
-   <div class="orow" id="o2">${G.map(([n,ic,ids])=>`<div class="ogrp" data-g>${`<span class="m">${I(ic,'xs')}${n.toUpperCase()}</span>`}<div class="onodes">${ids.map(node).join('')}</div></div>`).join('')}</div>`;
-  requestAnimationFrame(()=>{const O=$('#org'),R=O.getBoundingClientRect(),b=$('#o1 .ogrp').getBoundingClientRect(),x0=b.left+b.width/2-R.left,y0=b.bottom-R.top;let h='';
-    $$('#o2 .ogrp').forEach((gq,k)=>{const r=gq.getBoundingClientRect(),x1=r.left+r.width/2-R.left,y1=r.top-R.top,d=`M${x0} ${y0} C${x0} ${(y0+y1)/2} ${x1} ${(y0+y1)/2} ${x1} ${y1}`;
-      h+=`<path d="${d}" style="animation-delay:${.2+k*.12}s"/><circle r="2.2"><animateMotion dur="${2.4+k*.5}s" begin="${1+k*.4}s" repeatCount="indefinite" path="${d}"/></circle>`});
-    $('svg.lines',O).innerHTML=h});
-  $$('#org .onode').forEach(n=>n.onclick=()=>pick(+n.dataset.i));
   const row=(e,i)=>`<div class="er2 ${i===sel?'on':''}" data-i="${i}">${MZ(MASC[e.n],MST[e.n])}<div style="min-width:0"><b>${e.n} <span class="t3" style="font-weight:400">· ${e.r}</span></b><span class="sub"><i class="st ${e.st}"></i>${e.now}</span></div>${spark(i)}<span class="t3" title="${e.m}">${LG(MLOGO[e.m]||'nvidia')}</span></div>`;
   function list(){const vis=EMP.map((e,i)=>[e,i]).filter(([e])=>(filt===0||(filt===1)===(e.kind==='fija'))&&(!q||(e.n+e.r+e.m).toLowerCase().includes(q)));
     L.innerHTML='<div class="stg">'+vis.map(([e,i])=>row(e,i)).join('')+'</div>';$$('.er2',L).forEach(r=>r.onclick=()=>pick(+r.dataset.i))}
-  function pick(i){sel=i;$$('.er2',L).forEach(x=>x.classList.toggle('on',+x.dataset.i===i));$$('#org .onode').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));show(i)}
+  function pick(i){sel=i;$$('.er2',L).forEach(x=>x.classList.toggle('on',+x.dataset.i===i));show(i)}
   segWire($('#efil'),i=>{filt=i;list()});$('#eq2').oninput=e=>{q=e.target.value.toLowerCase();list()};
   const MEM={Ana:[['El banco tarda 14 s en sandbox: los timeouts de pago van a 30 s.','hoy'],['Los tests de checkout están en tests/pay/.','ayer'],['A ti no te gustan los cambios de más de 200 líneas.','3 dic']],Kai:[['El botón «Pagar» se esconde bajo el pliegue en 768 px.','hoy'],['Usa capturas a 1440 y 375.','28 nov']],Jefe:[['Prefieres que pregunte antes de contratar.','2 dic'],['Ana es la más fiable con pagos.','30 nov']],Leo:[['Ejemplos antes que teoría.','1 dic']]};
-  const show=i=>{const e=EMP[i];D.classList.remove('swap');void D.offsetWidth;D.classList.add('swap');
-   D.innerHTML=`<div class="hero"><canvas></canvas>${MZ(MASC[e.n],MST[e.n])}<div class="hname"><h2>${e.n}</h2><div class="t2" style="display:flex;gap:8px;align-items:center"><i class="st ${e.st}"></i>${e.now}</div></div>
-     <div class="badges"><span class="badge">${e.kind}</span><span class="badge">${LG(MLOGO[e.m]||'nvidia')}${e.m}</span></div></div>
-    <div class="dtabs"><button>Resumen</button><button>Alma</button><button>Memoria</button><button>Permisos</button><button>Historial</button><span class="ul"></span></div><div id="dpn"></div>
-    <div class="acts" style="padding:0 20px 20px"><button class="btn solid">${I('message-square','s')}Hablar con ${e.n}</button><button class="btn line">${I('monitor','s')}Ver su sala</button><button class="btn">${e.kind==='fija'?'Despedir':'Retirar'}</button></div>`;
-   ascii($('canvas',D),g);
-   const P=[()=>`<div class="stats"><div style="padding-left:0"><b>${e.tok}</b><span class="m">TOKENS HOY</span></div><div><b>${e.ok}</b><span class="m">ENTREGAS OK</span></div><div><b>${e.tasks}</b><span class="m">TAREAS</span></div></div>
-      <div class="bl"><span class="m" style="display:flex;gap:8px;align-items:center">TAREA ACTUAL ${LD.ring(.6)} 60 %</span><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>${e.now}</span><span class="m">4 min</span></div><div class="prg"><i style="width:60%"></i></div></div>
-      <div class="bl"><span class="m">TOKENS · 14 DÍAS</span><div class="tbar">${Array.from({length:14},(_,k)=>`<i style="height:${(20+80*Math.abs(Math.sin(k*.8+i))).toFixed(0)}%;animation-delay:${k*30}ms"></i>`).join('')}</div></div>
-      <div class="bl"><span class="m">COMPAÑEROS CON LOS QUE MÁS TRABAJA</span><div style="display:flex;gap:14px">${EMP.filter(x=>x.n!==e.n).slice(0,3).map(x=>`<span style="display:inline-flex;gap:6px;align-items:center">${MZ(MASC[x.n],MST[x.n],'sm')}${x.n}</span>`).join('')}</div></div>`,
-    ()=>`<div class="editor"><div class="eh"><span class="m">employees/${e.n.toLowerCase()}.md</span><span class="m">editado hace 2 días</span></div><pre>${e.soul.split('\n').map((l,k)=>`<span class="n">${k+1}</span><span class="${l.startsWith('#')?'h1':''}">${l}</span>`).join('')}</pre></div><div class="acts"><button class="btn line">${I('scroll-text','s')}Editar alma</button><button class="btn">Ver diferencias</button></div>`,
-    ()=>`<div class="t3" style="font-size:12.5px;margin-bottom:6px">Lo que ${e.n} ha aprendido trabajando contigo. Se guarda en su memoria y puedes borrarlo.</div><div class="mem">${(MEM[e.n]||[['Todavía no recuerda nada.','']]).map(([m,d],k)=>`<div style="animation-delay:${k*50}ms">${I('brain','s')}<span>${m}</span><span style="display:flex;gap:8px;align-items:center"><span class="m">${d}</span><button class="btn sq" style="height:24px;width:24px" aria-label="Olvidar">${I('x','xs')}</button></span></div>`).join('')}</div>`,
-    ()=>`<div class="perm"><div>Red<div class="t3">Qué puede alcanzar desde su sala</div></div><div class="seg" id="pnet"><span class="th"></span><button>Sin red</button><button class="on">Lista blanca</button><button>Total</button></div>
-      <div>Puede contratar<div class="t3">Desechables para repartir su trabajo</div></div><button class="tgl"></button>
-      <div>Pedir permiso antes de entregar</div><button class="tgl on"></button></div>
-      <div class="bl"><span class="m">HERRAMIENTAS</span><div class="tools"><span>${I('terminal','s')}exec</span><span>${I('file-diff','s')}patch</span><span>${I('book-open','s')}read</span><span>${I('package','s')}deliver</span><span class="${e.r==='navegador'?'':'off'}">${I('globe','s')}browser</span><span class="off">${I('key-round','s')}secretos</span></div></div>
-      <div class="bl budget"><span class="m">PRESUPUESTO DIARIO · 1,90 € DE 5 €</span><div class="bar"><i style="width:38%"></i></div></div>`,
-    ()=>`<div class="hist">${[['Pago en un paso','hoy 15:43','ok','aceptada'],['Arreglo del login','ayer','ok','aceptada'],['Migración de sesiones','lun','no','rechazada: sin prueba'],['Tests de envío','dom','ok','aceptada'],['Refactor de carrito','12 dic','ok','aceptada']].map(([t,d,k,r],j)=>`<div style="animation-delay:${j*50}ms"><span class="dot ${k}">${k==='ok'?I('check','xs" style="color:var(--inv);width:9px;height:9px'):''}</span><span>${t}<span class="t3"> · ${r}</span></span><span class="m">${d}</span></div>`).join('')}</div>`];
-   tabsWire($('.dtabs',D),k=>{$('#dpn',D).innerHTML=`<div class="dpane">${P[k]()}</div>`;const sg=$('#pnet',D);if(sg)segWire(sg);$$('#dpn .tgl',D).forEach(t=>t.onclick=()=>t.classList.toggle('on'))})};
+  const COST={Jefe:'0,98 €',Ana:'0,42 €',Kai:'0,00 €',Leo:'0,00 €','tmp-3':'0,00 €','tmp-2':'0,06 €'};
+  const show=i=>{const e=EMP[i];D.className='es';void D.offsetWidth;D.classList.add('swap');
+   const soul=e.soul.split('\n').slice(0,4).map(l=>l.startsWith('#')?`<span class="h1">${l}</span>`:l).join('\n');
+   D.innerHTML=`<div class="top">${MZ(MASC[e.n],MST[e.n])}<div><h2>${e.n}</h2><div class="t3">${e.r} · ${e.kind}</div></div></div>
+    <div class="now2"><i class="st ${e.st}"></i><span>${e.now}</span><span class="m">${e.st==='run'?'4 min':''}</span></div>
+    <dl class="kv"><dt>Modelo</dt><dd>${LG(MLOGO[e.m]||'nvidia')}${e.m}</dd><dt>Sala</dt><dd>${e.room}</dd><dt>Hoy</dt><dd>${e.tok} tokens · ${COST[e.n]||'0,00 €'}</dd><dt>Entregas</dt><dd>${e.ok==='—'?'no entrega, reparte':e.ok.replace(' / ',' de ')+' aceptadas'}</dd></dl>
+    <div class="soulp">${soul}<button class="btn ed" style="height:24px">${I('pencil','s')}Editar alma</button></div>
+    <div class="acts" style="margin-top:0"><button class="btn solid">${I('message-square','s')}Hablar con ${e.n}</button><button class="btn line">${I('monitor','s')}Ver su sala</button><span style="flex:1"></span><button class="btn">${e.kind==='fija'?'Despedir':'Retirar'}</button></div>`};
   list();show(sel);
  },
  proveedores(g){
-  const L=$('#plist'),D=$('#pdet');
-  /* Gasto por proveedor, 30 días, apilado con tramas */
-  const PAT=['p1','p2','p3','p4'],SP=[0,1,2,3];
-  $('#spend').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-weight:500">Gasto · 30 días</b><span class="m">10,30 € · previsión de mes 12,80 €</span></div>
-   <div class="sb">${Array.from({length:30},(_,d)=>`<div class="c">${SP.map(k=>{const v=Math.max(.02,(Math.sin(d*.4+k*1.7)+1.3)/2.3*rnd(d*4+k))*[.5,.25,.6,.12][k];return `<i class="${PAT[k]}" style="height:${(v*100).toFixed(0)}%;animation-delay:${d*18}ms"></i>`}).join('')}</div>`).join('')}</div>
-   <div class="mleg m" style="margin-top:10px">${['MiniMax','NVIDIA NIM','Moonshot','Anthropic'].map((n,k)=>`<span><i class="${PAT[k]}"></i>${LG(PROV[k].lg,'')}${n}</span>`).join('')}</div>`;
-  L.innerHTML='<div class="stg">'+PROV.map((p,i)=>`<div class="pr ${i===0?'on':''}" data-i="${i}" style="--i:${i}"><span class="ltile" style="${p.off?'opacity:.45':''}">${LG(p.lg)}</span><div style="min-width:0"><b>${p.n}</b><span class="sub">${p.err?I('circle-alert','xs')+'sin saldo':p.off?'sin configurar':`<span class="lat"><i></i>${p.ms} ms</span> · ${p.a}`}</span></div><div class="quota">${p.off?`<button class="btn line" style="height:26px">${I('plus','s')}Conectar</button>`:`<span class="m">${p.use}</span><span class="bar"><i style="width:${p.q}%;animation-delay:${i*80}ms"></i></span>`}</div></div>`).join('')+
-   `</div><div style="margin-top:18px"><span class="m">AÑADIR PROVEEDOR</span><div class="addg">${[['openrouter','OpenRouter'],['moonshot','Moonshot'],['upstage','Upstage']].map(([l,n])=>`<button><span class="ltile">${LG(l)}</span>${n}</button>`).join('')}</div></div>`;
-  const show=i=>{const p=PROV[i];D.classList.remove('swap');void D.offsetWidth;D.classList.add('swap');
-   D.innerHTML=`<div class="phero"><span class="ltile big">${LG(p.lg)}</span><div style="flex:1"><h2>${p.n}</h2><div class="t3">${p.ep}</div></div><span class="badge ${p.err?'err':''}">${p.err?I('circle-alert','xs')+'sin saldo':p.off?'sin configurar':'<span class="lat"><i></i>conectado</span>'}</span></div>
-    ${p.err?`<div style="padding:0 20px"><div class="errbox">${I('circle-alert')}<div><b style="font-weight:500">Nous rechaza las peticiones: saldo insuficiente.</b><div class="t2">Solar Pro 4 no está disponible. Kai usa Nemotron mientras tanto.</div><div class="acts"><button class="btn solid">${I('external-link','s')}Recargar saldo</button><button class="btn line">${I('rotate-cw','s')}Reintentar</button></div></div></div></div>`:''}
-    ${p.off?`<div class="ptab"><span class="m">CONECTAR</span><div class="addg" style="grid-template-columns:1fr 1fr"><button>${I('key-round')}<span>API key<div class="t3" style="font-size:12px">Se guarda cifrada en tu equipo</div></span></button><button>${I('log-in')}<span>Iniciar sesión<div class="t3" style="font-size:12px">Con la CLI oficial</div></span></button></div><div class="bl"><span class="m">QUÉ DESBLOQUEA</span><div class="t2">Más de 300 modelos con una sola clave; útil como respaldo cuando otro proveedor falla.</div></div></div>`:
-    `<div class="dtabs" style="margin-top:14px"><button>Resumen</button><button>Modelos</button><button>Límites</button><button>Salud</button><span class="ul"></span></div><div id="ppn"></div>`}`;
-   if(p.off)return;
-   const T=[()=>`<div class="pgrid" style="margin-top:0"><div><span class="m">LATENCIA · EN VIVO</span><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:18px;font-weight:500" class="latv">${p.ms||'—'} ms</b><span class="m">p95 ${p.ms?p.ms*2:'—'} ms</span></div><canvas class="latc"></canvas></div>
-      <div><span class="m">ESTE MES</span><div><b style="font-size:18px;font-weight:500">${p.mes.split(' · ')[0]}</b></div><div class="t3">${p.mes.split(' · ')[1]||''}</div><div class="quota" style="align-items:stretch;margin-top:10px"><span class="bar"><i style="width:${p.q}%"></i></span><span class="m">${p.q} % del límite mensual</span></div></div></div>
-     <div class="bl"><span class="m">ACCESO</span>${p.a.startsWith('API')?`<div class="keyrow">${I('key-round','s')}<span>sk-${'·'.repeat(18)}${p.a.slice(-4)}</span><button class="btn" style="height:24px">Cambiar</button></div>`:`<div class="keyrow">${I('log-in','s')}<span style="letter-spacing:0">Sesión iniciada con la CLI oficial</span><button class="btn" style="height:24px">Cerrar sesión</button></div>`}</div>
-     <div class="bl"><button class="btn line" id="ptest">${I('rotate-cw','s')}Probar conexión</button><div class="steps" id="psteps"></div></div>`,
-    ()=>`<table class="tbl" style="margin-top:0"><tr><th>MODELO</th><th>CONTEXTO</th><th>€ / M</th><th>LO USAN</th><th></th></tr>${p.mods.map(m=>`<tr><td>${m[0]}</td><td class="m">${m[1]}</td><td class="m">${m[2]}</td><td>${m[3]?`<span class="musers">${m[3].split(', ').map(n=>MZ(MASC[n]||'tensor',MST[n]||'idle','sm')).join('')}<span class="t2" style="margin-left:6px">${m[3]}</span></span>`:'<span class="t3">nadie</span>'}</td><td><button class="tgl mtog ${m[3]?'on':''}" aria-label="Activar"></button></td></tr>`).join('')}</table><div class="t3" style="font-size:12.5px;margin-top:10px">Los modelos desactivados no aparecen en el selector.</div>`,
-    ()=>`<div class="lims">${[['Peticiones por minuto','38 de 120',32],['Tokens por minuto','84 k de 300 k',28],['Gasto mensual','4,20 € de 10 €',42]].map(([n,v,q],k)=>`<div class="lim"><div class="hd2"><span>${n}</span><span class="m">${v}</span></div><div class="bar"><i style="width:${q}%;animation-delay:${k*100}ms"></i></div></div>`).join('')}</div>
-      <div class="bl"><span class="m">SI ESTE PROVEEDOR FALLA</span><div class="chain">${[[p.lg,p.n],['nvidia','NVIDIA NIM'],['qwen','Qwen local']].map(([l,n],k)=>`${k?I('arrow-right','s'):''}<span class="n" style="animation-delay:${k*60}ms">${LG(l)}${n}</span>`).join('')}${I('arrow-right','s')}<span class="n">${I('hand','s')}Preguntarte</span></div></div>`,
-    ()=>`<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="m">DISPONIBILIDAD · 30 DÍAS</span><b style="font-weight:500">${p.err?'93,1':'99,8'} %</b></div><div class="up">${Array.from({length:30},(_,d)=>`<i class="${(p.err&&d>26)||d===11?'bad':d===19?'warn':''}" style="animation-delay:${d*15}ms"></i>`).join('')}</div>
-      <div class="bl"><span class="m">INCIDENCIAS</span><div class="hist">${(p.err?[['Saldo agotado','hoy','no'],['Latencia alta','19 nov','ok']]:[['Latencia alta (1 h)','4 dic','ok'],['Caída parcial (20 min)','23 nov','ok']]).map(([t,d,k],j)=>`<div style="animation-delay:${j*50}ms"><span class="dot ${k}">${k==='ok'?I('check','xs" style="color:var(--inv);width:9px;height:9px'):''}</span><span>${t}</span><span class="m">${d}</span></div>`).join('')}</div></div>`];
-   tabsWire($('.dtabs',D),k=>{$('#ppn',D).innerHTML=`<div class="ptab">${T[k]()}</div>`;$$('#ppn .tgl',D).forEach(t=>t.onclick=()=>t.classList.toggle('on'));
-     const c=$('.latc',D);if(c&&p.ms){const x=c.getContext('2d'),pts=Array.from({length:40},(_,k)=>p.ms*(0.8+0.4*rnd(k+i)));
-       (function fr(){if(g!==GEN||!c.isConnected)return;const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==w*d){c.width=w*d;c.height=h*d}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
-         pts.push(p.ms*(0.75+0.5*Math.random()));pts.shift();const mx=Math.max(...pts)*1.15;x.strokeStyle=COL;x.lineWidth=1.2;x.beginPath();pts.forEach((v,k)=>{const X=k/(pts.length-1)*w,Y=h-v/mx*h;k?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();
-         x.globalAlpha=.08;x.lineTo(w,h);x.lineTo(0,h);x.fillStyle=COL;x.fill();x.globalAlpha=1;const lv=$('.latv',D);if(lv)lv.textContent=Math.round(pts[pts.length-1])+' ms';setTimeout(()=>requestAnimationFrame(fr),RM?5000:900)})()}
-     const tb=$('#ptest',D);if(tb)tb.onclick=()=>{const S=['Resolviendo '+p.ep,'Autenticando','Pidiendo un token de prueba','Respuesta en '+p.ms+' ms'];$('#psteps',D).innerHTML=S.map(x=>`<div>${LD.tick()}<span>${x}</span></div>`).join('');
-       $$('#psteps div',D).forEach((r,k)=>setTimeout(()=>{r.classList.add('ok');r.firstElementChild.outerHTML=LD.done()},500+k*450))}})};
-  $$('.pr',L).forEach(r=>r.onclick=()=>{$$('.pr',L).forEach(x=>x.classList.toggle('on',x===r));show(+r.dataset.i)});show(0);
+  const ALL=[['Kimi K3.1 Pro','Moonshot','kimi','256 k','0,60 €/M',['Jefe'],'jefe'],['Kimi K3.1 Flash','Moonshot','kimi','128 k','0,12 €/M',[],''],
+   ['MiniMax M4','MiniMax','minimax','1 M','0,30 €/M',['Ana','tmp-2'],''],['MiniMax M4 Lite','MiniMax','minimax','256 k','0,08 €/M',[],''],['MiniMax VL','MiniMax','minimax','128 k','0,40 €/M',[],'visión'],
+   ['Nemotron 3.5 Super','NVIDIA NIM','nvidia','256 k','gratis',['Kai','tmp-3'],''],['Nemotron 3.5 Nano','NVIDIA NIM','nvidia','128 k','gratis',[],''],
+   ['Qwen 4','Ollama · local','qwen','128 k','local',['Leo'],''],['Qwen 4 Coder','Ollama · local','qwen','256 k','local',[],'código'],
+   ['Claude Sonnet 5.5','Anthropic','claude','1 M','suscripción',[],''],['Claude Haiku 5.5','Anthropic','claude','256 k','suscripción',[],''],
+   ['Solar Pro 4','Nous','nousresearch','128 k','sin saldo',[],'err']];
+  const OR=[['GPT-OSS 2','OpenRouter','openrouter','256 k','0,10 €/M',[],'nuevo'],['DeepSeek V4','OpenRouter','openrouter','256 k','0,25 €/M',[],'nuevo'],['Llama 5 70B','OpenRouter','openrouter','128 k','0,18 €/M',[],'nuevo']];
+  let filt=0,q='',off=new Set(['Kimi K3.1 Flash','MiniMax VL','Qwen 4 Coder']);
+  const T=$('#mtb');
+  const row=(m,k,isNew)=>{const [n,p,lg,ctx,pr,us,tag]=m;return `<tr class="r ${off.has(n)?'off':''} ${isNew?'new':''}" style="animation-delay:${k*30}ms" data-n="${n}">
+    <td><div class="nm"><span class="ltile">${LG(lg)}</span><div><b>${n}${tag==='jefe'?'<span class="tagx">jefe</span>':tag&&tag!=='err'?`<span class="tagx">${tag}</span>`:''}</b><small>${p}</small></div></div></td>
+    <td><div class="cxw"><span>${ctx}</span>${ctxBar(ctx)}</div></td>
+    <td><div class="pz" style="display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11px;color:var(--text-2)">${priceHTML(pr)}</div></td>
+    <td>${tag==='err'?`<button class="btn line" style="height:26px">${I('external-link','s')}Recargar saldo</button>`:us.length?`<span class="musers">${us.map(u=>MZ(MASC[u]||'tensor',MST[u]||'idle','sm')).join('')}<span class="t2" style="margin-left:6px">${us.join(', ')}</span></span>`:'<span class="t3">nadie</span>'}</td>
+    <td style="text-align:right"><button class="tgl mtog ${off.has(n)||tag==='err'?'':'on'}" aria-label="Activar ${n}"></button></td></tr>`};
+  function list(newOnes){const vis=ALL.filter(m=>(filt===0||(filt===1&&m[5].length)||(filt===2&&/gratis|local/.test(m[4])))&&(!q||(m[0]+m[1]).toLowerCase().includes(q)));
+    T.innerHTML=`<tr><th>MODELO</th><th>CONTEXTO</th><th>€ / M TOKENS</th><th>LO USAN</th><th style="text-align:right">ACTIVO</th></tr>`+vis.map((m,k)=>row(m,k,newOnes&&newOnes.includes(m[0]))).join('');
+    $('#mcount').textContent=`${ALL.length} modelos · ${ALL.length-off.size-1} activos`;
+    $$('.mtog',T).forEach(t=>t.onclick=()=>{const tr=t.closest('tr'),n=tr.dataset.n;t.classList.toggle('on');t.classList.contains('on')?off.delete(n):off.add(n);tr.classList.toggle('off',off.has(n));$('#mcount').textContent=`${ALL.length} modelos · ${ALL.length-off.size-1} activos`})}
+  segWire($('#mfil'),i=>{filt=i;list()});$('#mq').oninput=e=>{q=e.target.value.toLowerCase();list()};list();
+  /* Popup de añadir proveedor */
+  const PV=[['openrouter','OpenRouter',0],['moonshot','Moonshot',1],['minimax','MiniMax',1],['nvidia','NVIDIA NIM',1],['claude','Anthropic',1],['qwen','Ollama',1],['upstage','Upstage',0],['nousresearch','Nous',1]];
+  const P=$('#apop'),btn=$('#addp');
+  P.innerHTML=`<div class="slides"><div><label class="fin" style="width:100%">${I('search','s')}<input placeholder="Buscar proveedor"></label><div class="pgrid2">${PV.map(([l,n,c])=>`<button data-l="${l}" data-n="${n}" ${c?'disabled style="opacity:.5"':''}><span class="ltile">${LG(l)}</span>${n}${c?`<span class="ok2">${I('check','xs')}</span>`:''}</button>`).join('')}</div></div>
+    <div id="ap2"></div></div>`;
+  btn.onclick=e=>{e.stopPropagation();P.classList.toggle('on');P.classList.remove('s2')};P.onclick=e=>e.stopPropagation();document.addEventListener('click',()=>P.classList.remove('on'));
+  $('input',P).oninput=e=>{const v=e.target.value.toLowerCase();$$('.pgrid2 button',P).forEach(b=>b.style.display=b.dataset.n.toLowerCase().includes(v)?'':'none')};
+  $$('.pgrid2 button:not([disabled])',P).forEach(b=>b.onclick=()=>{const l=b.dataset.l,n=b.dataset.n;
+    $('#ap2').innerHTML=`<div style="display:flex;gap:10px;align-items:center"><button class="btn sq" id="apb" aria-label="Volver">${I('chevron-down','s" style="transform:rotate(90deg)')}</button><span class="ltile">${LG(l)}</span><b style="font-weight:500">${n}</b></div>
+      <div class="seg" id="apseg" style="margin-top:12px"><span class="th"></span><button class="on">${I('key-round','s')}API key</button><button>${I('log-in','s')}Iniciar sesión</button></div>
+      <div id="apin"><div class="kin">${I('key-round','s')}<span>sk-or-</span><span class="cur"></span></div><div class="t3" style="font-size:12px;margin-top:6px">Se guarda cifrada en tu equipo. Nunca entra en las salas.</div></div>
+      <div class="steps" id="apst"></div><div class="acts" style="margin-top:12px"><button class="btn solid" id="apgo">Conectar</button></div>`;
+    P.classList.add('s2');$('#apb').onclick=()=>P.classList.remove('s2');
+    segWire($('#apseg'),i=>$('#apin').innerHTML=i?`<div class="t3" style="font-size:12.5px;margin-top:10px">Abre la CLI oficial de ${n} en tu navegador; Singular solo guarda la sesión.</div>`:`<div class="kin">${I('key-round','s')}<span>sk-or-</span><span class="cur"></span></div><div class="t3" style="font-size:12px;margin-top:6px">Se guarda cifrada en tu equipo. Nunca entra en las salas.</div>`);
+    $('#apgo').onclick=()=>{const S=['Comprobando la clave','Listando modelos','3 modelos nuevos'];$('#apst').innerHTML=S.map(x=>`<div>${LD.tick()}<span>${x}</span></div>`).join('');
+      $$('#apst div').forEach((r,k)=>setTimeout(()=>{r.classList.add('ok');r.firstElementChild.outerHTML=LD.done()},450+k*420));
+      setTimeout(()=>{P.classList.remove('on');OR.forEach(m=>{if(!ALL.find(x=>x[0]===m[0]))ALL.push(m)});filt=0;segSet($('#mfil'),0);list(OR.map(m=>m[0]));
+        const pt=$('#pstk');if(pt&&!$('[data-l="openrouter"]',pt))pt.insertAdjacentHTML('beforeend',`<span class="ltile" data-l="openrouter" title="OpenRouter">${LG('openrouter')}</span>`);
+        $('#mtb tr.new')?.scrollIntoView({block:'nearest',behavior:'smooth'})},1900)}});
  },
- ajustes(){
-  const SEC={General:[['Modelo del jefe','Barato y fijo por defecto; cámbialo por proyecto.','sg',['Kimi K3.1 Pro','Nemotron 3.5','Elegir…'],0],['Recursión','Que los empleados contraten a otros.','tg',0],['Revisor automático','Un segundo modelo revisa cada entrega.','tg',0],['Si falla un proveedor','','sg',['Preguntarme','Usar otro'],0]],
-   Apariencia:[['Tema','Oscuro de día, OLED de noche.','theme'],['Mascotas','Monocromo encaja con la marca; coloridas por toda la app. En la oficina siempre van a color.','masc'],['Raíl al abrir','','sg',['Recogido','Expandido'],0],['Densidad','','sg',['Compacta','Normal','Amplia'],1],['Reducir movimiento','Sin pulsos ni recorridos animados.','tg',0],['Mostrar pensamiento en vivo','La franja de abajo del chat.','tg',1],['Idioma','','sg',['Español','English','Deutsch'],0]],
-   Seguridad:[['Detectar inyecciones','Avisa si una web o un archivo intenta dar órdenes.','tg',1],['Grabación de salas','','tg',0],['Cifrado de secretos','ML-KEM híbrido + llavero del sistema.','sg',['Activado'],0]],
-   Atajos:[['Ir a…','','kbd','Ctrl K'],['Raíl / barra','','kbd','Ctrl B'],['Pensamiento en vivo','','kbd','Ctrl J'],['Chat / Oficina','','kbd','Ctrl 1 · Ctrl 2']],
-   Móvil:[['Emparejar teléfono','Escanea el código con la app de Singular.','btn','Mostrar código']]};
-  const names=Object.keys(SEC),nav=$('#snav');
-  nav.innerHTML='<span class="ind"></span>'+names.map((n,i)=>`<button class="${n==='Apariencia'?'on':''}">${n}</button>`).join('');
-  const show=n=>{const b=$$('button',nav).find(x=>x.textContent===n);$$('button',nav).forEach(x=>x.classList.toggle('on',x===b));$('.ind',nav).style.transform=`translateY(${b.offsetTop}px)`;
-   $('#sbody').innerHTML=SEC[n].map(([l,h,t,a,v],i)=>`<div class="fld" style="--i:${i}"><div>${l}${h?`<div class="t3">${h}</div>`:''}</div><div>${
-     t==='tg'?`<button class="tgl ${a?'on':''}" aria-label="${l}"></button>`:t==='kbd'?`<kbd style="font-size:11px">${a}</kbd>`:t==='btn'?`<button class="btn line">${I('camera','s')}${a}</button>`:
-     t==='masc'?`<div class="seg" data-masc-seg><span class="th"></span><button class="${document.body.classList.contains('masc-color')?'':'on'}">${MZ('mini','idle','sm',1)}Monocromo</button><button class="${document.body.classList.contains('masc-color')?'on':''}">${MZ('mini','idle','sm',1)}Coloridas</button></div>`:
-     t==='theme'?`<div class="seg" data-theme-seg><span class="th"></span><button data-t="">${I('moon','s')}Oscuro</button><button data-t="oled">${I('contrast','s')}OLED</button><button data-t="light">${I('sun','s')}Claro</button></div>`:
-     `<div class="seg"><span class="th"></span>${a.map((o,j)=>`<button class="${j===v?'on':''}">${o}</button>`).join('')}</div>`}</div></div>`).join('');
-   $$('#sbody .tgl').forEach(t=>t.onclick=()=>t.classList.toggle('on'));
-   $$('#sbody .seg').forEach(sg=>{if(sg.hasAttribute('data-masc-seg')){segWire(sg,i=>document.body.classList.toggle('masc-color',i===1));const b=$$('button',sg);b[1].querySelector('.masc').style.filter='none'}else if(sg.hasAttribute('data-theme-seg')){$$('button',sg).forEach(b=>b.classList.toggle('on',b.dataset.t===(document.documentElement.dataset.theme||'')));segWire(sg,(i,b)=>setTheme(b.dataset.t,b))}else segWire(sg)})};
-  $$('button',nav).forEach(b=>b.onclick=()=>show(b.textContent));requestAnimationFrame(()=>show('Apariencia'));
+ ajustes(g){
+  const SECS=[['General','sliders-horizontal'],['Apariencia','palette'],['Seguridad','shield'],['Atajos','keyboard'],['Móvil','smartphone'],['Acerca de','info']];
+  const SAY={General:'Yo reparto el trabajo; aquí decides cuánto me dejas hacer sin preguntarte.',Apariencia:'El OLED apaga los píxeles negros: tu batería lo agradece de noche.',Seguridad:'Nadie entra en las salas sin pasar por aquí. Ni yo.',Atajos:'Pulsa cualquier combinación: la tecla se hunde si la reconozco.',Móvil:'Desde el móvil puedes aprobar entregas en el autobús.','Acerca de':'Todo corre en tu equipo. Lo único que sale son las llamadas a los modelos.'};
+  const tg=(n,d,on)=>`<div class="swrow"><div>${n}${d?`<div class="t3">${d}</div>`:''}</div><button class="tgl ${on?'on':''}" aria-label="${n}"></button></div>`;
+  const grp=(i,l,h,body)=>`<div class="sgrp" style="--i:${i}"><div class="lab2"><b>${l}</b>${h?`<span class="t3">${h}</span>`:''}</div>${body}</div>`;
+  const mc=document.body.classList.contains('masc-color'),th=document.documentElement.dataset.theme||'';
+  const B={
+   General:()=>grp(0,'Modelo del jefe','Barato y fijo; cámbialo por proyecto.',`<div class="cards3">${[['kimi','Kimi K3.1 Pro','0,60 €/M · 256 k'],['nvidia','Nemotron 3.5','gratis · 256 k'],['claude','Claude Sonnet 5.5','suscripción · 1 M']].map(([l,n,d],i)=>`<button class="pick ${i===0?'on':''}" data-pk="boss"><div style="display:flex;gap:10px;align-items:center;padding:6px 4px"><span class="ltile">${LG(l)}</span><div>${n}<div class="t3" style="font-size:12px">${d}</div></div></div><div class="pcap" style="justify-content:flex-end"><span class="ok">${I('check','s')}</span></div></button>`).join('')}</div>`)
+     +grp(1,'Equipo','',`<div class="swrow"><div>Recursión<div class="t3">Que los empleados contraten a otros para repartir su parte.</div></div><div style="display:flex;gap:16px;align-items:center"><span class="chainx off" id="rch">${MZ('opus')}${I('arrow-right','s')}${MZ('mini')}${I('arrow-right','s')}${MZ('tensor')}</span><button class="tgl" id="rtg" aria-label="Recursión"></button></div></div>`+tg('Revisor automático','Un segundo modelo revisa cada entrega antes de que llegue a ti.',0)+`<div class="swrow"><div>Si falla un proveedor</div><div class="seg"><span class="th"></span><button class="on">Preguntarme</button><button>Usar el siguiente</button></div></div>`),
+   Apariencia:()=>grp(0,'Tema','Con barrido circular al cambiar.',`<div class="cards3">${[['','Oscuro','moon'],['oled','OLED','contrast'],['light','Claro','sun']].map(([t,n,ic])=>`<button class="pick ${t===th?'on':''}" data-th="${t}"><div class="tmini" data-theme="${t||'dark'}"><div class="r"><i></i><i></i><i></i></div><div class="w"><i class="t"></i><i></i><i style="width:70%"></i><div class="bx"></div></div></div><div class="pcap"><span style="display:flex;gap:7px;align-items:center">${I(ic,'s')}${n}</span><span class="ok">${I('check','s')}</span></div></button>`).join('')}</div>`)
+     +grp(1,'Mascotas','En la oficina siempre van a color.',`<div class="cards2">${[['mono','Monocromo','Encajan con la marca'],['cl','Coloridas','Por toda la app']].map(([k,n,d],i)=>`<button class="pick ${(i===1)===mc?'on':''}" data-mc="${i}"><div class="crewl ${k}">${['opus','mini','tensor','qwen','sol'].map(c=>MZ(c,['idle','type','think','idle','walk'][['opus','mini','tensor','qwen','sol'].indexOf(c)])).join('')}</div><div class="pcap"><span>${n} <span class="t3">· ${d}</span></span><span class="ok">${I('check','s')}</span></div></button>`).join('')}</div>`)
+     +grp(2,'Densidad','',`<div class="cards3">${[['Compacta',3],['Normal',6],['Amplia',10]].map(([n,gp],i)=>`<button class="pick ${i===1?'on':''}" data-pk="dens"><div class="dens" style="--g:${gp}px"><i></i><i></i><i></i></div><div class="pcap"><span>${n}</span><span class="ok">${I('check','s')}</span></div></button>`).join('')}</div>`)
+     +grp(3,'Movimiento','',`<div class="swrow"><div>Reducir movimiento<div class="t3">Sin pulsos ni recorridos animados.</div></div><div style="display:flex;align-items:center"><span class="rmdemo" id="rmd"><i></i></span><button class="tgl" id="rmt" aria-label="Reducir movimiento"></button></div></div>`+tg('Pensamiento en vivo','La franja de abajo del chat.',1)+`<div class="swrow"><div>Idioma</div><div class="seg"><span class="th"></span><button class="on">Español</button><button>English</button><button>Deutsch</button></div></div>`),
+   Seguridad:()=>grp(0,'Estado','',`<div class="shield"><span class="big3">${I('shield-check')}</span><div><b style="font-weight:500;font-size:16px">Todo en orden</b><div class="t3">Última comprobación hace 2 min</div></div></div><div class="chk">${['Secretos cifrados con ML-KEM híbrido y el llavero del sistema','Cada sala es un contenedor aislado','Detector de inyecciones activo','Las claves nunca entran en las salas'].map((x,k)=>`<div style="animation-delay:${k*90}ms">${LD.done()}<span>${x}</span></div>`).join('')}</div>`)
+     +grp(1,'Protecciones','',tg('Detectar inyecciones','Avisa si una web o un archivo intenta dar órdenes.',1)+tg('Grabar las salas','Guarda la pantalla de cada sala para revisarla después.',0)+tg('Pedir permiso para red total','Aunque el modo de trabajo sea Auto.',1)),
+   Atajos:()=>grp(0,'Teclado','',`<div class="keys">${[['Ir a…',['Ctrl','K']],['Raíl / barra',['Ctrl','B']],['Pensamiento en vivo',['Ctrl','J']],['Chat',['Ctrl','1']],['Oficina',['Ctrl','2']],['Cambiar modo de trabajo',['Shift','Tab']],['Adjuntar archivos',['Ctrl','U']]].map(([n,ks])=>`<span>${n}</span><span class="cap2">${ks.map(k=>`<kbd data-k="${k}">${k}</kbd>`).join('')}</span>`).join('')}</div>`),
+   'Móvil':()=>grp(0,'Emparejar teléfono','',`<div style="display:flex;gap:24px;align-items:center"><div class="qr" id="qr"></div><div style="max-width:280px"><b style="font-weight:500">Escanea con la app de Singular</b><div class="t3" style="margin-top:4px">El código caduca en 5 minutos. La conexión va cifrada de punta a punta; tu equipo sigue siendo el servidor.</div><button class="btn line" style="margin-top:12px" id="qrr">${I('rotate-cw','s')}Generar otro</button></div></div>`),
+   'Acerca de':()=>grp(0,'Singular','',`<div class="about"><svg class="lg2" viewBox="0 0 116.48 116.48" fill="currentColor">${[[34.93,6.24,46.63,16],[18.93,22.24,16,24],[46.24,46.24,24,24],[81.56,70.24,16,24],[34.93,94.24,46.63,16]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>`).join('')}</svg><div><b style="font-weight:500;font-size:18px">Singular 0.1</b><div class="t3">Mockup F0.5 · código abierto, local primero</div><div class="t3" style="margin-top:6px">Hecho por Singularity.</div></div></div>`)
+     +grp(1,'Créditos','',`<div class="cred"><span>Iconos</span><span class="m">Lucide · ISC</span><span>Logos de proveedores</span><span class="m">LobeHub Icons · MIT</span><span>Tipografías</span><span class="m">Funnel Sans, Martian Mono · OFL</span><span>Mascotas</span><span class="m">la tripulación de Claudussy</span></div>`)};
+  const nav=$('#snav2');
+  nav.innerHTML=`<div class="me">${MZ('opus','idle')}<div><b style="font-weight:500">Ajustes</b><div class="t3" style="font-size:12px">del jefe y de todos</div></div></div><span class="ind"></span>`+SECS.map(([n,ic])=>`<button data-n="${n}">${I(ic,'s')}${n}</button>`).join('');
+  $('.me .masc',nav).onclick=e=>{const m=e.currentTarget;m.dataset.st='dizzy';ANIM.delete(m);setTimeout(()=>{m.dataset.st='idle';ANIM.delete(m)},1600)};
+  let tw=0;
+  const show=n=>{const b=$(`button[data-n="${n}"]`,nav);$$('button',nav).forEach(x=>x.classList.toggle('on',x===b));$('.ind',nav).style.transform=`translateY(${b.offsetTop}px)`;
+   $('#sbody2').innerHTML=`<div class="shd"><h2>${n}</h2></div><div class="say">${MZ('opus','idle','',1)}<p id="sayp"></p></div>`+B[n]();icons($('#sbody2'));
+   const my=++tw,txt=SAY[n],p=$('#sayp');let k=0;(function ty(){if(my!==tw||g!==GEN)return;p.textContent=txt.slice(0,k);if(k++<txt.length)setTimeout(ty,RM?0:16)})();
+   const S=$('#sbody2');
+   $$('.tgl',S).forEach(t=>t.onclick=()=>t.classList.toggle('on'));
+   $$('.seg',S).forEach(sg=>segWire(sg));
+   $$('.pick[data-pk]',S).forEach(b=>b.onclick=()=>$$(`.pick[data-pk="${b.dataset.pk}"]`,S).forEach(x=>x.classList.toggle('on',x===b)));
+   $$('.pick[data-th]',S).forEach(b=>b.onclick=()=>{$$('.pick[data-th]',S).forEach(x=>x.classList.toggle('on',x===b));setTheme(b.dataset.th,b)});
+   $$('.pick[data-mc]',S).forEach(b=>b.onclick=()=>{$$('.pick[data-mc]',S).forEach(x=>x.classList.toggle('on',x===b));document.body.classList.toggle('masc-color',b.dataset.mc==='1')});
+   const rt=$('#rtg',S);if(rt)rt.onclick=()=>{rt.classList.toggle('on');$('#rch',S).classList.toggle('off',!rt.classList.contains('on'))};
+   const rm=$('#rmt',S);if(rm)rm.onclick=()=>{rm.classList.toggle('on');$('#rmd',S).classList.toggle('off',rm.classList.contains('on'))};
+   const qr=$('#qr',S);if(qr){const gen=()=>{const seed=Math.random()*99;qr.innerHTML=Array.from({length:625},(_,i)=>{const x=i%25,y=i/25|0,f=(a,b)=>x>=a&&x<a+7&&y>=b&&y<b+7,fin=f(0,0)||f(18,0)||f(0,18);let on;if(fin){const cx=x<7?x:x-18,cy=y<7?y:y-18;on=cx===0||cx===6||cy===0||cy===6||(cx>=2&&cx<=4&&cy>=2&&cy<=4)}else on=rnd(i+seed)>.52;return `<i class="${on?'on':''}" style="animation-delay:${(x+y)*14}ms"></i>`}).join('')};gen();$('#qrr',S).onclick=gen}
+  };
+  $$('button',nav).forEach(b=>b.onclick=()=>show(b.dataset.n));requestAnimationFrame(()=>show('Apariencia'));
+  const kd=e=>{if(g!==GEN){removeEventListener('keydown',kd);removeEventListener('keyup',ku);return}const names=[e.ctrlKey&&'Ctrl',e.shiftKey&&'Shift',e.key.length===1?e.key.toUpperCase():e.key].filter(Boolean);$$('.cap2 kbd').forEach(k=>{if(names.includes(k.dataset.k))k.classList.add('dn')})};
+  const ku=()=>$$('.cap2 kbd.dn').forEach(k=>k.classList.remove('dn'));addEventListener('keydown',kd);addEventListener('keyup',ku);
  }};
 
 /* ---------- Pensamiento en vivo ---------- */
@@ -1403,7 +1649,7 @@ const LI=[
  ['Acciones','building-2','Ver la oficina','','oficina','Ctrl 2',{d:'Cambia a la vista Oficina con las salas en vivo.'}],
  ['Acciones','sun-moon','Cambiar tema','','__theme','',{d:'Oscuro, OLED y claro, con barrido circular.'}],
  ['Acciones','paperclip','Adjuntar archivos','','__drop','Ctrl U',{d:'Adjunta archivos al mensaje para el jefe.'}],
- ['Acciones','plug','Proveedores','','proveedores','',{d:'Claves, sesiones, modelos y límites.'}],
+ ['Acciones','plug','Modelos','','proveedores','',{d:'Todos los modelos y sus proveedores.'}],
  ['Acciones','settings','Ajustes','','ajustes','',{d:'Tema, mascotas, atajos y seguridad.'}]];
 const SCOPES=['','Chats','Empleados','Salas','Acciones'];let lsel=0,lvis=[],lsc=0;
 function lprev(r){const P=$('#lprev');if(!r){P.innerHTML='';return}const x=r[6];let h='';
@@ -1530,15 +1776,14 @@ Promise.all(['vendor/lucide-sprite.svg','vendor/logos-sprite.svg'].map(u=>fetch(
  <div class="phd"><div><h1>Empleados</h1><div class="lead">Los fijos tienen alma y memoria; los desechables nacen para una tarea y se van al entregarla.</div></div><button class="btn solid" id="hbtn"><span data-ic="plus"></span>Contratar</button></div>
  <div class="hire" id="hire"><div><div class="hirein" id="hirein"></div></div></div>
  <div class="sum stg"><div><span class="m">EN PLANTILLA</span><b>6</b></div><div><span class="m">TRABAJANDO</span><b>4</b></div><div><span class="m">TE ESPERAN</span><b>1</b></div><div><span class="m">TOKENS HOY</span><b>785 k</b></div><div><span class="m">COSTE HOY</span><b>1,90 €</b></div></div>
- <div class="org" id="org"></div>
- <div class="md2"><div><div class="fbar"><div class="seg" id="efil"><span class="th"></span><button class="on">Todos</button><button>Fijos</button><button>Desechables</button></div><label class="fin"><span data-ic="search"></span><input id="eq2" placeholder="Buscar"></label></div><div id="elist"></div></div><div class="det2" id="edet"></div></div></div></div></template>
+ <div class="md2"><div><div class="fbar"><div class="seg" id="efil"><span class="th"></span><button class="on">Todos</button><button>Fijos</button><button>Desechables</button></div><label class="fin"><span data-ic="search"></span><input id="eq2" placeholder="Buscar"></label></div><div id="elist"></div></div><div class="es" id="edet"></div></div></div></div></template>
 <template id="t-proveedores"><div class="page"><div class="wrap">
- <div class="phd"><div><h1>Proveedores</h1><div class="lead">Con API key o iniciando sesión con la CLI oficial. Las claves se guardan cifradas y nunca entran en las salas.</div></div><button class="btn solid"><span data-ic="plus"></span>Añadir proveedor</button></div>
- <div class="sum stg"><div><span class="m">CONECTADOS</span><b>4</b></div><div><span class="m">CON ERROR</span><b>1</b></div><div><span class="m">TOKENS ESTE MES</span><b>11,1 M</b></div><div><span class="m">COSTE ESTE MES</span><b>10,30 €</b></div></div>
- <div class="spend" id="spend"></div>
- <div class="md2"><div id="plist"></div><div class="det2" id="pdet"></div></div></div></div></template>
+ <div class="phd"><div><h1>Modelos</h1><div class="lead">Todos los modelos de tus proveedores en una lista. Desactiva los que no quieras ver en el selector.</div></div>
+  <div style="position:relative"><button class="btn solid" id="addp"><span data-ic="plus"></span>Añadir proveedor</button><div class="apop" id="apop"></div></div></div>
+ <div class="mtop"><div class="seg" id="mfil"><span class="th"></span><button class="on">Todos</button><button>En uso</button><button>Gratis y locales</button></div><label class="fin"><span data-ic="search"></span><input id="mq" placeholder="Buscar modelo o proveedor"></label><span class="m" id="mcount"></span>
+  <span class="pstack" id="pstk"><span class="ltile" title="Moonshot"><svg class="lgo"><use href="#l-kimi"/></svg></span><span class="ltile" title="MiniMax"><svg class="lgo"><use href="#l-minimax"/></svg></span><span class="ltile" title="NVIDIA NIM"><svg class="lgo"><use href="#l-nvidia"/></svg></span><span class="ltile" title="Ollama"><svg class="lgo"><use href="#l-qwen"/></svg></span><span class="ltile" title="Anthropic"><svg class="lgo"><use href="#l-claude"/></svg></span><span class="ltile err" title="Nous: sin saldo"><svg class="lgo"><use href="#l-nousresearch"/></svg></span></span></div>
+ <table class="mtbl" id="mtb"></table></div></div></template>
 <template id="t-ajustes"><div class="page"><div class="wrap">
- <h1>Ajustes</h1><div class="lead" style="margin-bottom:30px">Por defecto para todos los proyectos; cada proyecto puede sobrescribirlos en su company.toml.</div>
- <div class="set"><nav class="snav" id="snav"></nav><div id="sbody"></div></div></div></div></template>
+ <div class="set2"><nav class="snav2" id="snav2"></nav><div id="sbody2"></div></div></div></div></template>
 </body>
 </html>
