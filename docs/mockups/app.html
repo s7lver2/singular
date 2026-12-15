@@ -1163,6 +1163,82 @@ body:not(.masc-color) .masc svg{filter:grayscale(1) contrast(1.05)}
 .dsp{position:fixed;width:3px;height:3px;border-radius:50%;background:var(--text);pointer-events:none;z-index:300;animation:spk .6s var(--eo) forwards}
 .decode{font-variant-ligatures:none}
 .pane{position:relative}
+/* Barra del compositor con aire */
+.cbar2{gap:4px!important;min-width:0;margin-top:6px}
+.cbar2 .chip{padding:0 8px}
+.cbar2 .send,.cbar2 .vmic,.cbar2 .vcall2,.cbar2 .att{flex:none}
+.cbar2 .send{width:32px;height:32px;margin-left:4px}
+@container (max-width:780px){.cbar2 .prj span,.cbar2 .mdc span{display:none}}
+@container (max-width:640px){.cbar2 .mdl span:not(.masc),.cbar2 .ctxc span{display:none}}
+@container (max-width:520px){.cbar2 .efc span{display:none}}
+/* Pestañas persistentes y transiciones */
+.ptabs{position:relative}
+.ptabs .tind{position:absolute;top:6px;height:30px;left:0;border-radius:8px 8px 0 0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),0 1px 0 var(--surface);transition:transform .32s var(--eo),width .32s var(--eo),opacity .2s;pointer-events:none;z-index:0}
+.ptabs .tabsx{display:flex;gap:2px;position:relative;z-index:1;min-width:0}
+.ptab.on{background:none!important;box-shadow:none!important}
+.ptab{transition:color .2s,max-width .28s var(--eo),opacity .2s,padding .28s var(--eo)}
+.ptab.bye{max-width:0!important;opacity:0;padding:0!important}
+.ptab .nm,.ptab .ic{transition:transform .3s var(--eo)}
+.ptab.on .ic{transform:scale(1.08)}
+.pv{position:absolute;inset:0;overflow:auto;opacity:0;transform:translateX(calc(var(--dir,1)*14px));transition:opacity .26s ease,transform .36s var(--eo);pointer-events:none}
+.pv.on{opacity:1;transform:none;pointer-events:auto}
+.pv[hidden]{display:none}
+.pane{transition:box-shadow .3s}
+/* Contexto de todos los agentes */
+.ctx2{padding:18px 18px 24px;display:flex;flex-direction:column;gap:18px}
+.ctot{display:flex;justify-content:space-between;align-items:baseline}
+.ctot b{font-size:24px;font-weight:500;letter-spacing:-.015em}
+.cstk{display:flex;height:14px;border-radius:4px;overflow:hidden;gap:2px;margin-top:10px}
+.cstk i{height:100%;background:var(--text);transform-origin:left;animation:grow .9s var(--eo) both;cursor:pointer;transition:opacity .2s}
+.cstk i:hover{opacity:.7}
+.cleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--text-2)}
+.cleg span{display:inline-flex;gap:6px;align-items:center}
+.cleg i{width:9px;height:9px;border-radius:2px;background:var(--text)}
+.cag{border-radius:var(--r2);background:var(--base);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;animation:enter .4s var(--eo) both}
+.cag+.cag{margin-top:8px}
+.cag .hd3{display:grid;grid-template-columns:30px 1fr 110px 16px;gap:10px;align-items:center;width:100%;padding:10px 12px;text-align:left}
+.cag .hd3:hover{background:var(--hover)}
+.cag .hd3 .masc{width:30px;height:30px}
+.cag .hd3 b{font-weight:500}
+.cag .hd3 small{display:block;color:var(--text-3);font-size:11.5px}
+.cag .use{display:flex;flex-direction:column;gap:5px;font-family:var(--mono);font-size:10.5px;color:var(--text-2);text-align:right}
+.cag .ubar{position:relative;height:5px;border-radius:3px;background:var(--line-2)}
+.cag .ubar i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--text);transform-origin:left;animation:grow 1s var(--eo) both}
+.cag .ubar b2{position:absolute;left:90%;top:-3px;width:1.5px;height:11px;background:var(--text-3)}
+.cag.hot .ubar i{background:repeating-linear-gradient(45deg,var(--text) 0 2px,transparent 2px 4px)}
+.cag .chev{transition:transform .3s var(--eo);color:var(--text-3)}
+.cag.open .chev{transform:rotate(180deg)}
+.cag .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s var(--eo)}
+.cag.open .bd{grid-template-rows:1fr}
+.cag .bd>div{overflow:hidden}
+.cag .bdi{padding:4px 12px 12px 52px}
+.cag .itm{display:grid;grid-template-columns:1fr 90px 44px;gap:10px;align-items:center;padding:5px 0;font-size:12.5px;color:var(--text-2)}
+.cag .itm .bar{height:3px;border-radius:2px;background:var(--line-2);overflow:hidden}
+.cag .itm .bar i{display:block;height:100%;background:var(--text-2)}
+.cag .itm .m{text-align:right}
+.cag .tagh{font-family:var(--mono);font-size:9.5px;padding:1px 6px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--text-2);color:var(--text);margin-left:6px}
+.cag .acts{margin-top:8px}.cag .acts .btn{height:26px}
+.shared{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:var(--r2);box-shadow:inset 0 0 0 1px var(--line-2)}
+.shared .masc{width:20px;height:20px;margin-left:-6px;box-shadow:0 0 0 2px var(--base);border-radius:4px;background:var(--base)}
+/* Voz */
+.vpop{position:absolute;bottom:84px;left:50%;transform:translate(-50%,8px);width:380px;background:var(--raised);border-radius:var(--r3);box-shadow:var(--shadow),0 0 0 1px var(--line-2);padding:8px;opacity:0;pointer-events:none;transition:opacity .2s,transform .3s var(--eo);z-index:5}
+.vpop.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.vpop .g{display:block;padding:8px 10px 4px}
+.vrow{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:var(--r1);color:var(--text-2)}
+.vrow:hover,.vrow.on{background:var(--hover);color:var(--text)}
+.vrow .mi{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:var(--base);box-shadow:inset 0 0 0 1px var(--line)}
+.vrow.on .mi{background:var(--text);color:var(--inv);box-shadow:none}
+.vrow small{display:block;color:var(--text-3);font-size:11.5px}
+.vtag{font-family:var(--mono);font-size:9.5px;color:var(--text-3);box-shadow:inset 0 0 0 1px var(--line-2);border-radius:4px;padding:1px 5px;white-space:nowrap}
+.vsel{display:flex;gap:8px;align-items:center;padding:8px 10px 4px}
+.vsel select{flex:1;min-width:0;height:28px;border-radius:7px;background:var(--base);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2);padding:0 8px;font:inherit;font-size:12.5px;border:0}
+.vprov{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.vprov button{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:12px;border-radius:var(--r2);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow var(--t1),background var(--t1)}
+.vprov button:hover{background:var(--hover)}
+.vprov button.on{box-shadow:inset 0 0 0 1.5px var(--text)}
+.vprov button b{font-weight:500;display:flex;gap:8px;align-items:center;width:100%}
+.vprov button b .vtag{margin-left:auto}
+.vprov button small{color:var(--text-3);font-size:11.5px;line-height:1.35}
 /* Notas */
 .notes{position:fixed;right:16px;bottom:64px;width:290px;background:#0b0b0c;color:#d5d5d8;border-radius:10px;padding:12px 14px;font-size:12px;z-index:45;box-shadow:0 0 0 1px #2a2a2e,0 10px 30px #0008;transition:opacity var(--t2),transform var(--t2) var(--eo)}
 .notes h4{font-family:var(--mono);font-size:10px;font-weight:300;opacity:.5;margin-bottom:6px;letter-spacing:.06em}
@@ -1430,28 +1506,61 @@ function segSet(seg,i,quiet){const bs=$$('button',seg),b=bs[i];if(!b)return;seg.
 function segWire(seg,cb){$$('button',seg).forEach((b,i)=>b.addEventListener('click',()=>{segSet(seg,i);cb&&cb(i,b)}));requestAnimationFrame(()=>segSet(seg,Math.max(0,$$('button',seg).findIndex(b=>b.classList.contains('on')))))}
 
 /* Panel derecho con subrayado deslizante */
-function openTab(n){if(!OPEN.includes(n))OPEN.push(n);setPane(n,PG)}
-function setPane(p,g){PG=g;if(p&&!OPEN.includes(p))OPEN.push(p);ACT=p&&OPEN.includes(p)?p:OPEN[0]||null;p=ACT;
-  const pi=n=>PANES.find(x=>x[0]===n);
-  $('#ptabs').innerHTML=OPEN.map(n=>`<button class="ptab ${n===p?'on':''}" data-n="${n}">${I(pi(n)[1],'s')}<span class="nm">${n}</span><span class="cl" data-x="${n}" title="Cerrar">${I('x')}</span></button>`).join('')+`<button class="padd" title="Nueva pestaña" aria-label="Nueva pestaña">${I('plus','s')}</button><span class="sp"></span><button title="Sacar a ventana" style="padding:6px">${I('external-link','s')}</button>`;
-  $$('#ptabs .ptab').forEach(b=>b.onclick=e=>{const x=e.target.closest('.cl');if(x){const i=OPEN.indexOf(x.dataset.x);OPEN.splice(i,1);setPane(ACT===x.dataset.x?OPEN[Math.max(0,i-1)]:ACT,g);return}setPane(b.dataset.n,g)});
-  const add=$('#ptabs .padd');add.onclick=e=>{e.stopPropagation();const old=$('.tpick');if(old){old.remove();add.classList.remove('on');return}add.classList.add('on');
-    const m=document.createElement('div');m.className='tpick';m.style.left=Math.min(add.offsetLeft,$('#ptabs').clientWidth-310)+'px';
-    m.innerHTML='<span class="g m">NUEVA PESTAÑA</span>'+PANES.map(([n,ic,d])=>`<button data-n="${n}"><span class="mi">${I(ic,'s')}</span><span>${n}<small>${d}</small></span><span class="open2">${OPEN.includes(n)?'abierta':''}</span></button>`).join('');
-    $('.pane').appendChild(m);m.onclick=ev=>ev.stopPropagation();$$('button',m).forEach(b=>b.onclick=()=>{m.remove();openTab(b.dataset.n)});
-    setTimeout(()=>document.addEventListener('click',function cl(){m.remove();add.classList.remove('on');document.removeEventListener('click',cl)}),0)};
-  if(!p){$('#pbody').innerHTML=`<div class="pempty enter"><span>No hay pestañas abiertas</span><div class="grid4">${PANES.map(([n,ic])=>`<button data-n="${n}">${I(ic)}${n}</button>`).join('')}</div></div>`;$$('#pbody .grid4 button').forEach(b=>b.onclick=()=>openTab(b.dataset.n));return}
-  $('#pbody').innerHTML=`<div class="enter" style="position:absolute;inset:0;overflow:auto">${(PB[p]||(()=>''))()}</div>`;icons($('#pbody'));
-  if(p==='Tareas')$$('#pbody .tk .it').forEach(it=>it.onclick=()=>it.classList.toggle('done'));
-  if(p==='Log'){let k=7;(function more(){setTimeout(()=>{if(g!==GEN||!$('#logs'))return;$('#logs').insertAdjacentHTML('beforeend',logRow(LOGS[k%LOGS.length],0,1));k++;more()},2200)})()}
-  if(p==='Salas'){const lines=['$ npm run dev','  ready on :3000','$ curl -s :3000/api/pay','  {"ok":true,"steps":1}','$ _'];let i=0;(function t(){if(g!==GEN||!$('#term'))return;$('#term').innerHTML=lines.slice(0,i+1).join('<br>');i=(i+1)%lines.length;setTimeout(t,900)})()}
-  if(p==='Contexto'){const b=$('#cmp');if(b)b.onclick=()=>{b.innerHTML=LD.brl()+'Resumiendo…';b.disabled=true;setTimeout(()=>{if(!b.isConnected)return;b.innerHTML=I('check','s')+'Resumido: 182 k → 64 k';const fg=$('.ctxh .fg');if(fg){fg.style.transition='stroke-dashoffset 1s var(--eo)';fg.style.strokeDashoffset=(226*(1-64/256)).toFixed(0)}$('.ctxh b').textContent='64 k'},1800)}}
+function openTab(n){if(!OPEN.includes(n))OPEN.push(n);setPane(n,PG);$(`#ptabs .ptab[data-n="${n}"]`)?.animate([{transform:'translateY(-3px)'},{transform:'none'}],{duration:300,easing:'cubic-bezier(.22,1,.36,1)'})}
+let PBODY={};
+function paneInit(p,el,g){
+  if(p==='Tareas')$$('.tk .it',el).forEach(it=>it.onclick=()=>it.classList.toggle('done'));
+  if(p==='Log'){let k=7;(function more(){setTimeout(()=>{const lg=$('#logs',el);if(g!==GEN||!lg)return;lg.insertAdjacentHTML('beforeend',logRow(LOGS[k%LOGS.length],0,1));k++;more()},2200)})()}
+  if(p==='Salas'){const lines=['$ npm run dev','  ready on :3000','$ curl -s :3000/api/pay','  {"ok":true,"steps":1}','$ _'];let i=0;(function t(){const tm=$('#term',el);if(g!==GEN||!tm)return;tm.innerHTML=lines.slice(0,i+1).join('<br>');i=(i+1)%lines.length;setTimeout(t,900)})()}
+  if(p==='Contexto')ctxWire(el)}
+function setPane(p,g){
+  const pi=n=>PANES.find(x=>x[0]===n),T=$('#ptabs');
+  if(g!==PG||!$('.tabsx',T)){PG=g;PBODY={};$('#pbody').innerHTML='';
+    T.innerHTML=`<span class="tind"></span><span class="tabsx"></span><button class="padd" title="Nueva pestaña" aria-label="Nueva pestaña">${I('plus','s')}</button><span class="sp"></span><button title="Sacar a ventana" style="padding:6px">${I('external-link','s')}</button>`;
+    const add=$('.padd',T);add.onclick=e=>{e.stopPropagation();const old=$('.tpick');if(old){old.remove();add.classList.remove('on');return}add.classList.add('on');
+      const m=document.createElement('div');m.className='tpick';m.style.left=Math.min(add.offsetLeft,T.clientWidth-310)+'px';
+      m.innerHTML='<span class="g m">NUEVA PESTAÑA</span>'+PANES.map(([n,ic,d])=>`<button data-n="${n}"><span class="mi">${I(ic,'s')}</span><span>${n}<small>${d}</small></span><span class="open2">${OPEN.includes(n)?'abierta':''}</span></button>`).join('');
+      $('.pane').appendChild(m);m.onclick=ev=>ev.stopPropagation();$$('button',m).forEach(b=>b.onclick=()=>{m.remove();add.classList.remove('on');openTab(b.dataset.n)});
+      setTimeout(()=>document.addEventListener('click',function cl(){m.remove();add.classList.remove('on');document.removeEventListener('click',cl)}),0)};
+    new ResizeObserver(()=>moveInd()).observe(T)}
+  if(p&&!OPEN.includes(p))OPEN.push(p);const prev=ACT;ACT=p&&OPEN.includes(p)?p:OPEN[0]||null;p=ACT;
+  /* botones: añadir los nuevos, quitar los cerrados, sin rehacer los demás */
+  const X=$('.tabsx',T);
+  $$('.ptab',X).forEach(b=>{if(!OPEN.includes(b.dataset.n)&&!b.classList.contains('bye')){b.classList.add('bye');setTimeout(()=>{b.remove();moveInd()},300)}});
+  OPEN.forEach((n,i)=>{let b=$(`.ptab[data-n="${n}"]`,X);if(!b){b=document.createElement('button');b.className='ptab';b.dataset.n=n;b.innerHTML=`${I(pi(n)[1],'s')}<span class="nm">${n}</span><span class="cl" title="Cerrar">${I('x')}</span>`;X.appendChild(b);
+      b.onclick=e=>{if(e.target.closest('.cl')){const k=OPEN.indexOf(n);OPEN.splice(k,1);const el=PBODY[n];if(el){el.classList.remove('on');setTimeout(()=>el.remove(),300);delete PBODY[n]}setPane(ACT===n?OPEN[Math.max(0,k-1)]:ACT,PG);return}setPane(n,PG)}}});
+  $$('.ptab',X).forEach(b=>b.classList.toggle('on',b.dataset.n===p));
+  function moveInd(){const ind=$('.tind',T),b=$(`.ptab.on:not(.bye)`,X);if(!ind)return;if(!b){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft+X.offsetLeft}px)`}
+  requestAnimationFrame(moveInd);setTimeout(moveInd,320);
+  /* cuerpos: cada pestaña conserva su estado; transición cruzada según la dirección */
+  const B=$('#pbody');$('.pempty',B)?.remove();
+  if(!p){B.insertAdjacentHTML('beforeend',`<div class="pempty enter"><span>No hay pestañas abiertas</span><div class="grid4">${PANES.map(([n,ic])=>`<button data-n="${n}">${I(ic)}${n}</button>`).join('')}</div></div>`);$$('.grid4 button',B).forEach(b=>b.onclick=()=>openTab(b.dataset.n));return}
+  const dir=prev&&OPEN.indexOf(p)<OPEN.indexOf(prev)?-1:1;
+  Object.entries(PBODY).forEach(([n,el])=>{if(n!==p&&el.classList.contains('on')){el.style.setProperty('--dir',-dir);el.classList.remove('on');setTimeout(()=>{if(!el.classList.contains('on'))el.hidden=true},280)}});
+  let el=PBODY[p];if(!el){el=document.createElement('div');el.className='pv';el.innerHTML=(PB[p]||(()=>''))();B.appendChild(el);icons(el);PBODY[p]=el;paneInit(p,el,g)}
+  el.hidden=false;el.style.setProperty('--dir',dir);void el.offsetWidth;el.classList.add('on');
 }
-PB.Contexto=()=>`<div class="ctxp"><div class="ctxh"><svg class="big" viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36"/><circle class="fg" cx="42" cy="42" r="36" style="stroke-dashoffset:${(226*(1-CTX_NOW/256)).toFixed(0)}"/></svg>
-   <div><b>${CTX_NOW} k</b><div class="t3">de 256 k en ${MSEL.m}</div><div class="t3" style="font-size:12.5px;margin-top:4px">${Math.round(CTX_NOW/256*100)} % usado · se resume solo al 90 %</div></div></div>
-  <div><span class="m">QUÉ LO OCUPA</span><div class="citems" style="margin-top:6px">${[['message-square','Conversación (38 mensajes)',96],['file-text','docs/guia-estilo.md',22],['file-text','checkout/pay.ts',14],['image','captura-checkout.png',12],['package','Entregable de Ana',18],['eye','Revisión de Kai en móvil',8],['scroll-text','Alma del jefe',4],['terminal','Herramientas',8]].map(([ic,n,v],k)=>`<div style="animation-delay:${k*40}ms">${I(ic,'s')}<span>${n}</span><span class="bar"><i style="width:${v/96*100}%;animation-delay:${k*40}ms"></i></span><span class="m">${v} k</span></div>`).join('')}</div></div>
-  <div><span class="m">RESUMEN AUTOMÁTICO</span><div class="thr"><i style="width:${CTX_NOW/256*100}%"></i><b2 style="left:90%"></b2></div><div style="display:flex;justify-content:space-between;margin-top:6px" class="m"><span>ahora</span><span>90 %</span></div></div>
-  <button class="btn line" id="cmp" style="align-self:flex-start">${I('scroll-text','s')}Resumir ahora</button></div>`;
+const AGC=[['Jefe','opus','Kimi K3.1 Pro',182,256,[['Conversación contigo (38 mensajes)',96],['Archivos adjuntos',48],['Resultados de empleados',26],['Alma y herramientas',12]]],
+ ['Ana','mini','MiniMax M4',412,1000,[['checkout/ y sus tests',220],['Historial de la tarea',128],['Guía de estilo',22],['Alma y herramientas',42]]],
+ ['Kai','tensor','Nemotron 3.5 Super',226,256,[['Capturas del navegador',140],['DOM del checkout',54],['Guía de estilo',22],['Alma y herramientas',10]]],
+ ['tmp-3','tensor','Nemotron 3.5 Super',38,256,[['Salida de los tests',30],['Brief del jefe',8]]],
+ ['Leo','qwen','Qwen 4',6,128,[['Alma y herramientas',6]]]];
+PB.Contexto=()=>{const tot=AGC.reduce((a,x)=>a+x[3],0),OP=[1,.75,.55,.38,.22];
+ return `<div class="ctx2"><div><div class="ctot"><div><span class="m">CONTEXTO DEL EQUIPO</span><div><b>${tot} k</b> <span class="t3">en ${AGC.length} agentes</span></div></div><span class="m">≈ ${(tot*.0006).toFixed(2).replace('.',',')} € por vuelta completa</span></div>
+  <div class="cstk">${AGC.map(([n,,,u],k)=>`<i style="width:${u/tot*100}%;opacity:${OP[k]};animation-delay:${k*60}ms" title="${n}: ${u} k" data-a="${k}"></i>`).join('')}</div>
+  <div class="cleg">${AGC.map(([n,c,,u],k)=>`<span><i style="opacity:${OP[k]}"></i>${n} <span class="m">${u} k</span></span>`).join('')}</div></div>
+  <div>${AGC.map(([n,c,m,u,L,its],k)=>{const pc=Math.round(u/L*100),hot=pc>=85;return `<div class="cag ${k===0?'open':''} ${hot?'hot':''}" style="animation-delay:${k*50}ms" data-a="${k}">
+    <button class="hd3">${MZ(c,MST[n]||'idle')}<span><b>${n}</b>${hot?'<span class="tagh">se resumirá pronto</span>':''}<small>${m} · límite ${L>=1000?L/1000+' M':L+' k'}</small></span>
+      <span class="use"><span>${u} k · ${pc} %</span><span class="ubar"><i style="width:${pc}%;animation-delay:${k*60}ms"></i><b2></b2></span></span>${I('chevron-down','s')}</button>
+    <div class="bd"><div><div class="bdi">${its.map(([t,v])=>`<div class="itm"><span>${t}</span><span class="bar"><i style="width:${v/u*100}%"></i></span><span class="m">${v} k</span></div>`).join('')}
+      <div class="acts"><button class="btn line" data-cmp="${k}">${I('scroll-text','s')}Resumir</button>${n==='Jefe'?'':`<button class="btn">${I('trash-2','s')}Vaciar al terminar la tarea</button>`}</div></div></div></div></div>`}).join('')}</div>
+  <div class="shared"><span style="display:flex;padding-left:6px">${['mini','tensor','tensor'].map(c=>MZ(c,'idle','',1)).join('')}</span><div><b style="font-weight:500">La guía de estilo está cargada 3 veces (66 k)</b><div class="t3" style="font-size:12.5px;margin-top:2px">Ana, Kai y tmp-3 la leen por separado. Con caché compartida la pagarías una vez.</div><div class="acts"><button class="btn solid" style="height:26px">Usar caché compartida</button></div></div></div>
+ </div>`};
+function ctxWire(el){$$('.cag .hd3',el).forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+ $$('.cstk i',el).forEach(i=>i.onclick=()=>{const c=$(`.cag[data-a="${i.dataset.a}"]`,el);c.classList.add('open');c.scrollIntoView({block:'nearest',behavior:'smooth'});c.animate([{boxShadow:'inset 0 0 0 1.5px var(--text)'},{boxShadow:'inset 0 0 0 1px var(--line)'}],{duration:900})});
+ $$('[data-cmp]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();const k=+b.dataset.cmp,c=b.closest('.cag'),a=AGC[k];b.innerHTML=LD.brl()+'Resumiendo…';b.disabled=true;
+   setTimeout(()=>{if(!b.isConnected)return;const nu=Math.round(a[3]*.35),pc=Math.round(nu/a[4]*100);b.innerHTML=I('check','s')+`${a[3]} k → ${nu} k`;$('.use span',c).textContent=`${nu} k · ${pc} %`;const bi=$('.ubar i',c);bi.style.transition='width 1s var(--eo)';bi.style.width=pc+'%';c.classList.remove('hot');$('.tagh',c)?.remove()},1600)})}
+
 /* ---------- Compositor con texto que se escribe solo ---------- */
 function cbarHTML(k){return `<div class="files"></div><div class="cbar2" style="display:flex;align-items:center;gap:2px">
   <button class="chip att" aria-label="Adjuntar">${I('paperclip')}</button>
@@ -1537,11 +1646,11 @@ function modelPicker(box){
     if(cx!=null){tens.style.left=x+'px';tens.style.width=Math.max(0,cx-x)+'px';trk.classList.toggle('strain',cx-x>26)}
     $('#effs',em).innerHTML=`<b>${EFF[lv][1]}.</b>`;$('#effx',em).textContent=EFF[lv][2];em.classList.toggle('ult',lv===EN)}
   /* Resistencia: el valor avanza menos que el cursor cuanto más a la derecha */
-  const res=u=>EN*Math.pow(u,1.75);
+  let v0=0;const res=u=>{const lin=u*EN;if(lin<=v0||v0>=EN)return lin;return v0+(EN-v0)*Math.pow((lin-v0)/(EN-v0),1.6)};
   function burst(){const W=trk.clientWidth;for(let k=0;k<22;k++){const sp=document.createElement('i');sp.className='spark2';const a=Math.PI*(1+Math.random()),r=20+Math.random()*50;sp.style.left=W+'px';sp.style.bottom='18px';sp.style.setProperty('--dx',Math.cos(a)*r+'px');sp.style.setProperty('--dy',Math.sin(a)*r+'px');trk.appendChild(sp);setTimeout(()=>sp.remove(),720)}}
   function setV(v,snap,cx){if(snap){let lv=Math.round(v);if(lv===EN&&v<EN-.25&&moved)lv=EN-1;const was=MSEL.e;MSEL.e=lv;trk.classList.add('anim');trk.classList.remove('drag','strain');paint(lv);sync();if(lv===EN&&was!==EN){burst();ultFx()}}else{trk.classList.remove('anim');trk.classList.add('drag');paint(v,cx)}}
   let drag=false,x0=0;const ux=e=>{const r=trk.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};
-  trk.onpointerdown=e=>{drag=true;moved=false;x0=e.clientX;trk.setPointerCapture(e.pointerId)};
+  trk.onpointerdown=e=>{drag=true;moved=false;x0=e.clientX;const u=ux(e);v0=Math.abs(u*EN-MSEL.e)<.5?MSEL.e:u*EN;trk.setPointerCapture(e.pointerId)};
   trk.onpointermove=e=>{if(!drag)return;if(Math.abs(e.clientX-x0)>4)moved=true;if(moved){const u=ux(e);setV(res(u),0,u*trk.clientWidth)}};
   trk.onpointerup=e=>{drag=false;const u=ux(e);setV(moved?res(u):u*EN,true)};
   /* Ultracode: matriz de puntos que se enciende detrás */
@@ -1631,6 +1740,16 @@ function chatUX(box,g){
   vc.onclick=e=>{e.stopPropagation();voiceCall(box,g,vc)};
 }
 /* ---------- Modo voz: llamada con el jefe ---------- */
+/* Proveedores de voz. El mockup solo puede sonar con la voz del navegador; los demás se configuran con su clave. */
+const VPROV=[['browser','Navegador','La mejor voz neuronal que tenga tu sistema','gratis · local','monitor'],['kokoro','Kokoro','Modelo abierto de 82 M, suena natural y corre en tu equipo','local · abierto','hard-drive'],
+ ['piper','Piper','Muy rápido en CPU, voces en español','local · abierto','cpu'],['eleven','ElevenLabs','La voz más expresiva; clona voces','API key','key-round'],
+ ['cartesia','Cartesia Sonic','Latencia muy baja, pensado para llamadas','API key','zap'],['oai','OpenAI Realtime','Voz a voz: escucha y habla sin pasar por texto','API key','audio-lines'],
+ ['gemini','Gemini Live','Voz a voz con interrupciones naturales','API key','sparkles']];
+const VOICE={p:'browser',v:'',rate:1};
+function esVoices(){if(!window.speechSynthesis)return[];const sc=v=>(/natural|neural|online|premium|enhanced/i.test(v.name)?8:0)+(/google|microsoft/i.test(v.name)?2:0)+(v.lang==='es-ES'?1:0);return speechSynthesis.getVoices().filter(v=>v.lang.startsWith('es')).sort((a,b)=>sc(b)-sc(a))}
+function sayIt(txt){if(!window.speechSynthesis)return;const vs=esVoices(),v=vs.find(x=>x.name===VOICE.v)||vs[0];
+  /* frase a frase: la prosodia mejora y se puede cortar antes */
+  txt.split(/(?<=[.!?])\s+/).forEach(f=>{const u=new SpeechSynthesisUtterance(f);if(v){u.voice=v;u.lang=v.lang}else u.lang='es-ES';u.rate=VOICE.rate;u.pitch=1;try{speechSynthesis.speak(u)}catch(e){}})}
 const CALL=[['tú','¿Cómo va el checkout?'],['Jefe','Ana tiene el pago casi listo: le falta subir un timeout. Kai está esperando que elijas pasarela.'],['tú','Usa Stripe.'],['Jefe','Hecho. Se lo digo a Kai y en unos diez minutos tienes la interfaz revisada en móvil.'],['tú','Perfecto, avísame.'],['Jefe','Te aviso en cuanto llegue el entregable con su prueba.']];
 function voiceCall(box,g,btn){const zone=box.closest('.conv');if(!zone||$('.call',zone))return;
   const r=btn.getBoundingClientRect(),zr=zone.getBoundingClientRect();
@@ -1638,20 +1757,29 @@ function voiceCall(box,g,btn){const zone=box.closest('.conv');if(!zone||$('.call
   c.innerHTML=`<div class="ch"><div><b>Llamada con el jefe</b><div class="m"><span id="ctime">00:00</span> · ${MSEL.m}</div></div><span class="cstt" id="cst">${LD.pls()}<span>Conectando…</span></span></div>
    <div class="orbw"><canvas class="orb"></canvas>${MZ('opus','idle')}</div>
    <div class="cap3"><div class="who3" id="cwho"></div><p id="ccap"></p></div>
-   <div class="ctl"><button id="cmute" aria-label="Silenciar micrófono" title="Silenciar">${I('mic')}</button><button id="cspk" class="on" aria-label="Voz del jefe" title="Voz del jefe en voz alta">${I('audio-lines')}</button><button id="ctxt" aria-label="Pasar a texto" title="Pasar a texto">${I('message-square')}</button><button class="end" id="cend">${I('x')}Colgar</button></div>`;
+   <div class="ctl"><button id="cmute" aria-label="Silenciar micrófono" title="Silenciar">${I('mic')}</button><button id="cspk" class="on" aria-label="Voz del jefe" title="Voz del jefe en voz alta">${I('audio-lines')}</button><button id="cvoz" aria-label="Voz y proveedor" title="Voz y proveedor">${I('sliders-horizontal')}</button><button id="ctxt" aria-label="Pasar a texto" title="Pasar a texto">${I('message-square')}</button><button class="end" id="cend">${I('x')}Colgar</button></div>`;
   zone.appendChild(c);icons(c);
+  /* selector de voz y proveedor */
+  const vp=document.createElement('div');vp.className='vpop';c.appendChild(vp);
+  const fillVp=()=>{const vs=esVoices();vp.innerHTML=`<span class="g m">VOZ DEL JEFE</span>${VPROV.map(([k,n,d,t,ic])=>`<button class="vrow ${VOICE.p===k?'on':''}" data-k="${k}"><span class="mi">${I(ic,'s')}</span><span>${n}<small>${d}</small></span><span class="vtag">${t}</span></button>`).join('')}
+     ${VOICE.p==='browser'?`<div class="vsel"><select id="vsel">${vs.length?vs.map(v=>`<option ${v.name===VOICE.v?'selected':''}>${v.name}</option>`).join(''):'<option>No hay voces en español</option>'}</select><button class="btn line" id="vtry" style="height:28px">${I('play','s')}Probar</button></div>`:`<div class="vsel t3" style="font-size:12.5px">Añade su clave en Ajustes → Voz. Mientras tanto suena la voz del navegador.</div>`}`;
+    icons(vp);$$('.vrow',vp).forEach(b=>b.onclick=()=>{VOICE.p=b.dataset.k;fillVp()});
+    const sel=$('#vsel',vp);if(sel)sel.onchange=()=>{VOICE.v=sel.value};const tr=$('#vtry',vp);if(tr)tr.onclick=()=>{speechSynthesis.cancel();sayIt('Hola, soy el jefe. Así sueno.')}};
+  fillVp();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{if(vp.classList.contains('on'))fillVp()};
+  $('#cvoz',c).onclick=e=>{e.stopPropagation();fillVp();vp.classList.toggle('on');e.currentTarget.classList.toggle('on',vp.classList.contains('on'))};vp.onclick=e=>e.stopPropagation();
+  c.addEventListener('click',()=>{vp.classList.remove('on');$('#cvoz',c).classList.remove('on')});
   let st='conn',lvl=0,mic=null,muted=false,speak=true,t0=performance.now(),k=0;
   navigator.mediaDevices?.getUserMedia({audio:true}).then(s2=>{const ac=new AudioContext(),an=ac.createAnalyser();an.fftSize=256;ac.createMediaStreamSource(s2).connect(an);mic={s2,ac,an,w:new Uint8Array(256)}}).catch(()=>{});
   const micLvl=()=>{if(!mic||muted)return null;mic.an.getByteTimeDomainData(mic.w);let q=0;for(const v of mic.w){const d=(v-128)/128;q+=d*d}return Math.min(1,Math.sqrt(q/256)*6)};
   const setSt=(s3,txt,ld)=>{st=s3;$('#cst',c).innerHTML=LD[ld]()+`<span>${txt}</span>`};
-  const end=()=>{if(c.classList.contains('out'))return;speechSynthesis?.cancel();mic&&(mic.s2.getTracks().forEach(t=>t.stop()),mic.ac.close());c.classList.add('out');setTimeout(()=>c.remove(),340);removeEventListener('keydown',esc)};
+  const end=()=>{if(c.classList.contains('out'))return;window.speechSynthesis?.cancel();mic&&(mic.s2.getTracks().forEach(t=>t.stop()),mic.ac.close());c.classList.add('out');setTimeout(()=>c.remove(),340);removeEventListener('keydown',esc)};
   const esc=e=>{if(e.key==='Escape')end()};addEventListener('keydown',esc);
   $('#cend',c).onclick=end;$('#ctxt',c).onclick=()=>{end();$('textarea',box).focus()};
-  $('#cmute',c).onclick=e=>{muted=!muted;e.currentTarget.classList.toggle('on',muted);e.currentTarget.innerHTML=I(muted?'mic-off':'mic')};
-  $('#cspk',c).onclick=e=>{speak=!speak;e.currentTarget.classList.toggle('on',speak);if(!speak)speechSynthesis?.cancel()};
+  $('#cmute',c).onclick=e=>{e.stopPropagation();muted=!muted;e.currentTarget.classList.toggle('on',muted);e.currentTarget.innerHTML=I(muted?'mic-off':'mic')};
+  $('#cspk',c).onclick=e=>{e.stopPropagation();speak=!speak;e.currentTarget.classList.toggle('on',speak);if(!speak)speechSynthesis?.cancel()};
   /* guion de la demo */
   const cap=(who,txt,cb)=>{$('#cwho',c).textContent=who==='tú'?'TÚ':'JEFE';const p=$('#ccap',c);p.className=who==='tú'?'you3':'';let i=0;
-    if(who==='Jefe'&&speak&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(txt);u.lang='es-ES';u.rate=1.05;try{speechSynthesis.speak(u)}catch(e){}}
+    if(who==='Jefe'&&speak&&VOICE.p==='browser')sayIt(txt);
     (function ty(){if(!c.isConnected||g!==GEN)return;i=Math.min(txt.length,i+(who==='tú'?2:1));p.textContent=txt.slice(0,i);if(i<txt.length)setTimeout(ty,who==='tú'?55:42);else setTimeout(cb,who==='tú'?500:1100)})()};
   function next(){if(!c.isConnected||g!==GEN)return;const [who,txt]=CALL[k++%CALL.length];
     if(who==='tú'){setSt('listen','Escuchando',muted?'dots3':'eq');cap(who,txt,()=>{setSt('think','Pensando','mat');setTimeout(next,900)})}
@@ -1877,8 +2005,8 @@ const PAGES={
         $('#mtb tr.new')?.scrollIntoView({block:'nearest',behavior:'smooth'})},1900)}});
  },
  ajustes(g){
-  const SECS=[['General','sliders-horizontal'],['Apariencia','palette'],['Seguridad','shield'],['Atajos','keyboard'],['Móvil','smartphone'],['Acerca de','info']];
-  const SAY={General:'Yo reparto el trabajo; aquí decides cuánto me dejas hacer sin preguntarte.',Apariencia:'El OLED apaga los píxeles negros: tu batería lo agradece de noche.',Seguridad:'Nadie entra en las salas sin pasar por aquí. Ni yo.',Atajos:'Pulsa cualquier combinación: la tecla se hunde si la reconozco.',Móvil:'Desde el móvil puedes aprobar entregas en el autobús.','Acerca de':'Todo corre en tu equipo. Lo único que sale son las llamadas a los modelos.'};
+  const SECS=[['General','sliders-horizontal'],['Apariencia','palette'],['Voz','audio-lines'],['Seguridad','shield'],['Atajos','keyboard'],['Móvil','smartphone'],['Acerca de','info']];
+  const SAY={General:'Yo reparto el trabajo; aquí decides cuánto me dejas hacer sin preguntarte.',Apariencia:'El OLED apaga los píxeles negros: tu batería lo agradece de noche.',Seguridad:'Nadie entra en las salas sin pasar por aquí. Ni yo.',Atajos:'Pulsa cualquier combinación: la tecla se hunde si la reconozco.',Móvil:'Desde el móvil puedes aprobar entregas en el autobús.',Voz:'Llámame cuando quieras. Con una voz buena, mejor: la del navegador es la de emergencia.','Acerca de':'Todo corre en tu equipo. Lo único que sale son las llamadas a los modelos.'};
   const tg=(n,d,on)=>`<div class="swrow"><div>${n}${d?`<div class="t3">${d}</div>`:''}</div><button class="tgl ${on?'on':''}" aria-label="${n}"></button></div>`;
   const grp=(i,l,h,body)=>`<div class="sgrp" style="--i:${i}"><div class="lab2"><b>${l}</b>${h?`<span class="t3">${h}</span>`:''}</div>${body}</div>`;
   const mc=document.body.classList.contains('masc-color'),th=document.documentElement.dataset.theme||'';
@@ -1893,6 +2021,9 @@ const PAGES={
    Seguridad:()=>grp(0,'Estado','',`<div class="shield"><span class="big3">${I('shield-check')}</span><div><b style="font-weight:500;font-size:16px">Todo en orden</b><div class="t3">Última comprobación hace 2 min</div></div></div><div class="chk">${['Secretos cifrados con ML-KEM híbrido y el llavero del sistema','Cada sala es un contenedor aislado','Detector de inyecciones activo','Las claves nunca entran en las salas'].map((x,k)=>`<div style="animation-delay:${k*90}ms">${LD.done()}<span>${x}</span></div>`).join('')}</div>`)
      +grp(1,'Protecciones','',tg('Detectar inyecciones','Avisa si una web o un archivo intenta dar órdenes.',1)+tg('Grabar las salas','Guarda la pantalla de cada sala para revisarla después.',0)+tg('Pedir permiso para red total','Aunque el modo de trabajo sea Auto.',1)),
    Atajos:()=>grp(0,'Teclado','',`<div class="keys">${[['Ir a…',['Ctrl','K']],['Raíl / barra',['Ctrl','B']],['Pensamiento en vivo',['Ctrl','J']],['Chat',['Ctrl','1']],['Oficina',['Ctrl','2']],['Cambiar modo de trabajo',['Shift','Tab']],['Adjuntar archivos',['Ctrl','U']]].map(([n,ks])=>`<span>${n}</span><span class="cap2">${ks.map(k=>`<kbd data-k="${k}">${k}</kbd>`).join('')}</span>`).join('')}</div>`),
+   Voz:()=>grp(0,'Voz del jefe','Lo que oyes en la llamada.',`<div class="vprov">${VPROV.map(([k,n,d,t,ic],i)=>`<button class="${VOICE.p===k?'on':''}" data-vp="${k}"><b>${I(ic,'s')}${n}<span class="vtag">${t}</span></b><small>${d}</small></button>`).join('')}</div>`)
+     +grp(1,'Reconocimiento de voz','Lo que entiende cuando hablas.',`<div class="vprov">${[['Whisper local','whisper.cpp en tu equipo; nada sale de él','local · abierto','hard-drive',1],['Deepgram','Streaming con muy poca latencia','API key','key-round',0],['AssemblyAI','Muy preciso con nombres propios','API key','key-round',0],['Voz a voz','Lo hace el proveedor de voz a voz si eliges uno','automático','audio-lines',0]].map(([n,d,t,ic,on])=>`<button class="${on?'on':''}" data-st="1"><b>${I(ic,'s')}${n}<span class="vtag">${t}</span></b><small>${d}</small></button>`).join('')}</div>`)
+     +grp(2,'Llamada','',tg('Interrumpir al jefe hablando','Si hablas mientras habla, se calla y te escucha.',1)+tg('Subtítulos','',1)+`<div class="swrow"><div>Velocidad de la voz</div><div class="seg" id="vrate"><span class="th"></span><button>0,9×</button><button class="on">1×</button><button>1,15×</button></div></div>`),
    'Móvil':()=>grp(0,'Emparejar teléfono','',`<div style="display:flex;gap:24px;align-items:center"><div class="qr" id="qr"></div><div style="max-width:280px"><b style="font-weight:500">Escanea con la app de Singular</b><div class="t3" style="margin-top:4px">El código caduca en 5 minutos. La conexión va cifrada de punta a punta; tu equipo sigue siendo el servidor.</div><button class="btn line" style="margin-top:12px" id="qrr">${I('rotate-cw','s')}Generar otro</button></div></div>`),
    'Acerca de':()=>grp(0,'Singular','',`<div class="about"><svg class="lg2" viewBox="0 0 116.48 116.48" fill="currentColor">${[[34.93,6.24,46.63,16],[18.93,22.24,16,24],[46.24,46.24,24,24],[81.56,70.24,16,24],[34.93,94.24,46.63,16]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>`).join('')}</svg><div><b style="font-weight:500;font-size:18px">Singular 0.1</b><div class="t3">Mockup F0.5 · código abierto, local primero</div><div class="t3" style="margin-top:6px">Hecho por Singularity.</div></div></div>`)
      +grp(1,'Créditos','',`<div class="cred"><span>Iconos</span><span class="m">Lucide · ISC</span><span>Logos de proveedores</span><span class="m">LobeHub Icons · MIT</span><span>Tipografías</span><span class="m">Funnel Sans, Martian Mono · OFL</span><span>Mascotas</span><span class="m">la tripulación de Claudussy</span></div>`)};
@@ -1909,6 +2040,8 @@ const PAGES={
    $$('.pick[data-pk]',S).forEach(b=>b.onclick=()=>$$(`.pick[data-pk="${b.dataset.pk}"]`,S).forEach(x=>x.classList.toggle('on',x===b)));
    $$('.pick[data-th]',S).forEach(b=>b.onclick=()=>{$$('.pick[data-th]',S).forEach(x=>x.classList.toggle('on',x===b));setTheme(b.dataset.th,b)});
    $$('.pick[data-mc]',S).forEach(b=>b.onclick=()=>{$$('.pick[data-mc]',S).forEach(x=>x.classList.toggle('on',x===b));document.body.classList.toggle('masc-color',b.dataset.mc==='1')});
+   $$('[data-vp]',S).forEach(b=>b.onclick=()=>{VOICE.p=b.dataset.vp;$$('[data-vp]',S).forEach(x=>x.classList.toggle('on',x===b))});$$('[data-st]',S).forEach(b=>b.onclick=()=>$$('[data-st]',S).forEach(x=>x.classList.toggle('on',x===b)));
+   const vr=$('#vrate',S);if(vr)$$('button',vr).forEach((b,i)=>b.addEventListener('click',()=>VOICE.rate=[.9,1,1.15][i]));
    const rt=$('#rtg',S);if(rt)rt.onclick=()=>{rt.classList.toggle('on');$('#rch',S).classList.toggle('off',!rt.classList.contains('on'))};
    const rm=$('#rmt',S);if(rm)rm.onclick=()=>{rm.classList.toggle('on');$('#rmd',S).classList.toggle('off',rm.classList.contains('on'))};
    const qr=$('#qr',S);if(qr){const gen=()=>{const seed=Math.random()*99;qr.innerHTML=Array.from({length:625},(_,i)=>{const x=i%25,y=i/25|0,f=(a,b)=>x>=a&&x<a+7&&y>=b&&y<b+7,fin=f(0,0)||f(18,0)||f(0,18);let on;if(fin){const cx=x<7?x:x-18,cy=y<7?y:y-18;on=cx===0||cx===6||cy===0||cy===6||(cx>=2&&cx<=4&&cy>=2&&cy<=4)}else on=rnd(i+seed)>.52;return `<i class="${on?'on':''}" style="animation-delay:${(x+y)*14}ms"></i>`}).join('')};gen();$('#qrr',S).onclick=gen}
