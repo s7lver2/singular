@@ -22,7 +22,7 @@ Estado: **F0.1 cerrada** (2026-12-15). Referencias visuales en `docs/REF.md` + `
   efecto de dictado (`648`), arte `selah.jpg`, https://dotmatrix.zzzzshawn.cloud/.
 
 ## Color (decidido 2026-12-15)
-- **Negro y blanco** (en ese orden): el tema **oscuro es el principal**. Sin color de acento, tampoco para estados.
+- **Negro y blanco** (en ese orden). Temas: **oscuro** (principal, negro no tan negro, p. ej. `#181818`), **OLED** (negro puro) y claro. Sin color de acento, tampoco para estados.
 - Tema claro opcional con **blanco roto** (p. ej. `#f2f1ee`), nunca `#fff` puro de fondo: en grandes superficies se ve demasiado puro.
 - Los estados (éxito, error, aviso, activo) se expresan con **forma, patrón y movimiento**: relleno invertido,
   trama/dither, tachado, contorno discontinuo, parpadeo de celda, icono/glifo y texto explícito (`PASSED` / `FAILED`).
@@ -35,4 +35,4 @@ Estado: **F0.1 cerrada** (2026-12-15). Referencias visuales en `docs/REF.md` + `
 - Los empleados vóxel como "cara" del producto: por decidir.
 
 ## Por definir (fase 0.3–0.4)
-- Logo / wordmark (construido como en 62.mp4), tipografía, escala de grises, movimiento.
+- Logo / wordmark (construido como en 62.mp4), tipografía (candidatas en el esqueleto: A Geist + Geist Mono, B Funnel Sans + Martian Mono, C Instrument Sans + JetBrains Mono), escala de grises, movimiento.
