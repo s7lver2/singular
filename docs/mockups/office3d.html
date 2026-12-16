@@ -518,7 +518,8 @@ const sweat=(c,n)=>burst(c.p[0],c.p[1]+5.2,c.p[2],n,[SWEAT],{sp:3.5,up:6,life:.9
 /* ================= cámara mixta ================= */
 let W=1,H=1,SCALE=1,MAXS=1;const cam={tx:56,ty:2,tz:42,yaw:.72,pitch:.72,fov:.22,fit:100};
 let VIEW=1;const VPITCH={1:.72,2:1.22,3:.86};
-const HOME=()=>({tx:64,ty:2,tz:47,yaw:cam.yaw,pitch:VPITCH[VIEW],fov:.22,fit:Math.max(104,182/(W/H))});
+function sceneBox(extra){let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(const q of extra?[...FOOT,extra]:FOOT){x0=Math.min(x0,q[0]);z0=Math.min(z0,q[1]);x1=Math.max(x1,q[2]);z1=Math.max(z1,q[3])}return[x0,z0,x1,z1]}
+const HOME=extra=>{const[x0,z0,x1,z1]=sceneBox(extra),S=Math.max(x1-x0,z1-z0,100);return{tx:(x0+x1)/2,ty:2,tz:(z0+z1)/2,yaw:cam.yaw,pitch:VPITCH[VIEW],fov:.22,fit:Math.max(S*.81,S*1.42/(W/H))}};
 let tw=null,focus=null,camDirty=1;
 const VKS={1:.5,2:.58,3:.5};
 function vset(){if(VIEW===2)return{cut:3.3,minV:.9,sat:.4};if(VIEW===3&&!focus)return{cut:1.05,minV:0,sat:.15};if(VIEW===3)return{cut:999,minV:0,sat:.55};return{cut:999,minV:.9,sat:.5}}
@@ -637,7 +638,7 @@ function startBuild(type,fail){const info=BLD.host,r=bRect(),[x0,z0,x1,z1]=r,cx=
   else{const host=info.room,opts=[['n',[cx,z0-2.5]],['s',[cx,z1+2.5]],['w',[x0-2.5,cz]],['e',[x1+2.5,cz]]].filter(([,q])=>inF(q[0],q[1])&&roomOf(q[0],q[1])===host&&!G[I3(Math.floor(q[0]),1,Math.floor(q[1]))]);
     if(!opts.length){toast('No encuentro hueco para la puerta');BLD.a=null;return}
     opts.sort((a,b)=>Math.hypot(a[1][0]-host.D[0],a[1][1]-host.D[1])-Math.hypot(b[1][0]-host.D[0],b[1][1]-host.D[1]));side=opts[0][0];stage=opts[0][1];door=(side==='n'||side==='s'?cx:cz)-2}
-  buildMode(0);const A={r,type,info,side,door,stage,t0:T,phase:'go',fail:!!fail,failAt:.45+Math.random()*.35,prog:0,crew:[],nh:0,id:++NB};BLD.anim=A;
+  buildMode(0);focus=null;$('#bhome').classList.add('on');tween(HOME(r),1300);const A={r,type,info,side,door,stage,t0:T,phase:'go',fail:!!fail,failAt:.45+Math.random()*.35,prog:0,crew:[],nh:0,id:++NB};BLD.anim=A;
   chip(A,'el equipo de obras viene de camino');log(`Empiezan las obras: ${type.n}${info.out?' (fuera del edificio)':''}`);say(JEFE,'¡Obras! Que venga el equipo',2);JEFE.A.trigger('point',NOW);
   EXT.open=1;after(3.4,()=>EXT.open=0);
   ['mini','tensor','qwen','sol'].forEach((b,k)=>after(k*.5,()=>{if(BLD.anim!==A)return;const o=mk({id:`ob${A.id}_${k}`,n:k?'Obrero':'Capataz',ch:CREW.variant(CREW.chars[b],{hat:'hard'}),role:'Equipo de obras',model:'construye el contenedor',task:'Obra: '+type.n,deco:1,outfit:'vest',noname:k>0,dmsg:'¡Estoy de obra, no me toques!',speed:14,state:'work'});
@@ -661,7 +662,7 @@ function buildTick(dt){const A=BLD.anim;if(!A)return;const cr=A.crew.filter(o=>!
     if(A.fail&&A.prog>=A.failAt)failBuild(A);else if(A.prog>=1)finishBuild(A)}
   else if(!cr.length){if(A.phase==='fail'&&A.snap){G.set(A.snap.G);FOOT.length=A.snap.foot;PROPS.length=0;PROPS.push(...A.snap.props);GLASS.length=0;GLASS.push(...A.snap.glass);LAMPS.length=A.snap.lamps;rebuildStatic();buildNav()}
     const el=A.el;setTimeout(()=>el&&el.remove(),2600);BLD.anim=null}}
-function finishBuild(A){A.phase='ok';const r=makeRoom(A);rebuildStatic();buildNav();chip(A,'contenedor listo','ok');
+function finishBuild(A){A.phase='ok';A.tdone=T;const r=makeRoom(A);rebuildStatic();buildNav();chip(A,'contenedor listo','ok');
   burst(r.cx,3,r.cz,40,[...CONF,SPARK],{sp:9,up:9,life:1.5,sz:.42,em:.5});RINGS.push({x:r.cx,z:r.cz,t0:T,c:HL(A.type.c),r:14});JEFE.A.trigger('happy',NOW);log(`Nueva sala: ${r.n}`);toast(`${r.n} lista: arrastra a alguien dentro`);
   A.crew.forEach((o,k)=>{o.tok++;o.path=[];o.then=null;o.mode='stand';later(o,k*.15,()=>{o.A.trigger('happy',NOW);o.jump=.45;if(!k)say(o,'¡obra terminada!',1.6)});leaveSite(o,k+5)})}
 function failBuild(A){A.phase='fail';A.tf=T;chip(A,'falló el contenedor: error al construir la imagen','bad');log(`Falló la obra de ${A.type.n}: el contenedor no arranca`);toast('La obra ha fallado: el contenedor no se pudo construir');
@@ -738,6 +739,17 @@ function step(dt){T+=dt;buildTick(dt);
 
 /* ================= dibujo de lo dinámico ================= */
 const VEST=HL('#ff7a1a'),REFL=HL('#e8eef2'),REPV=HL('#6b4428'),REPS=HL('#f2c14e'),SPARK=HL('#ffd36b'),RINGS=[];
+const SCAF=HL('#e8a73a'),SCAFD=HL('#a8742c'),PLANK=HL('#8a6a48');
+function scaffold(x0,z0,x1,z1,H,al,fall){if(H<.3)return;const o=1.3,X0=x0-o,X1=x1+o,Z0=z0-o,Z1=z1+o,bx=Math.max(1,Math.round((X1-X0)/4.5)),bz=Math.max(1,Math.round((Z1-Z0)/4.5)),sx=(X1-X0)/bx,sz=(Z1-Z0)/bz;
+  const tl=i=>fall?Math.sin(i*2.3)*fall*1.1:0,dy=fall?-fall*H*.35:0;let n=0;
+  for(let i=0;i<=bx;i++)for(const z of[Z0,Z1])inst(X0+i*sx,1+H/2+dy,z,.3,H,.3,SCAF,al,0,tl(n++),0);
+  for(let i=1;i<bz;i++)for(const x of[X0,X1])inst(x,1+H/2+dy,Z0+i*sz,.3,H,.3,SCAF,al,0,tl(n++),0);
+  for(let y=3.2;y<H+.6;y+=3){const yy=Math.min(y,H)+dy;
+    for(const z of[Z0,Z1]){inst((X0+X1)/2,yy,z,X1-X0,.2,.2,SCAF,al,0,tl(n++),0);inst((X0+X1)/2,yy-.25,(z+(z===Z0?z0:z1))/2,X1-X0-.4,.16,o-.2,PLANK,al,0,tl(n++),0)}
+    for(const x of[X0,X1]){inst(x,yy,(Z0+Z1)/2,.2,.2,Z1-Z0,SCAF,al,0,tl(n++),0);inst((x+(x===X0?x0:x1))/2,yy-.25,(Z0+Z1)/2,o-.2,.16,Z1-Z0-.4,PLANK,al,0,tl(n++),0)}
+    if(y-3<H-.5){const a=Math.atan2(3,sx),L=Math.hypot(3,sx),b=Math.atan2(3,sz),Lz=Math.hypot(3,sz);
+      for(let i=0;i<bx;i++)for(const z of[Z0,Z1])inst(X0+(i+.5)*sx,yy-1.5,z,L,.14,.14,SCAFD,al,0,tl(n++),0,(i%2?a:-a));
+      for(let i=0;i<bz;i++)for(const x of[X0,X1])inst(x,yy-1.5,Z0+(i+.5)*sz,Lz,.14,.14,SCAFD,al,Math.PI/2,tl(n++),0,(i%2?b:-b))}}}
 const BUILDC=HL('#fae685'),OKC=HL('#5fd38d'),BADC=HL('#ef6b6b'),P_FRAME=HL('#4b453d'),STAR=okl(.9,.15,95),SWEAT=okl(.85,.08,230),DUST=okl(.78,.005,260),COFFEE=okl(.35,.05,55),RED=okl(.66,.2,25),GREEN=okl(.82,.18,145),DOOR=HL('#3b352f'),LIFT_ON=okl(.88,.14,80),CONF=[A_.prog.lin,A_.jefe.lin,A_.nav.lin,A_.ofi.lin,A_.lab.lin,okl(.97,.003,80)];
 const SL=['#5c94ff','#f387c7','#b8f163','#f2eee7'].map(HL),SCR_ON=HL('#121826'),SCR_DIM=HL('#0c0a09'),SCR_LINE=SL[0],SCR_BAR=HL('#2b3550'),FLAG=okl(.97,.003,80),POLE=okl(.55,.004,260),STEAM=okl(.97,.003,80),HAND=okl(.25,.01,260),ROBO=okl(.86,.11,90),ROBOD=okl(.4,.004,260);
 const TMP=[0,0,0];
@@ -786,13 +798,12 @@ function frame(t){NI=0;if(VIEW===3&&!focus){drawBlocks(t);return}if(VIEW===2)dra
   {const d=new Date(),hr=(d.getHours()%12+d.getMinutes()/60)/12*Math.PI*2,mn=d.getMinutes()/60*Math.PI*2;for(const[a,l,w]of[[hr,.75,.16],[mn,1.05,.11]])inst(1.32,9.2+Math.cos(a)*l/2,30-Math.sin(a)*l/2,.06,l,w,HAND,1,0,-a,0)}
   if(BLD.on){const pu=.07+.04*Math.sin(t*3);for(const r of ROOMS)if(r.build)for(const q of r.R)inst((q[0]+q[2])/2,1.03,(q[1]+q[3])/2,q[2]-q[0]-2,.02,q[3]-q[1]-2,BUILDC,pu,0,0,1);
     if(BLD.a&&!BLD.anim){const[x0,z0,x1,z1]=bRect(),c=BLD.host?OKC:BADC,w=x1-x0,d=z1-z0;inst(x0+w/2,1.06,z0+d/2,w,.03,d,c,.18,0,0,1);for(const[x,z,a,b]of[[x0+w/2,z0,w,.25],[x0+w/2,z1,w,.25],[x0,z0+d/2,.25,d],[x1,z0+d/2,.25,d]])inst(x,1.15,z,a,.2,b,c,1,0,0,1)}}
-  if(BLD.anim){const A=BLD.anim,[x0,z0,x1,z1]=A.r,w=x1-x0,d=z1-z0,c=HL(A.type.c);
+  if(BLD.anim){const A=BLD.anim,[x0,z0,x1,z1]=A.r,w=x1-x0,d=z1-z0,c=HL(A.type.c),HS=9.2;
     if(A.phase==='go'||A.phase==='open')inst(x0+w/2,1.06,z0+d/2,w,.03,d,c,.1+.06*Math.sin(t*4),0,0,1);
-    else if(A.phase!=='ok'){let h=.3+6.8*(1-Math.pow(1-A.prog,3)),al=.3;if(A.phase==='fail'){const k=Math.min(1,(T-A.tf)/.6);h*=1-k;al*=1-k*.7}
-      if(h>.05){inst(x0+w/2,1.05,z0+d/2,w,.03,d,c,.2,0,0,1);for(const[x,z,a,b]of[[x0+w/2,z0+.5,w,.4],[x0+w/2,z1-.5,w,.4],[x0+.5,z0+d/2,.4,d],[x1-.5,z0+d/2,.4,d]])inst(x,1+h/2,z,a,h,b,c,al,0,0,.5);
-        const ph=Math.min(h+1.2,8.5);for(let x=x0+.5;x<=x1-.4;x+=Math.max(3,(w-1)/Math.round((w-1)/5)))for(const z of[z0+.5,z1-.5])inst(x,1+ph/2,z,.3,ph,.3,P_FRAME,1,0,0,0);
-        for(let z=z0+.5;z<=z1-.4;z+=Math.max(3,(d-1)/Math.round((d-1)/5)))for(const x of[x0+.5,x1-.5])inst(x,1+ph/2,z,.3,ph,.3,P_FRAME,1,0,0,0);
-        for(const y of[3.5,6.5])if(y<ph){inst(x0+w/2,y,z0+.2,w,.18,.5,P_FRAME,1,0,0,0);inst(x0+w/2,y,z1-.2,w,.18,.5,P_FRAME,1,0,0,0);inst(x0+.2,y,z0+d/2,.5,.18,d,P_FRAME,1,0,0,0);inst(x1-.2,y,z0+d/2,.5,.18,d,P_FRAME,1,0,0,0)}}}}
+    else if(A.phase==='ok'){scaffold(x0,z0,x1,z1,HS*(1-Math.min(1,(T-A.tdone-1.2)/1.8)),1,0)}
+    else{let h=.3+6.8*(1-Math.pow(1-A.prog,3)),al=.3,fk=0;if(A.phase==='fail'){fk=Math.min(1,(T-A.tf)/.7);h*=1-fk;al*=1-fk*.7}
+      const hs=A.phase==='fail'?HS*(1-fk*.85):1+(HS-1)*Math.min(1,(T-A.tp)/2.2);scaffold(x0,z0,x1,z1,hs,A.phase==='fail'?1-fk*.6:1,fk);
+      if(h>.05){inst(x0+w/2,1.05,z0+d/2,w,.03,d,c,.2,0,0,1);for(const[x,z,a,b]of[[x0+w/2,z0+.5,w,.4],[x0+w/2,z1-.5,w,.4],[x0+.5,z0+d/2,.4,d],[x1-.5,z0+d/2,.4,d]])inst(x,1+h/2,z,a,h,b,c,al,0,0,.5)}}}
   // taza en la cafetera, llenándose
   if(CUP.on){const k=Math.min(1,(T-CUP.t)/3.4);inst(104,6.45,93.15,.8,.9,.8,MUGS[1],1,0,0,0);inst(104,6.05+.4*k,93.15,.62,.8*k+.02,.62,COFFEE,1,0,0,0);if(k<1)inst(104,7.05,93.15,.09,.5,.09,COFFEE,1,0,0,0);inst(104,7.3,93.5,.3,.3,.06,Math.sin(t*8)>0?GREEN:SCR_DIM,1,0,0,1)}
   // tapas de los buzones (bisagra atrás) y banderitas
