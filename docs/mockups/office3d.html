@@ -519,10 +519,10 @@ const sweat=(c,n)=>burst(c.p[0],c.p[1]+5.2,c.p[2],n,[SWEAT],{sp:3.5,up:6,life:.9
 let W=1,H=1,SCALE=1,MAXS=1;const cam={tx:56,ty:2,tz:42,yaw:.72,pitch:.72,fov:.22,fit:100};
 let VIEW=1;const VPITCH={1:.72,2:1.22,3:.86};
 function sceneBox(extra){let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(const q of extra?[...FOOT,extra]:FOOT){x0=Math.min(x0,q[0]);z0=Math.min(z0,q[1]);x1=Math.max(x1,q[2]);z1=Math.max(z1,q[3])}return[x0,z0,x1,z1]}
-const HOME=extra=>{const[x0,z0,x1,z1]=sceneBox(extra),S=Math.max(x1-x0,z1-z0,100);return{tx:(x0+x1)/2,ty:2,tz:(z0+z1)/2,yaw:cam.yaw,pitch:VPITCH[VIEW],fov:.22,fit:Math.max(S*.81,S*1.42/(W/H))}};
+const HOME=extra=>{const[x0,z0,x1,z1]=sceneBox(extra),S=Math.max(x1-x0,z1-z0,100);return{tx:(x0+x1)/2,ty:2,tz:(z0+z1)/2,yaw:cam.yaw,pitch:VPITCH[VIEW],fov:.22,fit:Math.max(S*.81,S*1.42/(W/H))*(VIEW===2?1.22:1)}};
 let tw=null,focus=null,camDirty=1;
 const VKS={1:.5,2:.58,3:.5};
-function vset(){if(VIEW===2)return{cut:3.3,minV:.9,sat:.4};if(VIEW===3&&!focus)return{cut:1.05,minV:0,sat:.15};if(VIEW===3)return{cut:999,minV:0,sat:.55};return{cut:999,minV:.9,sat:.5}}
+function vset(){if(VIEW===2)return{cut:7.4,minV:.9,sat:.45};if(VIEW===3&&!focus)return{cut:1.05,minV:0,sat:.15};if(VIEW===3)return{cut:999,minV:0,sat:.55};return{cut:999,minV:.9,sat:.5}}
 function setView(v){VIEW=v;document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));document.body.dataset.view=v;if(focus)enter(focus);else home();lastCam=''}
 function tween(goal,ms=1000){const from={...cam};let dy=goal.yaw-from.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));goal.yaw=from.yaw+dy;tw={from,goal,t0:performance.now(),ms:RM?1:ms}}
 function enter(r){focus=r;KS=VIEW===2?.58:.52;tween({tx:r.cx,ty:2,tz:r.cz+1,yaw:cam.yaw,pitch:VIEW===2?1.08:.62,fov:.7,fit:Math.max(r.x1-r.x0,(r.z1-r.z0)*1.1)*1.05});$('#bhome').classList.remove('on');log(`Entras en ${r.n}`)}
@@ -660,16 +660,22 @@ function buildTick(dt){const A=BLD.anim;if(!A)return;const cr=A.crew.filter(o=>!
   else if(A.phase==='build'){const dur=9,stop=A.fail?A.failAt:1;if(!cr.every(o=>o.ready)&&T-A.tp<14){A.tp+=0}A.prog=Math.min(stop,Math.max(0,(T-A.tp-1.5)/dur));chip(A,`construyendo el contenedor · ${Math.round(A.prog*100)} %`);
     if(T>A.nh){A.nh=T+.42;const o=cr[(Math.random()*cr.length)|0];if(o&&o.ready){o.A.trigger(Math.random()<.65?'strong':'nod',NOW);burst(o.p[0],3.2,o.p[2],5,[SPARK,STAR],{sp:4,up:6,life:.6,sz:.25,em:1});if(Math.random()<.18)say(o,['¡martillo!','¡ese tabique!','¡más cemento!','¡recto!','¡arriba!'][Math.random()*5|0],1.2)}}
     if(A.fail&&A.prog>=A.failAt)failBuild(A);else if(A.prog>=1)finishBuild(A)}
-  else if(!cr.length){if(A.phase==='fail'&&A.snap){G.set(A.snap.G);FOOT.length=A.snap.foot;PROPS.length=0;PROPS.push(...A.snap.props);GLASS.length=0;GLASS.push(...A.snap.glass);LAMPS.length=A.snap.lamps;rebuildStatic();buildNav()}
+  else if(!cr.length){if(A.phase==='fail')restoreSite(A);
     const el=A.el;setTimeout(()=>el&&el.remove(),2600);BLD.anim=null}}
 function finishBuild(A){A.phase='ok';A.tdone=T;const r=makeRoom(A);rebuildStatic();buildNav();chip(A,'contenedor listo','ok');
   burst(r.cx,3,r.cz,40,[...CONF,SPARK],{sp:9,up:9,life:1.5,sz:.42,em:.5});RINGS.push({x:r.cx,z:r.cz,t0:T,c:HL(A.type.c),r:14});JEFE.A.trigger('happy',NOW);log(`Nueva sala: ${r.n}`);toast(`${r.n} lista: arrastra a alguien dentro`);
   A.crew.forEach((o,k)=>{o.tok++;o.path=[];o.then=null;o.mode='stand';later(o,k*.15,()=>{o.A.trigger('happy',NOW);o.jump=.45;if(!k)say(o,'¡obra terminada!',1.6)});leaveSite(o,k+5)})}
-function failBuild(A){A.phase='fail';A.tf=T;chip(A,'falló el contenedor: error al construir la imagen','bad');log(`Falló la obra de ${A.type.n}: el contenedor no arranca`);toast('La obra ha fallado: el contenedor no se pudo construir');
+function restoreSite(A){if(!A.snap)return;G.set(A.snap.G);FOOT.length=A.snap.foot;PROPS.length=0;PROPS.push(...A.snap.props);GLASS.length=0;GLASS.push(...A.snap.glass);LAMPS.length=A.snap.lamps;A.snap=null;rebuildStatic();buildNav()}
+function failBuild(A){if(A.info.out)return failVoid(A);A.phase='fail';A.tf=T;chip(A,'falló el contenedor: error al construir la imagen','bad');log(`Falló la obra de ${A.type.n}: el contenedor no arranca`);toast('La obra ha fallado: el contenedor no se pudo construir');
   JEFE.A.trigger('surprised',NOW);say(JEFE,'¡Se ha venido abajo!',1.8);const[x0,z0,x1,z1]=A.r;burst((x0+x1)/2,3,(z0+z1)/2,40,[DUST,DUST,BADC],{sp:10,up:6,life:1.3,sz:.6,g:9,em:0});
   A.crew.forEach((o,k)=>{o.tok++;o.path=[];o.then=null;o.mode='stand';later(o,k*.12,()=>{o.A.trigger('scared',NOW);o.jump=.3;say(o,['¡cuidado!','¡se cae!','¡aaah!','¡uy!'][k],.9);
       later(o,.4,()=>{o.lie=T+3.6;o.sq=1;o.dizzy=4;o.pause=3.8;burst(o.p[0],1.3,o.p[2],10,[DUST],{sp:5,up:2,life:.8,sz:.5,g:5,em:0})});
       later(o,4.4,()=>{o.A.trigger('dizzy',NOW);later(o,1.1,()=>{o.A.stop('dizzy',NOW);o.A.trigger('shrug',NOW);if(!k)say(o,'mañana lo intentamos otra vez…',1.8);leaveSite(o,k+3)})})})})}
+function failVoid(A){A.phase='fail';A.tf=T;A.void=1;chip(A,'falló el contenedor: error al construir la imagen','bad');log(`Falló la obra de ${A.type.n}: el suelo se viene abajo`);toast('La obra ha fallado: el contenedor no se pudo construir');
+  JEFE.A.trigger('scared',NOW);say(JEFE,'¡Nooo! ¡El equipo!',1.8);const[x0,z0,x1,z1]=A.r;
+  A.crew.forEach((o,k)=>{o.tok++;o.path=[];o.then=null;o.mode='stand';o.wob=.9;later(o,k*.08,()=>{o.A.trigger('scared',NOW);say(o,['¡tiembla!','¡se mueve!','¡ay, ay!','¡corred!'][k],.7)})});
+  after(.75,()=>{restoreSite(A);burst((x0+x1)/2,0,(z0+z1)/2,50,[DUST,DUST,P_FRAME],{sp:12,up:2,life:1.8,sz:.7,g:14,em:0});
+    A.crew.forEach((o,k)=>{if(o.gone)return;o.tok++;o.mode='fall';o.void=1;o.vy=3+Math.random()*3;o.kv=[(Math.random()-.5)*6,(Math.random()-.5)*6];o.rv=(Math.random()-.5)*8;o.pv=(Math.random()-.5)*6;o.A.trigger('scared',NOW);say(o,['¡aaaaah!','¡socorrooo!','¡mamááá!','¡noooo!'][k],2.2)})})}
 function makeRoom(A){const{r:[x0,z0,x1,z1],type,info,side,door}=A,out=!!info.out,id='b'+A.id,tk='T'+type.k,h=type.c;
   if(!A_[tk])A_[tk]={c:KH(h),d:KH(MIXH(h,'#1f1b17',.55)),l:KH(MIXH(h,'#f2eee7',.4)),f1:KH(MIXH('#1f1b17',h,.06)),f2:KH(MIXH('#1f1b17',h,.12)),lin:HL(h),dl:HL(MIXH(h,'#1f1b17',.45)),hi:HL(MIXH(h,'#f2eee7',.35)),css:h};A_[id]=A_[tk];
   const cx=Math.round((x0+x1)/2),cz=Math.round((z0+z1)/2),same=ROOMS.filter(o=>o.type===type.k).length,w=x1-x0,d=z1-z0,u=door+2;
@@ -730,6 +736,7 @@ function step(dt){T+=dt;buildTick(dt);
       const dx=t[0]-c.p[0],dz=t[1]-c.p[2],d=Math.hypot(dx,dz),s=c.speed*dt;
       if(d<=s){c.p[0]=t[0];c.p[2]=t[1];c.path.shift()}else{c.p[0]+=dx/d*s;c.p[2]+=dz/d*s;let dy=Math.atan2(dx,dz)-c.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));c.yaw+=dy*Math.min(1,dt*12)}
       c.walk=1;c.walkP+=dt*11}else c.walk=0;
+    if(c.mode==='fall'&&c.void){c.vy-=34*dt;c.p[1]+=c.vy*dt;c.roll=(c.roll||0)+(c.rv||0)*dt;c.pit=(c.pit||0)+(c.pv||0)*dt;if(c.p[1]<-70){c.gone=1;unsay(c)}continue}
     if(c.mode==='fall'){c.vy-=60*dt;c.p[1]+=c.vy*dt;if(c.p[1]<=1){c.p[1]=1;if(!c.bnc&&c.vy<-12){c.bnc=1;c.vy=-c.vy*.3;c.sq=1;c.rv=(c.rv||0)+(Math.random()-.5)*5;burst(c.p[0],1.2,c.p[2],6,[DUST],{sp:4,up:2,life:.5,sz:.4,g:5,em:0})}else land(c)}}}
   bumps();
   for(const[c,b]of BUB)if(T>b.until){b.el.remove();BUB.delete(c)}
@@ -740,8 +747,8 @@ function step(dt){T+=dt;buildTick(dt);
 /* ================= dibujo de lo dinámico ================= */
 const VEST=HL('#ff7a1a'),REFL=HL('#e8eef2'),REPV=HL('#6b4428'),REPS=HL('#f2c14e'),SPARK=HL('#ffd36b'),RINGS=[];
 const SCAF=HL('#e8a73a'),SCAFD=HL('#a8742c'),PLANK=HL('#8a6a48');
-function scaffold(x0,z0,x1,z1,H,al,fall){if(H<.3)return;const o=1.3,X0=x0-o,X1=x1+o,Z0=z0-o,Z1=z1+o,bx=Math.max(1,Math.round((X1-X0)/4.5)),bz=Math.max(1,Math.round((Z1-Z0)/4.5)),sx=(X1-X0)/bx,sz=(Z1-Z0)/bz;
-  const tl=i=>fall?Math.sin(i*2.3)*fall*1.1:0,dy=fall?-fall*H*.35:0;let n=0;
+function scaffold(x0,z0,x1,z1,H,al,fall,drop=0){if(H<.3||al<=0)return;const o=1.3,X0=x0-o,X1=x1+o,Z0=z0-o,Z1=z1+o,bx=Math.max(1,Math.round((X1-X0)/4.5)),bz=Math.max(1,Math.round((Z1-Z0)/4.5)),sx=(X1-X0)/bx,sz=(Z1-Z0)/bz;
+  const tl=i=>fall?Math.sin(i*2.3)*fall*1.1:0,dy=(fall?-fall*H*.35:0)-drop;let n=0;
   for(let i=0;i<=bx;i++)for(const z of[Z0,Z1])inst(X0+i*sx,1+H/2+dy,z,.3,H,.3,SCAF,al,0,tl(n++),0);
   for(let i=1;i<bz;i++)for(const x of[X0,X1])inst(x,1+H/2+dy,Z0+i*sz,.3,H,.3,SCAF,al,0,tl(n++),0);
   for(let y=3.2;y<H+.6;y+=3){const yy=Math.min(y,H)+dy;
@@ -782,7 +789,7 @@ function drawBlocks(t){for(const r of ROOMS){const h=r.open?1.6:r.id==='jefe'?5.
 function drawTrails(t){for(const c of CH){if(c.gone||c.mode!=='walk'||!c.path||!c.path.length)continue;const col=hexLin(c.ch.color);let a=[c.p[0],c.p[2]],off=(t*6)%3;
   for(const b of c.path){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let u=off;u<L;u+=3){const k=u/L;inst(a[0]+(b[0]-a[0])*k,1.12,a[1]+(b[1]-a[1])*k,.55,.06,.55,col,.9,0,0,.9)}off=((off-L)%3+3)%3;a=b}}}
 function frame(t){NI=0;if(VIEW===3&&!focus){drawBlocks(t);return}if(VIEW===2)drawTrails(t);
-  for(const c of CH){if(c.gone)continue;const sitting=c.mode==='sit',fy=sitting?3.02:1.04,a=c.mode==='held'?.14:.22,sc=c.mode==='held'?1.4:1;if(!sitting)inst(c.p[0],fy,c.p[2],5.6*sc,.02,3.2*sc,BLACK,a,c.yaw,0,1)}
+  for(const c of CH){if(c.gone)continue;const sitting=c.mode==='sit',fy=sitting?3.02:1.04,a=c.mode==='held'?.14:.22,sc=c.mode==='held'?1.4:1;if(!sitting&&!c.void)inst(c.p[0],fy,c.p[2],5.6*sc,.02,3.2*sc,BLACK,a,c.yaw,0,1)}
   for(const c of CH)if(!c.gone)drawChar(c,t);
   for(const c of CH)if(c.chg&&!c.gone){const k=Math.min(1,(T-c.chg)/1.6);for(let i=0;i<14;i++){const a=t*(3+k*7)+i*.449,r=3.6-k*1.9;inst(c.p[0]+Math.cos(a)*r,c.p[1]+.8+i*.36,c.p[2]+Math.sin(a)*r,.3,.3,.3,i%2?WHITE:c.col,1,a,0,1)}}
   for(let i=RINGS.length-1;i>=0;i--){const g=RINGS[i],k=(T-g.t0)/.8;if(k<0)continue;if(k>1){RINGS.splice(i,1);continue}const r=1+k*(g.r||9);for(let j=0;j<30;j++){const a=j*.2094;inst(g.x+Math.cos(a)*r,1.12,g.z+Math.sin(a)*r,.7,.08,.7,g.c,1-k,a,0,1)}}
@@ -802,7 +809,7 @@ function frame(t){NI=0;if(VIEW===3&&!focus){drawBlocks(t);return}if(VIEW===2)dra
     if(A.phase==='go'||A.phase==='open')inst(x0+w/2,1.06,z0+d/2,w,.03,d,c,.1+.06*Math.sin(t*4),0,0,1);
     else if(A.phase==='ok'){scaffold(x0,z0,x1,z1,HS*(1-Math.min(1,(T-A.tdone-1.2)/1.8)),1,0)}
     else{let h=.3+6.8*(1-Math.pow(1-A.prog,3)),al=.3,fk=0;if(A.phase==='fail'){fk=Math.min(1,(T-A.tf)/.7);h*=1-fk;al*=1-fk*.7}
-      const hs=A.phase==='fail'?HS*(1-fk*.85):1+(HS-1)*Math.min(1,(T-A.tp)/2.2);scaffold(x0,z0,x1,z1,hs,A.phase==='fail'?1-fk*.6:1,fk);
+      const hs=A.void&&A.phase==='fail'?HS:A.phase==='fail'?HS*(1-fk*.85):1+(HS-1)*Math.min(1,(T-A.tp)/2.2);if(A.void&&A.phase==='fail'){const tt=Math.max(0,T-A.tf-.75),sh=T-A.tf<.75?Math.sin(t*60)*.15:0;scaffold(x0+sh,z0,x1+sh,z1,hs,Math.max(0,1-tt*.5),Math.min(1,tt*.8),tt*tt*17)}else scaffold(x0,z0,x1,z1,hs,A.phase==='fail'?1-fk*.6:1,fk);
       if(h>.05){inst(x0+w/2,1.05,z0+d/2,w,.03,d,c,.2,0,0,1);for(const[x,z,a,b]of[[x0+w/2,z0+.5,w,.4],[x0+w/2,z1-.5,w,.4],[x0+.5,z0+d/2,.4,d],[x1-.5,z0+d/2,.4,d]])inst(x,1+h/2,z,a,h,b,c,al,0,0,.5)}}}
   // taza en la cafetera, llenándose
   if(CUP.on){const k=Math.min(1,(T-CUP.t)/3.4);inst(104,6.45,93.15,.8,.9,.8,MUGS[1],1,0,0,0);inst(104,6.05+.4*k,93.15,.62,.8*k+.02,.62,COFFEE,1,0,0,0);if(k<1)inst(104,7.05,93.15,.09,.5,.09,COFFEE,1,0,0,0);inst(104,7.3,93.5,.3,.3,.06,Math.sin(t*8)>0?GREEN:SCR_DIM,1,0,0,1)}
