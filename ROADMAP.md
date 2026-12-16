@@ -14,7 +14,7 @@ Construcción: subagentes Hermes con QC (`hermes-crew`). Commit por fase cerrada
 | 0.3 ✅ | 3 direcciones visuales arriesgadas (paleta, tipografía, forma, movimiento) | 3 láminas HTML estáticas lado a lado; eliges una (o mezcla) |
 | 0.4 ✅ | Logo / wordmark Singularity + Singular en la dirección elegida | SVGs en `docs/design/brand/` aprobados |
 | 0.5 ✅ | Mockup navegable de escritorio: chat+hilos, log de agentes, bandeja, tablero, ajustes, proveedores, empleados | `docs/mockups/app.html` con rutas por vista, todos los estados (vacío, cargando, error) |
-| 0.6 ◐ | Prototipo de la oficina 3D (WebGL): estilo, cámara, 3 salas, 3 empleados, oficina de paquetes con el repartidor | `docs/mockups/office3d.html` a ≥ 60 fps en tu PC, con paquete viajando entre salas |
+| 0.6 ✅ | Prototipo de la oficina 3D (WebGL): estilo, cámara, 3 salas, 3 empleados, oficina de paquetes con el repartidor | `docs/mockups/office3d.html` a ≥ 60 fps en tu PC, con paquete viajando entre salas |
 | 0.7 | Mockup de sala en vivo: escritorio con varios cursores de colores, terminal en vivo, tomar el control | `docs/mockups/room.html` (vídeo/simulado) aprobado |
 | 0.8 | Mockup móvil: chat reducido, oficina, aprobaciones, notificaciones, emparejar por QR | `docs/mockups/mobile.html` en viewport 375 px aprobado |
 | 0.9 | Diseño de la "UX para agentes": catálogo de herramientas por preset, formato de salidas que guían, mapa de sala | `docs/design/agent-tools.md` con esquemas y ejemplos de salida |
