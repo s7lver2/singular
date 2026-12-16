@@ -412,7 +412,7 @@ bake();
 
 /* ================= personajes ================= */
 const LIN=v=>v,EYE=okl(.2,.01,260),WHITE=okl(.97,.003,80),CAP=okl(.32,.02,260),GOLD=okl(.84,.13,88),KRAFT=okl(.72,.06,70),TAPE=okl(.86,.03,80),BLACK=[0,0,0],BLUSH=okl(.72,.12,15);
-let KS=.56;const CREW=window.Crew,hexLin=h=>CREW.rgb(h).map(v=>Math.pow(v/255,2.2));
+let KS=.5;const CREW=window.Crew,hexLin=h=>CREW.rgb(h).map(v=>Math.pow(v/255,2.2));
 /* cada pieza del rig (cuerpo, pies, orejas, brazos, sombrero) se extruye en profundidad; solo la cáscara */
 function voxRig(ch){const r=CREW.rig(ch),D=CREW.VDEP;return r.parts.map(p=>{const set=new Set(p.cells.map(c=>c[0]+','+c[1])),out=[];
   for(const[x,y,t]of p.cells){const thin=!p.chunky&&(t==='a'||typeof t==='number'||(typeof t==='string'&&t.length>1)),d0=thin?1:0,d1=thin?D-1:D,edge=!(set.has((x+1)+','+y)&&set.has((x-1)+','+y)&&set.has(x+','+(y+1))&&set.has(x+','+(y-1))),col=hexLin(CREW.tone(ch,t));
@@ -497,13 +497,13 @@ const sweat=(c,n)=>burst(c.p[0],c.p[1]+5.2,c.p[2],n,[SWEAT],{sp:3.5,up:6,life:.9
 /* ================= cámara mixta ================= */
 let W=1,H=1,SCALE=1,MAXS=1;const cam={tx:56,ty:2,tz:42,yaw:.72,pitch:.72,fov:.22,fit:100};
 let VIEW=1;const VPITCH={1:.72,2:1.22,3:.86};
-const HOME=()=>({tx:63,ty:2,tz:44,yaw:cam.yaw,pitch:VPITCH[VIEW],fov:.22,fit:Math.max(112,196/(W/H))});
+const HOME=()=>({tx:63,ty:2,tz:44,yaw:cam.yaw,pitch:VPITCH[VIEW],fov:.22,fit:Math.max(84,148/(W/H))});
 let tw=null,focus=null,camDirty=1;
-const VKS={1:.72,2:.85,3:.8};
+const VKS={1:.5,2:.58,3:.5};
 function vset(){if(VIEW===2)return{cut:3.3,minV:.9,sat:.18};if(VIEW===3&&!focus)return{cut:1.05,minV:0,sat:.12};if(VIEW===3)return{cut:999,minV:0,sat:.35};return{cut:999,minV:.9,sat:.22}}
 function setView(v){VIEW=v;document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));document.body.dataset.view=v;if(focus)enter(focus);else home();lastCam=''}
 function tween(goal,ms=1000){const from={...cam};let dy=goal.yaw-from.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));goal.yaw=from.yaw+dy;tw={from,goal,t0:performance.now(),ms:RM?1:ms}}
-function enter(r){focus=r;KS=VIEW===1?.72:VIEW===2?.85:.8;tween({tx:r.cx,ty:2,tz:r.cz+1,yaw:cam.yaw,pitch:VIEW===2?1.08:.62,fov:.7,fit:Math.max(r.x1-r.x0,(r.z1-r.z0)*1.1)*.95});$('#bhome').classList.remove('on');log(`Entras en ${r.n}`)}
+function enter(r){focus=r;KS=VIEW===2?.58:.52;tween({tx:r.cx,ty:2,tz:r.cz+1,yaw:cam.yaw,pitch:VIEW===2?1.08:.62,fov:.7,fit:Math.max(r.x1-r.x0,(r.z1-r.z0)*1.1)*1.05});$('#bhome').classList.remove('on');log(`Entras en ${r.n}`)}
 function home(){focus=null;KS=VKS[VIEW];tween(HOME());$('#bhome').classList.add('on')}
 let VP=null,IVP=null;const NF=[1,2];const EYEP=[0,0,0];
 function camera(){if(tw){const k=Math.min(1,(performance.now()-tw.t0)/tw.ms),e=1-Math.pow(1-k,4);for(const key in tw.goal)cam[key]=tw.from[key]+(tw.goal[key]-tw.from[key])*e;if(k>=1)tw=null;camDirty=1}
