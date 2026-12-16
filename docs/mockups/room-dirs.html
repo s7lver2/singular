@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Singular · Sala en vivo · 3 direcciones (0.7)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600&family=Martian+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--base:oklch(.155 .003 260);--surface:oklch(.185 .003 260);--panel:oklch(.17 .003 260);--raised:oklch(.225 .003 260);--hover:oklch(.255 .003 260);
+--text:oklch(.93 .003 260);--text-2:oklch(.70 .003 260);--text-3:oklch(.52 .003 260);--text-4:oklch(.38 .003 260);
+--line:oklch(1 0 0/.07);--line-2:oklch(1 0 0/.14);--sans:"Funnel Sans",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;
+--eo:cubic-bezier(.22,1,.36,1);
+--ana:oklch(.74 .15 350);--kai:oklch(.84 .17 128);--leo:oklch(.76 .12 245);--you:oklch(.86 .14 75);--bad:oklch(.68 .17 25)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--base);color:var(--text);font:14px/1.45 var(--sans);padding:40px 48px 80px}
+h1{font-weight:500;font-size:22px;letter-spacing:-.01em}
+.sub{color:var(--text-3);font:11px var(--mono);margin-top:6px}
+section{margin-top:44px}
+.hd{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.hd b{font:300 12px var(--mono);color:var(--text-3)}
+.hd h2{font-weight:500;font-size:17px}
+.hd p{color:var(--text-2);max-width:70ch}
+.frame{height:430px;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--panel);position:relative}
+.mono{font-family:var(--mono)}
+button{font:500 12px var(--sans);color:var(--text);background:var(--raised);border:1px solid var(--line-2);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{background:var(--hover)}
+
+/* escritorio simulado, compartido */
+.desk{position:absolute;inset:0;background:oklch(.21 .01 250);overflow:hidden}
+.win{position:absolute;background:oklch(.16 .004 260);border:1px solid var(--line-2);border-radius:8px;overflow:hidden}
+.win .bar{height:22px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 8px;gap:5px;font:10px var(--mono);color:var(--text-3)}
+.win .bar i{width:7px;height:7px;border-radius:50%;background:var(--line-2)}
+.code{padding:8px 10px;font:10.5px/1.7 var(--mono);color:var(--text-2);white-space:pre}
+.code .k{color:var(--leo)}.code .s{color:var(--kai)}.code .c{color:var(--text-4)}
+.code .hl{background:oklch(.84 .17 128/.12);outline:1px solid oklch(.84 .17 128/.4)}
+.page{padding:14px;display:grid;gap:8px}
+.page .r{height:9px;border-radius:3px;background:var(--line-2)}
+.page .btn{height:26px;width:120px;border-radius:6px;background:var(--ana);opacity:.85}
+.page .card{height:58px;border-radius:6px;border:1px solid var(--line-2)}
+.cur{position:absolute;left:0;top:0;pointer-events:none;transition:transform 1.1s var(--eo),opacity .3s;z-index:5}
+.cur svg{display:block;filter:drop-shadow(0 1px 2px oklch(0 0 0/.5))}
+.cur span{position:absolute;left:13px;top:15px;font:500 10px var(--sans);color:oklch(.15 0 0);padding:1px 6px;border-radius:5px;white-space:nowrap}
+.paused .cur.ag{opacity:.35;filter:grayscale(1)}
+.term{font:10.5px/1.65 var(--mono);color:var(--text-2);padding:8px 10px;white-space:pre;overflow:hidden}
+.term .ok{color:var(--kai)}.term .no{color:var(--bad)}.term .p{color:var(--text-4)}
+
+/* 1 · monitor */
+.m1{display:grid;grid-template-columns:1fr 230px;height:100%}
+.m1 .scr{position:relative;margin:14px 0 14px 14px;border-radius:10px;overflow:hidden;outline:2px solid transparent;transition:outline-color .3s}
+.paused .m1 .scr{outline-color:var(--you)}
+.m1 .subs{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:oklch(.1 0 0/.78);padding:7px 14px;border-radius:8px;font-size:13px;max-width:80%;z-index:6;transition:opacity .3s}
+.m1 .subs em{font-style:normal;font-weight:600;margin-right:6px}
+.m1 .rail{padding:16px 16px;display:flex;flex-direction:column;gap:14px;font-size:12.5px}
+.m1 .rail h4{font:400 10px var(--mono);color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.who{display:flex;align-items:center;gap:8px;padding:3px 0}
+.who i{width:9px;height:9px;border-radius:3px}
+.who small{margin-left:auto;color:var(--text-3);font:10px var(--mono)}
+.paused .who small.st{color:var(--you)}
+.rail .take{margin-top:auto}
+.paused .rail .take{background:var(--you);color:oklch(.18 0 0);border-color:transparent}
+.state{position:absolute;top:22px;left:24px;font:10px var(--mono);background:oklch(.1 0 0/.7);padding:3px 8px;border-radius:5px;z-index:6;color:var(--text-2)}
+.paused .state{color:var(--you)}
+
+/* 2 · mesa */
+.m2{display:grid;grid-template-rows:1fr 128px;height:100%}
+.m2 .top{display:grid;grid-template-columns:1.35fr 1fr;gap:1px;background:var(--line)}
+.m2 .top>div{position:relative;background:var(--panel);overflow:hidden}
+.m2 .lbl{position:absolute;top:8px;left:10px;font:10px var(--mono);color:var(--text-3);z-index:6}
+.m2 .tl{border-top:1px solid var(--line-2);display:grid;grid-template-columns:150px 1fr;position:relative}
+.m2 .ctl{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border-right:1px solid var(--line);font:10px var(--mono);color:var(--text-3)}
+.sw{width:84px;height:40px;border-radius:20px;background:var(--raised);border:1px solid var(--line-2);position:relative;cursor:pointer;transition:background .3s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:var(--text-2);transition:transform .35s var(--eo),background .3s}
+.paused .sw{background:oklch(.86 .14 75/.25)}.paused .sw::after{transform:translateX(44px);background:var(--you)}
+.lanes{position:relative;padding:12px 14px;display:grid;gap:7px}
+.lane{position:relative;height:18px;display:flex;align-items:center}
+.lane b{width:34px;font:500 10.5px var(--sans)}
+.lane .tr{position:relative;flex:1;height:100%}
+.blk{position:absolute;top:2px;height:14px;border-radius:4px;opacity:.75}
+.snap{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--text-3)}
+.snap::before{content:"";position:absolute;top:-4px;left:-3px;width:8px;height:8px;border-radius:2px;background:var(--text-3);transform:rotate(45deg)}
+.head{position:absolute;top:6px;bottom:6px;width:2px;background:var(--text);left:calc(48px + (100% - 62px) * .62)}
+.head::before{content:"ahora";position:absolute;top:-2px;left:5px;font:9px var(--mono);color:var(--text-2)}
+
+/* 3 · diorama */
+.m3{position:relative;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,oklch(.22 .01 250),var(--panel) 70%)}
+.iso{position:absolute;left:50%;top:50%;width:440px;height:440px;margin:-220px 0 0 -220px;scale:1.25;transform:rotateX(58deg) rotateZ(45deg);transform-style:preserve-3d;transition:transform .9s var(--eo)}
+.floor{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 43px,oklch(1 0 0/.05) 43px 44px),repeating-linear-gradient(90deg,transparent 0 43px,oklch(1 0 0/.05) 43px 44px),oklch(.3 .02 60);border-radius:4px;box-shadow:0 0 0 10px oklch(.24 .01 60)}
+.dsk{position:absolute;width:96px;height:52px;transform-style:preserve-3d;cursor:pointer}
+.dsk .tp{position:absolute;inset:0;background:oklch(.42 .03 60);transform:translateZ(26px);border-radius:2px;box-shadow:0 0 0 1px oklch(.34 .03 60)}
+.dsk::before{content:'';position:absolute;left:0;right:0;bottom:0;height:26px;background:oklch(.3 .03 60);transform:rotateX(-90deg);transform-origin:bottom}
+.dsk::after{content:'';position:absolute;inset:4px;background:oklch(0 0 0/.3);filter:blur(4px)}
+.dsk .mon{position:absolute;left:18px;top:4px;width:60px;height:4px;background:oklch(.15 0 0);transform:translateZ(26px) rotateX(-90deg);transform-origin:top;}
+.dsk .mon::after{content:"";position:absolute;left:3px;right:3px;top:-34px;height:32px;background:var(--c);opacity:.55;border-radius:2px}
+.dsk .mon::before{content:"";position:absolute;left:0;right:0;top:-37px;height:37px;background:oklch(.15 0 0);border-radius:3px}
+.bot{position:absolute;width:26px;height:26px;transform-style:preserve-3d}
+.bot>i{position:absolute;left:0;width:26px;bottom:0;height:34px;background:var(--c);border-radius:8px 8px 4px 4px;transform:rotateZ(-45deg) rotateX(-90deg);transform-origin:50% 100%;box-shadow:inset 0 -8px 0 oklch(0 0 0/.18)}
+.bot>i::before,.bot>i::after{content:'';position:absolute;top:10px;width:4px;height:6px;border-radius:2px;background:oklch(.15 0 0)}.bot>i::before{left:7px}.bot>i::after{right:7px}
+.bot::after{content:'';position:absolute;inset:-2px;border-radius:50%;background:oklch(0 0 0/.35);filter:blur(2px)}
+.bot b{position:absolute;left:0;top:0;transform:translateZ(46px) rotateZ(-45deg) rotateX(-58deg);transform-origin:0 0;z-index:2;font:500 10px var(--sans);background:oklch(.1 0 0/.75);color:var(--text);padding:1px 6px;border-radius:5px;white-space:nowrap}
+.bub{position:absolute;font-size:11.5px;background:var(--text);color:oklch(.18 0 0);padding:5px 9px;border-radius:9px;z-index:6;max-width:190px;transition:opacity .4s}
+.bub::after{content:"";position:absolute;left:14px;bottom:-5px;border:5px solid transparent;border-top-color:var(--text);border-bottom:0}
+.zoom{position:absolute;inset:26px 60px 26px 60px;border-radius:12px;overflow:hidden;opacity:0;transform:scale(.25);transform-origin:var(--ox,50%) var(--oy,50%);transition:transform .7s var(--eo),opacity .4s;pointer-events:none;border:1px solid var(--line-2);z-index:8}
+.m3.in .zoom{opacity:1;transform:none;pointer-events:auto}
+.m3.in .iso{transform:rotateX(58deg) rotateZ(45deg) scale(1.15)}
+.m3 .hint{position:absolute;left:18px;bottom:14px;font:10px var(--mono);color:var(--text-3)}
+.m3 .acts{position:absolute;right:16px;bottom:12px;display:flex;gap:8px;z-index:9}
+.youbot{display:none}.paused .youbot{display:block}
+.paused .bot.ag{opacity:.45}
+</style></head><body>
+<h1>Sala en vivo · 3 direcciones</h1>
+<div class="sub">0.7 · mini mockups · sala «prog» de tienda-web · Ana, Kai y Leo trabajando · prueba «Tomar el control» en cada una</div>
+
+<!-- 1 -->
+<section id="d1">
+ <div class="hd"><b>01</b><h2>Monitor de estudio</h2><p>La pantalla manda. El pensamiento va en subtítulos y el resto en una columna fina.</p></div>
+ <div class="frame"><div class="m1">
+  <div class="scr"><div class="desk" data-desk></div>
+   <div class="state" data-state>en vivo · 3 agentes · 42 ms</div>
+   <div class="subs" data-subs><em style="color:var(--kai)">Kai</em><span>el total no cuadra: el descuento se aplica dos veces</span></div>
+  </div>
+  <div class="rail">
+   <div><h4>Dentro</h4>
+    <div class="who"><i style="background:var(--ana)"></i>Ana<small class="st">probando</small></div>
+    <div class="who"><i style="background:var(--kai)"></i>Kai<small class="st">editando</small></div>
+    <div class="who"><i style="background:var(--leo)"></i>Leo<small class="st">tests</small></div></div>
+   <div><h4>Buzón</h4><div class="mono" style="font-size:10.5px;color:var(--text-2)">/inbox · checkout.patch<br>/out · —</div></div>
+   <div><h4>Snapshots</h4><div class="mono" style="font-size:10.5px;color:var(--text-2)">10:42 antes del parche<br>10:15 arranque</div></div>
+   <button class="take" data-take>Tomar el control</button>
+  </div>
+ </div></div>
+</section>
+
+<!-- 2 -->
+<section id="d2">
+ <div class="hd"><b>02</b><h2>Mesa de control</h2><p>Escritorio y terminal a la vez, con una pista por agente para rebobinar y restaurar.</p></div>
+ <div class="frame"><div class="m2">
+  <div class="top">
+   <div><span class="lbl">escritorio</span><div class="desk" data-desk style="top:26px"></div></div>
+   <div><span class="lbl">terminal · leo</span><div class="term" data-term style="padding-top:28px"></div></div>
+  </div>
+  <div class="tl">
+   <div class="ctl"><div class="sw" data-take></div><span data-swl>agentes al mando</span></div>
+   <div class="lanes">
+    <div class="lane"><b style="color:var(--ana)">Ana</b><div class="tr"><i class="blk" style="left:2%;width:14%;background:var(--ana)"></i><i class="blk" style="left:30%;width:22%;background:var(--ana)"></i><i class="blk" style="left:55%;width:6%;background:var(--ana)"></i></div></div>
+    <div class="lane"><b style="color:var(--kai)">Kai</b><div class="tr"><i class="blk" style="left:8%;width:30%;background:var(--kai)"></i><i class="blk" style="left:44%;width:17%;background:var(--kai)"></i></div></div>
+    <div class="lane"><b style="color:var(--leo)">Leo</b><div class="tr"><i class="blk" style="left:0;width:6%;background:var(--leo)"></i><i class="blk" style="left:20%;width:8%;background:var(--leo)"></i><i class="blk" style="left:48%;width:13%;background:var(--leo)"></i></div></div>
+    <div class="lane"><b style="color:var(--you)">Tú</b><div class="tr" data-youlane></div></div>
+    <i class="snap" style="left:calc(48px + (100% - 62px) * .25)"></i><i class="snap" style="left:calc(48px + (100% - 62px) * .42)"></i>
+    <i class="head" data-head></i>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 3 -->
+<section id="d3">
+ <div class="hd"><b>03</b><h2>Diorama</h2><p>La sala de la oficina 3D, de cerca. Clic en una mesa para entrar en su pantalla.</p></div>
+ <div class="frame"><div class="m3" data-m3>
+  <div class="iso" data-iso><div class="floor"></div></div>
+  <div class="zoom" data-zoom><div class="desk" data-desk></div></div>
+  <div class="hint">clic en una mesa para ver su pantalla · clic fuera para volver</div>
+  <div class="acts"><button data-take>Tomar el control</button></div>
+ </div></div>
+</section>
+
+<script>
+const AG=[{n:'Ana',c:'var(--ana)'},{n:'Kai',c:'var(--kai)'},{n:'Leo',c:'var(--leo)'}];
+const PTR=c=>`<svg width="14" height="18" viewBox="0 0 14 18"><path d="M1 1l11 9-5 .6 3 6-2.4 1-3-6L1 15z" fill="${c}" stroke="oklch(.15 0 0)" stroke-width="1"/></svg>`;
+const CODE=`<span class="c">// checkout/total.ts</span>
+<span class="k">export function</span> total(cart, promo) {
+  <span class="k">let</span> sum = cart.items.reduce(add, 0)
+<span class="hl">  sum = applyPromo(sum, promo)</span>
+  <span class="k">if</span> (promo.stack) sum = applyPromo(sum, promo)
+  <span class="k">return</span> round(sum * TAX)
+}
+<span class="c">// test: «2 camisetas + VERANO10»</span>
+expect(total(c, p)).toBe(<span class="s">35.91</span>)`;
+function fillDesk(d){d.innerHTML=`
+ <div class="win" style="left:4%;top:6%;width:56%;height:62%"><div class="bar"><i></i><i></i><i></i>&nbsp;total.ts · editor</div><div class="code">${CODE}</div></div>
+ <div class="win" style="left:48%;top:30%;width:47%;height:62%"><div class="bar"><i></i><i></i><i></i>&nbsp;localhost:5173/checkout</div><div class="page"><div class="r" style="width:40%"></div><div class="card"></div><div class="card"></div><div class="r" style="width:30%;margin-left:auto"></div><div class="btn" style="margin-left:auto"></div></div></div>
+ <div class="win" style="left:6%;top:73%;width:38%;height:22%"><div class="bar"><i></i><i></i><i></i>&nbsp;terminal</div><div class="term" style="font-size:9.5px"><span class="p">$</span> pnpm test checkout
+<span class="no">✗ total con VERANO10: 32.32 ≠ 35.91</span></div></div>`;
+ const cs=AG.map((a,i)=>{const e=document.createElement('div');e.className='cur ag';e.innerHTML=PTR(a.c)+`<span style="background:${a.c}">${a.n}</span>`;d.appendChild(e);return e});
+ const me=document.createElement('div');me.className='cur';me.style.opacity=0;me.innerHTML=PTR('var(--you)')+`<span style="background:var(--you)">Tú</span>`;d.appendChild(me);
+ return{cs,me}}
+const WP=[[[.2,.32],[.42,.36],[.3,.5],[.15,.28]],[[.62,.55],[.86,.86],[.7,.7],[.8,.48]],[[.18,.84],[.3,.88],[.22,.8],[.4,.86]]];
+const ROOMS=[...document.querySelectorAll('[data-desk]')].map(d=>({d,...fillDesk(d)}));
+let tick=0;
+function moveAll(){tick++;ROOMS.forEach(R=>{const w=R.d.clientWidth,h=R.d.clientHeight,paused=R.d.closest('.frame').classList.contains('paused');
+  R.cs.forEach((e,i)=>{if(paused)return;const p=WP[i][(tick+i)%WP[i].length];e.style.transform=`translate(${p[0]*w}px,${p[1]*h}px)`});
+  if(paused){R.me.style.opacity=1;const p=[[.55,.4],[.7,.8],[.35,.45]][tick%3];R.me.style.transform=`translate(${p[0]*w}px,${p[1]*h}px)`}else R.me.style.opacity=0})}
+setInterval(moveAll,1400);setTimeout(moveAll,60);
+
+/* 1 · subtítulos */
+const SUBS=[['Kai','var(--kai)','el total no cuadra: el descuento se aplica dos veces'],['Ana','var(--ana)','pruebo el checkout con VERANO10 en el navegador'],['Leo','var(--leo)','relanzo los tests de checkout cuando Kai guarde']];
+let si=0;const subs=document.querySelector('[data-subs]');
+setInterval(()=>{if(document.querySelector('#d1 .frame').classList.contains('paused'))return;si=(si+1)%3;const[n,c,t]=SUBS[si];subs.style.opacity=0;setTimeout(()=>{subs.innerHTML=`<em style="color:${c}">${n}</em><span>${t}</span>`;subs.style.opacity=1},300)},3400);
+
+/* 2 · terminal en vivo */
+const TL=['<span class="p">$</span> pnpm test checkout','<span class="no">✗ total con VERANO10</span>','  esperado 35.91, recibido 32.32','<span class="p">  · Kai guarda total.ts</span>','<span class="p">$</span> pnpm test checkout','<span class="ok">✓ total sin promo</span>','<span class="ok">✓ total con VERANO10</span>','<span class="ok">✓ envío gratis &gt; 50</span>','<span class="ok">14 de 14 pasan</span>',''];
+let ti=0;const term=document.querySelector('[data-term]');
+setInterval(()=>{if(document.querySelector('#d2 .frame').classList.contains('paused'))return;term.innerHTML+=TL[ti%TL.length]+'\n';ti++;const ls=term.innerHTML.split('\n');if(ls.length>15)term.innerHTML=ls.slice(-15).join('\n')},700);
+const head=document.querySelector('[data-head]');let hp=62;setInterval(()=>{if(document.querySelector('#d2 .frame').classList.contains('paused'))return;hp=hp>=96?62:hp+.4;head.style.left=`calc(48px + (100% - 62px) * ${hp/100})`},120);
+
+/* 3 · diorama */
+const iso=document.querySelector('[data-iso]'),m3=document.querySelector('[data-m3]');
+const DESKS=[[60,70,0],[260,70,1],[160,280,2]];
+DESKS.forEach(([x,y,i])=>{const a=AG[i];const d=document.createElement('div');d.className='dsk';d.style.cssText=`left:${x}px;top:${y}px;--c:${a.c}`;d.innerHTML='<div class="tp"></div><div class="mon"></div>';iso.appendChild(d);
+ const b=document.createElement('div');b.className='bot ag';b.style.cssText=`left:${x+36}px;top:${y+66}px;--c:${a.c}`;b.innerHTML=`<i></i><b>${a.n}</b>`;iso.appendChild(b);
+ d.onclick=e=>{e.stopPropagation();const r=d.getBoundingClientRect(),f=m3.getBoundingClientRect();const z=document.querySelector('[data-zoom]');z.style.setProperty('--ox',(r.left+r.width/2-f.left-60)+'px');z.style.setProperty('--oy',(r.top-f.top-26)+'px');m3.classList.add('in');setTimeout(moveAll,80)}});
+const yb=document.createElement('div');yb.className='bot youbot';yb.style.cssText='left:196px;top:346px;--c:var(--you)';yb.innerHTML='<i></i><b>Tú</b>';iso.appendChild(yb);
+m3.onclick=e=>{if(!e.target.closest('button'))m3.classList.remove('in')};
+const BUBS=[[0,'¿VERANO10 suma dos veces?'],[1,'lo tengo, línea 5'],[2,'espero a que guarde']];
+const bub=document.createElement('div');bub.className='bub';m3.appendChild(bub);let bi=0;
+function showBub(){if(m3.closest('.frame').classList.contains('paused')){bub.style.opacity=0;return}const[i,t]=BUBS[bi++%3];const b=iso.querySelectorAll('.bot.ag')[i].getBoundingClientRect(),f=m3.getBoundingClientRect();bub.textContent=t;bub.style.left=(b.left-f.left-6)+'px';bub.style.top=(b.top-f.top-78)+'px';bub.style.opacity=m3.classList.contains('in')?0:1}
+setInterval(showBub,2600);setTimeout(showBub,300);
+
+/* tomar el control */
+document.querySelectorAll('[data-take]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();const f=btn.closest('.frame'),on=f.classList.toggle('paused');
+ if(btn.tagName==='BUTTON')btn.textContent=on?'Devolver el control':'Tomar el control';
+ const st=f.querySelector('[data-state]');if(st)st.textContent=on?'tienes el control · agentes en pausa':'en vivo · 3 agentes · 42 ms';
+ f.querySelectorAll('.who small.st').forEach((s,i)=>s.textContent=on?'en pausa':['probando','editando','tests'][i]);
+ const sb=f.querySelector('[data-subs]');if(sb)sb.innerHTML=on?'<em style="color:var(--you)">Tú</em><span>los agentes esperan; al devolver puedes dejarles una nota</span>':sb.innerHTML;
+ const sl=f.querySelector('[data-swl]');if(sl)sl.textContent=on?'tú al mando':'agentes al mando';
+ const yl=f.querySelector('[data-youlane]');if(yl&&on)yl.innerHTML+=`<i class="blk" style="left:62%;width:8%;background:var(--you)"></i>`;
+ if(m3.contains(btn))showBub();moveAll()}));
+</script>
+</body></html>
