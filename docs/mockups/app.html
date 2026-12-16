@@ -2171,6 +2171,7 @@ kbd.k2{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:5px;
 .bst span{font-family:var(--mono);font-size:9px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ---- Pestaña Salas ---- */
+.rmfr{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .rs2{position:absolute;inset:0 0 48px;display:flex;flex-direction:column;gap:8px;padding:10px 12px 0}
 .rstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .rthumb{display:flex;flex-direction:column;gap:5px;padding:6px;border-radius:9px;text-align:left;transition:background var(--t1),box-shadow var(--t1)}
@@ -2531,8 +2532,7 @@ modelo: hermes-4-405b · 14:32:07</pre></div></div></div>`};
 const PANES=[['Oficina','building-2','Las salas en directo, en isométrico'],['Salas','monitor','Pantallas y terminales de cada sala'],['Bandeja','package','Entregables que esperan revisión'],['Tareas','list-checks','El plan del jefe, tarea a tarea'],['Navegador','globe','El navegador compartido con Kai'],['Log','scroll-text','Todo lo que pasa, línea a línea'],['Contexto','brain','Qué ocupa la memoria del jefe']];
 let OPEN=['Oficina','Navegador','Log','Contexto'],ACT='Oficina',PG=0;
 const PB={
-Salas:()=>`<div class="rs2"><div class="rstrip" id="rstrip"></div><div class="rhd"><span class="nmr" id="rnm"></span><div class="seg" id="rmode"><span class="th"></span><button class="on">Pantalla</button><button>Terminal</button><button>Archivos</button></div></div><div class="rmain" id="rmain"></div></div>
- <div class="sbar rbar"><span class="who6" id="rwho"></span><span class="mt">CPU<i style="--a:.2;--b:.75;--d:2.3s"></i></span><span class="mt">RAM<i style="--a:.45;--b:.6;--d:4s"></i></span><span style="flex:1"></span><button class="btn solid">${I('mouse-pointer-2','s')}Tomar el control</button><button class="btn line" id="rsnapb">${I('camera','s')}Captura</button><button class="btn">${I('terminal','s')}exec</button></div>`,
+Salas:()=>`<iframe class="rmfr" src="room.html?embed=1" title="Salas en vivo"></iframe>`,
 Bandeja:()=>`<div class="bq"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="m" style="font-size:10px;color:var(--text-3)">ENTREGABLES</span><span class="m" id="bqn" style="font-size:10px;color:var(--text-3)"></span></div><div class="bql" id="bql"></div><div class="bqd" id="bqd"></div></div>`,
 Tareas:()=>`<div class="tk2"><div class="tkh"><div><b>Rediseño del checkout</b><div class="m" id="tksum"></div></div><div class="seg" id="tkv"><span class="th"></span><button class="on">Lista</button><button>Línea de tiempo</button></div></div><div class="tkbar"></div><div class="tkleg"><span>■ hechas</span><span>▨ en curso</span><span>⬚ te esperan</span><span>□ por hacer</span></div><div id="tkl"></div><div class="tkt" id="tkt" hidden></div><label class="fin tkadd">${I('plus','s')}<input id="tkin" placeholder="Añade una tarea al plan y pulsa Enter"></label></div>`,
 Log:()=>`<div class="logs" id="logs">${LOGS.slice(0,7).map((l,i)=>logRow(l,i)).join('')}</div>`,
@@ -2666,7 +2666,7 @@ function isoSVG(small){
 const SCREENS={
  inicio:{home:1,notes:['El compositor se presenta escribiendo ideas, una tras otra. Al hacer clic, desaparece y escribes tú.','Actividad: el total cuenta hacia arriba y se traduce a algo humano (Quijotes, Biblias, horas de lectura).','30 días en barras, 6 meses en mapa de calor. Pasa el ratón por un día.','El fondo es un campo de puntos tramado, como en las referencias de dither.']},
  chat:{pane:'Oficina',msgs:'base',notes:['Capas en vez de líneas; solo lleva borde lo que pide una decisión.','El estado se lee por forma: rayas que avanzan (trabajando), discontinuo que parpadea (te espera), relleno (hecho).','Abajo, el pensamiento en vivo: una sola franja como en Claudussy. Ctrl J o clic para abrirla.']},
- sala:{pane:'Salas',msgs:'base',drawer:1,notes:['Los cursores se mueven: relleno, contorno y discontinuo, sin color.','Pensamiento en vivo desplegado: carriles por empleado a la izquierda, un único flujo a la derecha que se va escribiendo.']},
+ sala:{pane:'Salas',msgs:'base',drawer:1,notes:['La pestaña Salas es la pared en vivo de room.html: móviles, terminales y apagadas se distinguen por su forma.','Los cursores se mueven: relleno, contorno y discontinuo, sin color.','Pensamiento en vivo desplegado: carriles por empleado a la izquierda, un único flujo a la derecha que se va escribiendo.']},
  bandeja:{pane:'Bandeja',msgs:'base',notes:['Las comprobaciones se dibujan al entrar; el diff aparece línea a línea.']},
  espera:{pane:'Oficina',msgs:'espera',queue:1,slash:1,notes:['«Te esperan» junta preguntas, aprobaciones y entregables de todos los proyectos.','La recomendada lleva contorno y una marca.']},
  tareas:{pane:'Tareas',msgs:'base',notes:['Clic en una tarea para marcarla.','Agrupadas por estado; las bloqueadas dicen qué esperan.']},
@@ -2721,7 +2721,6 @@ let PBODY={};
 function paneInit(p,el,g){
   if(p==='Tareas')tkWire(el,g);if(p==='Navegador')brWire(el,g);if(p==='Bandeja')bqWire(el,g);
   if(p==='Log'){let k=7;(function more(){setTimeout(()=>{const lg=$('#logs',el);if(g!==GEN||!lg)return;lg.insertAdjacentHTML('beforeend',logRow(LOGS[k%LOGS.length],0,1));k++;more()},2200)})()}
-  if(p==='Salas')rmWire(el,g);
   if(p==='Contexto')ctxWire(el)}
 function setPane(p,g){
   const pi=n=>PANES.find(x=>x[0]===n),T=$('#ptabs');
