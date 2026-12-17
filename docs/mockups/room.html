@@ -178,97 +178,6 @@ body.tone{--ok:oklch(.8 .14 155);--err:oklch(.72 .17 25);--warn:oklch(.84 .14 80
 .cm .mh em{margin-left:auto;font:10px var(--mono);font-style:normal;color:var(--text-4)}
 .cm p{font-size:13px;color:var(--text-2);line-height:1.4}.cm .room{font:10px var(--mono);color:var(--text-4)}
 
-/* ---------- nueva sala: popup con formulario y archivo ---------- */
-.nsd{position:fixed;inset:0;z-index:90;background:var(--dim);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .18s linear}
-.nsd.on{opacity:1;pointer-events:auto}
-.nsb{width:min(720px,100%);grid-template-columns:minmax(0,1fr);max-height:calc(100vh - 40px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--raised);border-radius:var(--r3);box-shadow:var(--shadow),0 0 0 1px var(--line-2);overflow:hidden;transform:translateY(-10px) scale(.97);transition:transform .26s var(--eo)}
-.nsd.on .nsb{transform:none}
-.nsh{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 18px;box-shadow:inset 0 -1px 0 var(--line);flex-wrap:wrap}
-.nsh b{font-weight:500;font-size:15px}.nsh .mono{font-size:10.5px;color:var(--text-3)}
-.nsc{overflow:auto;padding:0 18px 18px}
-/* formulario de nueva sala: las mismas piezas que Ajustes en app.html */
-.nsc .say{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px}
-.nsc .say .masc{width:30px;height:30px;flex:none}
-.nsc .say p{background:var(--panel);border-radius:4px 12px 12px 12px;padding:9px 13px;color:var(--text-2);font-size:13px}
-.sgrp{padding:20px 0}.nsc.fresh .sgrp,.nsc.fresh .say{animation:enter .45s var(--eo) both;animation-delay:calc(var(--i,0)*40ms)}
-.sgrp+.sgrp{box-shadow:inset 0 1px 0 var(--line)}
-.sgrp>.lab2{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:12px;flex-wrap:wrap}
-.sgrp>.lab2 b{font-weight:500;font-size:13.5px}
-.sgrp>.lab2 .t3{font-size:12px;color:var(--text-3)}
-.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px}
-.preset{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:var(--r2);background:var(--base);text-align:left;font-size:13px;transition:background var(--t1),box-shadow var(--t1)}
-.preset:hover{background:var(--hover)}
-.preset.on{box-shadow:inset 0 0 0 1.5px var(--text)}
-.preset .pi{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:var(--raised);color:var(--text-2);flex:none}
-.preset .pi .lgo{width:16px;height:16px}
-.preset small{display:block;color:var(--text-3);font-size:11px;line-height:1.3}
-.osg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-.ost{display:flex;flex-direction:column;gap:3px;padding:13px;border-radius:var(--r2);background:var(--base);text-align:left;transition:background var(--t1),box-shadow var(--t1)}
-.ost:hover{background:var(--hover)}.ost.on{box-shadow:inset 0 0 0 1.5px var(--text)}
-.ost .lgo{width:26px;height:26px;margin-bottom:8px;transition:transform .5s var(--eo)}
-.ost:hover .lgo{transform:translateY(-2px) rotate(-4deg)}
-.ost b{font-weight:500;font-size:13px}.ost .m{font:10px var(--mono);color:var(--text-3)}
-.ost .ob{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font:10px var(--mono);color:var(--text-3)}
-.ost .okk{opacity:0;color:var(--text);transition:opacity var(--t1)}.ost.on .okk{opacity:1}
-.swrow{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 0;font-size:13px}
-.swrow+.swrow,.chips+.swrow{box-shadow:inset 0 1px 0 var(--line)}
-.swrow .t3{font-size:12px;color:var(--text-3)}
-.swrow .ipv{font:11.5px var(--mono);color:var(--text)}
-.sgrp .chips{margin:0 0 12px}
-.sld{display:flex;gap:12px;align-items:center}
-.sld input[type=range]{accent-color:var(--text);width:min(180px,36vw)}
-.sld .m{font:11px var(--mono);color:var(--text-3);min-width:72px;text-align:right}
-@media (max-width:600px){.swrow{flex-wrap:wrap;gap:10px}.osg{grid-template-columns:repeat(3,1fr)}}
-
-.fr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 16px;padding:13px 0;align-items:start}
-.fr+.fr{box-shadow:inset 0 1px 0 var(--line)}
-.fr>label{font-size:12.5px;color:var(--text-3);padding-top:6px}
-.fv{display:flex;flex-direction:column;gap:9px;min-width:0}
-.pres{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px}
-.pres button{display:grid;gap:3px;padding:9px 10px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--line-2);text-align:left;transition:background var(--t1),color var(--t1)}
-.pres button:hover{background:var(--hover)}
-.pres button b{display:flex;gap:6px;align-items:center;font-weight:500;font-size:12.5px}
-.pres button span{font:10px var(--mono);color:var(--text-3)}
-.pres button.on{background:var(--text);color:var(--inv);box-shadow:none}.pres button.on span{color:oklch(.16 0 0/.6)}
-.inp{height:32px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line-2);padding:0 11px;outline:none;width:100%;font-size:13px}
-.inp:focus{box-shadow:inset 0 0 0 1.5px var(--text)}
-.seg.wrap{flex-wrap:wrap;gap:2px}.seg.wrap .th{display:none}.seg.wrap button.on{background:var(--raised);box-shadow:0 1px 0 var(--line-2)}.seg .lgo{width:12px;height:12px}
-.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:4px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line-2);min-height:32px}
-.chips span{display:inline-flex;gap:4px;align-items:center;height:22px;padding:0 3px 0 8px;border-radius:5px;background:var(--hover);font:11px var(--mono)}
-.chips span button{width:16px;height:16px;display:grid;place-items:center;color:var(--text-3);border-radius:4px}
-.chips span button:hover{color:var(--text);background:var(--raised)}
-.chips input{flex:1;min-width:120px;height:22px;outline:none;font:11px var(--mono);padding:0 4px}
-.chips input::placeholder,.inp::placeholder{color:var(--text-4)}
-.chips.dis{opacity:.4;pointer-events:none}
-.opt{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap}
-.opt>div{min-width:0}.opt b{font-weight:400;font-size:13px}.opt span{display:block;font-size:11.5px;color:var(--text-3)}
-.opt span .ipv{display:inline;font:11.5px var(--mono);color:var(--text)}
-.tgl{width:36px;height:21px;flex:none;border-radius:11px;background:var(--hover);position:relative;transition:background var(--t2)}
-.tgl::after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:var(--text-3);transition:transform var(--t2) var(--eo),background var(--t2)}
-.tgl.on{background:var(--text)}.tgl.on::after{transform:translateX(15px);background:var(--inv)}
-.row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.stp{display:inline-flex;align-items:center;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line-2)}
-.stp button{width:28px;height:28px;color:var(--text-2);border-radius:8px}.stp button:hover{color:var(--text);background:var(--hover)}
-.stp b{min-width:56px;text-align:center;font:400 11.5px var(--mono)}
-.ced{display:grid;grid-template-columns:38px minmax(0,1fr);font:12px/1.8 var(--mono);background:var(--base);border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);overflow:auto;height:min(430px,56vh);margin-top:12px}
-.ced .gut{padding:10px 10px 10px 0;text-align:right;color:var(--text-4);user-select:none;white-space:pre}
-.ced .gut i{font-style:normal;display:block}.ced .gut i.bad{color:var(--inv);background:var(--text);border-radius:0 3px 3px 0}
-.ced .wr{position:relative;min-width:max-content}
-.ced pre,.ced textarea{margin:0;padding:10px 14px 10px 6px;font:inherit;white-space:pre;tab-size:2;letter-spacing:0}
-.ced pre{color:var(--text-2);pointer-events:none;min-height:100%}
-.ced textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;outline:none;color:transparent;caret-color:var(--text);background:none;border:0;overflow:hidden}
-.ced textarea::selection{background:oklch(1 0 0/.2)}
-.ced .tc{color:var(--text-4);font-style:italic}.ced .ts{color:var(--text);font-weight:400}.ced .tv{color:var(--text)}
-.ced .tn{color:var(--text);text-decoration:underline dotted oklch(1 0 0/.35);text-underline-offset:3px}
-.ced .bad{text-decoration:underline wavy oklch(1 0 0/.55);text-underline-offset:4px}
-.fhint{font-size:11.5px;color:var(--text-3);margin-top:10px}
-.nsf{display:flex;align-items:center;gap:8px;padding:12px 14px 12px 18px;box-shadow:inset 0 1px 0 var(--line)}
-.dst{font:11px var(--mono);color:var(--text-3);display:flex;gap:7px;align-items:center;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dst.bad{color:var(--text)}.dst.shake{animation:shake .45s var(--eo)}
-.btn:disabled{opacity:.4;pointer-events:none}
-@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
-@media (max-width:600px){.nsd{place-items:end stretch;padding:0}.nsb{border-radius:var(--r3) var(--r3) 0 0;max-height:94vh;transform:translateY(24px)}.fr{grid-template-columns:minmax(0,1fr);gap:8px}.nsf{flex-wrap:wrap}.nsh{flex-wrap:nowrap}.nsh .mono{display:none}.nsf .dst{flex:1 1 100%}.fr>label{padding:0}}
-
 /* ---------- conectar: la matriz se enciende y se disuelve en el directo ---------- */
 .cx{position:absolute;inset:0;width:100%;height:100%;z-index:12;pointer-events:none}
 .cxl{position:absolute;left:50%;top:50%;z-index:13;transform:translate(-50%,-50%);display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:14px 18px 14px 14px;border-radius:16px;background:oklch(.11 .003 260);box-shadow:0 0 0 1px var(--line-2),0 30px 60px -20px #000;transition:opacity .35s,transform .45s var(--eo)}
@@ -644,25 +553,6 @@ body.tone .ts0{background:var(--ok);color:oklch(.22 .05 150)}
 .ach .ic{transform:rotate(180deg)}.acc.shut .ach .ic{transform:rotate(90deg)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* deslizador por pasos, el mismo de Ajustes */
-.bud{padding:14px 0}.sgrp .bud:first-of-type{padding-top:0}
-.bud+.bud,.bud+.swrow{box-shadow:inset 0 1px 0 var(--line)}
-.bud .bl{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px;font-size:13px}
-.bud .bl .t3{display:block;font-size:12px;color:var(--text-3)}
-.bud .bv{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bud .bv.bump{animation:bump .35s var(--eo)}
-@keyframes bump{40%{transform:translateY(-2px)}}
-.btr{position:relative;height:22px;margin:0 11px;cursor:pointer;touch-action:none;--u:.3;outline:none}
-.btr::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:var(--line-2)}
-.btr>i:not(.bfill){position:absolute;top:8px;width:2px;height:6px;margin-left:-1px;border-radius:1px;background:var(--text-4);pointer-events:none}
-.bfill{position:absolute;left:0;top:9px;height:4px;width:100%;border-radius:2px;background:var(--text);transform:scaleX(var(--u));transform-origin:left;transition:transform .3s var(--eo)}
-.bth{position:absolute;top:0;left:0;width:22px;height:22px;margin-left:-11px;border-radius:11px;background:var(--text);box-shadow:0 0 0 4px var(--raised);transform:translateX(calc(var(--u)*var(--w,600px)));transition:transform .3s var(--eo),scale .2s var(--eo)}
-.btr:hover .bth{scale:1.08}.btr.drag .bth{scale:.9}
-.btr:focus-visible .bth{box-shadow:0 0 0 4px var(--raised),0 0 0 6px var(--text-3)}
-.bsc{position:relative;height:14px;margin:8px 11px 0}
-.bsc span{position:absolute;transform:translateX(-50%);font:9.5px var(--mono);color:var(--text-4);transition:color var(--t1)}
-.bsc span.on{color:var(--text)}
-
 /* barra de scroll: fina, discreta y se aviva al pasar */
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
@@ -673,10 +563,9 @@ body.tone .ts0{background:var(--ok);color:oklch(.22 .05 150)}
 ::-webkit-scrollbar-button{display:none}
 </style></head><body>
 <div class="app">
- <header class="hdr"><div class="crumb"><span>tienda-web</span><span>/</span><b>Salas</b></div><span class="hsum" id="hsum"></span><span class="sp"></span><button class="btn sm" id="toneb" aria-pressed="false" title="Monocromo o con tonos"></button><button class="btn line sm" id="newb">Nueva sala</button></header>
+ <header class="hdr"><div class="crumb"><span>tienda-web</span><span>/</span><b>Salas</b></div><span class="hsum" id="hsum"></span><span class="sp"></span><button class="btn sm" id="toneb" aria-pressed="false" title="Monocromo o con tonos"></button></header>
  <main class="wall" id="wall"></main>
 </div>
-<div class="nsd" id="nsd"></div>
 <aside class="notes min" id="notes"></aside>
 <div class="toast" id="toast"></div>
 
@@ -961,123 +850,6 @@ function live1s(){if(wall._k!==stateKey()){if(LIVE)wall._dirty=1;else buildWall(
   const a=t.querySelector('[data-age]');const sec=Math.round(now-(r.shotT??now));if(a)a.textContent=sec<2?'ahora':'hace '+sec+' s';
   if(r.see&&now-(r.shotT??0)>9+(i%4)*1.5)shot(t,r,1)})}
 
-/* ---------- nueva sala: formulario o archivo rooms/*.toml, siempre sincronizados ---------- */
-const PRE={prog:{n:'Programación',sis:'debian:13',modo:'lista-blanca',perm:['registry.npmjs.org','github.com'],esc:false,cpu:4,ram:8,cod:'copia',d:'terminal, git y tests'},
- nav:{n:'Navegador',sis:'debian:13',modo:'lista-blanca',perm:['localhost:3000'],esc:true,cpu:2,ram:4,cod:'ninguno',d:'Chromium con cursores'},
- lab:{n:'Laboratorio',sis:'ubuntu:24.04',modo:'sin-red',perm:[],esc:false,cpu:4,ram:8,cod:'copia',d:'tests sin red'},
- docs:{n:'Documentación',sis:'arch:2025.12',modo:'lista-blanca',perm:['docs.stripe.com'],esc:true,cpu:2,ram:4,cod:'solo-lectura',d:'markdown y vista previa'},
- diseno:{n:'Diseño',sis:'debian:13',modo:'lista-blanca',perm:['fonts.googleapis.com','penpot.app'],esc:true,cpu:4,ram:16,gpu:true,cod:'solo-lectura',d:'Penpot, Inkscape, GIMP'},
- android:{n:'Android',sis:'android:15',modo:'lista-blanca',perm:['localhost:3000'],esc:true,cpu:4,ram:8,cod:'ninguno',d:'emulador y adb'},
- pentest:{n:'Pentesting',sis:'kali:2025.3',modo:'sin-red',perm:[],esc:false,cpu:2,ram:4,cod:'ninguno',d:'Kali aislado'},
- libre:{n:'Personalizada',sis:'alpine:3.21',modo:'sin-red',perm:[],esc:false,cpu:1,ram:2,cod:'ninguno',d:'desde cero'}};
-const SIS=[['debian:13','debian','Debian 13'],['ubuntu:24.04','ubuntu','Ubuntu 24.04'],['arch:2025.12','arch','Arch'],['alpine:3.21','alpine','Alpine'],['kali:2025.3','kali','Kali'],['android:15','android','Android 15']];
-const MODOS=[['sin-red','Sin red'],['lista-blanca','Lista blanca'],['total','Total']],CODS=[['ninguno','Ninguno'],['solo-lectura','Solo lectura'],['copia','Copia']],RAMS=[2,4,8,16];
-const slug=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'sala';
-let NC=null,NMODE=0,NERR=null;
-function cfgFrom(pk){const p=PRE[pk];return{pre:pk,nombre:p.n,sis:p.sis,modo:p.modo,perm:p.perm.slice(),ipOwn:true,ip:'10.42.0.'+(11+ROOMS.length),wg:p.modo!=='sin-red',disco:true,cod:p.cod,cpu:p.cpu,ram:p.ram,gpu:!!p.gpu,esc:p.esc,tmp:false}}
-function toToml(c){return`# rooms/${slug(c.nombre)}.toml
-[sala]
-nombre = "${c.nombre}"
-preset = "${c.pre}"
-sistema = "${c.sis}"
-desechable = ${c.tmp}
-
-[red]
-modo = "${c.modo}"   # sin-red · lista-blanca · total
-permitir = [${c.perm.map(h=>`"${h}"`).join(', ')}]
-ip = "${c.ipOwn?c.ip:'auto'}"
-cifrado = ${c.wg}   # WireGuard entre salas
-
-[disco]
-cifrado = ${c.disco}
-codigo = "${c.cod}"   # ninguno · solo-lectura · copia
-
-[recursos]
-cpu = ${c.cpu}
-ram = "${c.ram}G"
-gpu = ${c.gpu}
-
-[pantalla]
-escritorio = ${c.esc}
-`}
-function tval(v){if(/^"[^"]*"$/.test(v))return v.slice(1,-1);if(v==='true')return true;if(v==='false')return false;if(/^\d+$/.test(v))return+v;
- if(/^\[.*\]$/.test(v)){const a=v.slice(1,-1).trim();if(!a)return[];const p=a.split(',').map(x=>x.trim());if(p.every(x=>/^"[^"]*"$/.test(x)))return p.map(x=>x.slice(1,-1))}}
-function parseToml(src){const o={},at={};let sec=null;const ls=src.split('\n');
- for(let i=0;i<ls.length;i++){const l=ls[i].replace(/(^|\s)#.*$/,'').trim();if(!l)continue;let m=l.match(/^\[([a-z_]+)\]$/);if(m){sec=o[m[1]]=o[m[1]]||{};continue}
-  m=l.match(/^([a-z_]+)\s*=\s*(.+)$/);if(!m)return{err:'se esperaba «clave = valor»',line:i};if(!sec)return{err:'falta una sección como [sala]',line:i};const v=tval(m[2]);if(v===undefined)return{err:`valor no válido para «${m[1]}»`,line:i};sec[m[1]]=v;at[m[1]]=i}
- const need=(c,k,ok,msg)=>{if(!ok)throw{err:msg,line:at[k]??0}};
- try{const S=o.sala||{},N=o.red||{},D=o.disco||{},X=o.recursos||{},P=o.pantalla||{};
-  need(S,'nombre',typeof S.nombre==='string'&&S.nombre.trim(),'[sala] necesita un nombre');
-  need(S,'sistema',SIS.some(x=>x[0]===S.sistema),`sistema desconocido: usa ${SIS.map(x=>x[0]).join(', ')}`);
-  need(N,'modo',MODOS.some(x=>x[0]===N.modo),'modo de red: sin-red, lista-blanca o total');
-  need(N,'permitir',N.permitir===undefined||Array.isArray(N.permitir),'permitir es una lista: ["host", …]');
-  need(N,'ip',N.ip===undefined||N.ip==='auto'||/^10\.42\.0\.\d{1,3}$/.test(N.ip),'la ip tiene que estar en 10.42.0.0/24 o ser "auto"');
-  need(D,'codigo',CODS.some(x=>x[0]===D.codigo),'codigo: ninguno, solo-lectura o copia');
-  need(X,'cpu',Number.isInteger(X.cpu)&&X.cpu>=1&&X.cpu<=16,'cpu entre 1 y 16');
-  need(X,'ram',/^\d+G$/.test(X.ram||''),'ram como "8G"');
-  return{c:{pre:PRE[S.preset]?S.preset:'libre',nombre:S.nombre.trim(),sis:S.sistema,tmp:!!S.desechable,modo:N.modo,perm:N.permitir||[],ipOwn:N.ip!=='auto'&&!!N.ip,ip:N.ip&&N.ip!=='auto'?N.ip:NC.ip,wg:!!N.cifrado,disco:!!D.cifrado,cod:D.codigo,cpu:X.cpu,ram:parseInt(X.ram),gpu:!!X.gpu,esc:!!P.escritorio}}}catch(x){return x}}
-function hl(src,bad){return src.split('\n').map((l,i)=>{let h=esc(l);const cm=h.match(/(^|\s)(#.*)$/);let tail='';if(cm){tail=`<span class="tc">${cm[2]}</span>`;h=h.slice(0,h.length-cm[2].length)}
-  if(/^\s*\[.*\]\s*$/.test(h))h=`<span class="ts">${h}</span>`;else h=h.replace(/^(\s*[a-z_]+)(\s*=\s*)(.*)$/,(m,k,e,v)=>`${k}${e}${v.replace(/("[^"]*")/g,'<span class="tv">$1</span>').replace(/\b(true|false|\d+)\b/g,'<span class="tn">$1</span>')}`);
-  return(i===bad?`<span class="bad">${h||' '}</span>`:h)+tail}).join('\n')+'\n'}
-const tg=(k,on)=>`<button class="tgl ${on?'on':''}" data-tg="${k}" role="switch" aria-checked="${!!on}"></button>`;
-const sg=(k,opts,cur)=>`<div class="seg wrap" data-sg="${k}"><span class="th"></span>${opts.map(([v,l,lg])=>`<button data-v="${v}" class="${String(v)===String(cur)?'on':''}">${lg?LG('os-'+lg):''}${l}</button>`).join('')}</div>`;
-let NOPEN=new Set();
-const OSZ={debian:'120 MB',ubuntu:'78 MB',arch:'160 MB',alpine:'8 MB',kali:'1,9 GB',android:'6,1 GB'};
-const RAMV=[1,2,4,8,16,32],CPUS=[1,2,4,6,8,12,16];
-const near=(st,v)=>st.reduce((b,x,i)=>Math.abs(x-v)<Math.abs(st[b]-v)?i:b,0);
-const bud=(k,l,d,st,v,fmt)=>`<div class="bud" data-bud="${k}" data-st='${JSON.stringify(st)}' data-v="${near(st,v)}"><div class="bl"><span>${l}<span class="t3">${d}</span></span><span class="bv" data-bv>${fmt(st[near(st,v)])}</span></div><div class="btr" tabindex="0" role="slider" aria-label="${l}" aria-valuemin="${st[0]}" aria-valuemax="${st.at(-1)}"><i class="bfill"></i>${st.map((_,j)=>`<i style="left:${j/(st.length-1)*100}%"></i>`).join('')}<span class="bth"></span></div><div class="bsc">${st.map((x,j)=>`<span style="left:${j/(st.length-1)*100}%">${x}</span>`).join('')}</div></div>`;
-function budWire(el){const k=el.dataset.bud,st=JSON.parse(el.dataset.st),n=st.length,tr=$('.btr',el),fmt=v=>k==='cpu'?v+' núcleos':v+' GB';
- const w=()=>tr.style.setProperty('--w',tr.clientWidth+'px');w();new ResizeObserver(w).observe(tr);
- const set=(i,init)=>{if(i===el._i)return;el._i=i;tr.style.setProperty('--u',i/(n-1));$('[data-bv]',el).textContent=fmt(st[i]);$$('.bsc span',el).forEach((x,j)=>x.classList.toggle('on',j===i));tr.setAttribute('aria-valuenow',st[i]);tr.setAttribute('aria-valuetext',fmt(st[i]));if(!init){NC[k]=st[i];const b=$('[data-bv]',el);b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');status()}};
- const at=e=>{const r=tr.getBoundingClientRect();return Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*(n-1))};
- tr.onpointerdown=e=>{tr.setPointerCapture(e.pointerId);tr.classList.add('drag');set(at(e));tr.onpointermove=ev=>set(at(ev))};
- tr.onpointerup=tr.onpointercancel=()=>{tr.onpointermove=null;tr.classList.remove('drag')};
- tr.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();set(Math.min(n-1,el._i+1))}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();set(Math.max(0,el._i-1))}};
- tr.style.transition='none';set(+el.dataset.v,1);requestAnimationFrame(()=>tr.style.transition='')}
-const grp=(i,l,h,body)=>`<div class="sgrp" style="--i:${i}"><div class="lab2"><b>${l}</b>${h?`<span class="t3">${h}</span>`:''}</div>${body}</div>`;
-const swt=(k,n,d,on)=>`<div class="swrow"><div>${n}${d?`<div class="t3">${d}</div>`:''}</div>${tg(k,on)}</div>`;
-const sgn=(k,opts,cur)=>`<div class="seg" data-sg="${k}"><span class="th"></span>${opts.map(([v,l])=>`<button data-v="${v}" class="${String(v)===String(cur)?'on':''}">${l}</button>`).join('')}</div>`;
-function formHTML(c){const dev=c.pre==='android'?'mob':c.esc?'desk':'term';
- return`<div class="say">${MZ('opus','idle','',1)}<p>Cada sala es un equipo aislado: su sistema, su red y su disco. Dime qué hace y la preparo.</p></div>
- ${grp(0,'Nombre',`rooms/${slug(c.nombre)}.toml · ${DEVN[dev]}`,`<input class="inp" id="nsn" data-in="nombre" value="${esc(c.nombre)}" spellcheck="false" aria-label="Nombre de la sala">`)}
- ${grp(1,'Tipo',PRE[c.pre].d,`<div class="presets">${Object.entries(PRE).map(([k,p])=>{const os=p.sis.split(':')[0];return`<button class="preset ${c.pre===k?'on':''}" data-pre="${k}"><span class="pi">${k==='libre'?I('file-text','s'):LG('os-'+os)}</span><span>${p.n}<small>${DEVN[k==='android'?'mob':p.esc?'desk':'term']}</small></span></button>`}).join('')}</div>`)}
- ${grp(2,'Sistema','Se descarga la primera vez que una sala lo pide.',`<div class="osg">${SIS.map(([v,os,n])=>`<button class="ost ${c.sis===v?'on':''}" data-sg1="${v}">${LG('os-'+os)}<b>${n.replace(/ [\d.]+$/,'')}</b><span class="m">${v.split(':')[1]}</span><div class="ob"><span>${OSZ[os]}</span><span class="okk">${I('check','s')}</span></div></button>`).join('')}</div>`)}
- ${grp(3,'Red',c.modo==='sin-red'?'Nada sale de la sala.':c.modo==='total'?'Sale a cualquier sitio.':'Solo a los dominios de la lista.',`<div class="swrow" style="padding-top:0"><div>Modo</div>${sgn('modo',MODOS,c.modo)}</div>
-  ${c.modo==='lista-blanca'?`<div class="chips">${c.perm.map((h,i)=>`<span>${esc(h)}<button data-rm="${i}" aria-label="Quitar ${esc(h)}">${I('x','s')}</button></span>`).join('')}<input data-add placeholder="añadir dominio y Enter"></div>`:''}
-  ${swt('ipOwn','IP propia',c.ipOwn?`<span class="ipv">${c.ip}</span> en la subred aislada 10.42.0.0/24`:'La asigna Singular al arrancar.',c.ipOwn)}${swt('wg','Cifrar el tráfico','WireGuard entre esta sala y las demás.',c.wg)}`)}
- ${grp(4,'Disco y código','',`${swt('disco','Cifrar el disco','LUKS2; la clave vive en el llavero de tu equipo.',c.disco)}<div class="swrow"><div>Código del proyecto<div class="t3">Qué ve la sala de tu repositorio.</div></div>${sgn('cod',CODS,c.cod)}</div>`)}
- ${grp(5,'Recursos','Se reservan solo mientras la sala está encendida.',`${bud('cpu','CPU','Núcleos para compilar, probar o renderizar.',CPUS,c.cpu,v=>v+' núcleos')}${bud('ram','Memoria','Lo que puede usar a la vez.',RAMV,c.ram,v=>v+' GB')}${swt('gpu','GPU','Para diseño, vídeo o modelos locales.',c.gpu)}`)}
- ${grp(6,'Pantalla','',`${swt('esc','Escritorio en directo','Sin escritorio, la sala es solo terminal.',c.esc)}${swt('tmp','Desechable','Se borra al terminar la tarea.',c.tmp)}`)}`}
-function nsRender(){const d=$('#nsd'),c=NC,y=($('.nsc',d)||{}).scrollTop||0;
- d.innerHTML=`<div class="nsb" role="dialog" aria-modal="true" aria-labelledby="nst"><div class="nsh"><b id="nst">Nueva sala</b><span class="mono">${NMODE?`rooms/${slug(c.nombre)}.toml`:""}</span><span class="sp"></span><div class="seg" id="nsm"><span class="th"></span><button class="${NMODE?'':'on'}">Formulario</button><button class="${NMODE?'on':''}">Archivo</button></div><button class="btn" data-x aria-label="Cerrar">${I('x','s')}</button></div>
-  <div class="nsc ${NFRESH?'fresh':''}">${NMODE?`<div class="ced"><div class="gut" data-gut></div><div class="wr"><pre data-hl></pre><textarea data-src spellcheck="false" aria-label="rooms/${slug(c.nombre)}.toml"></textarea></div></div><p class="fhint">Es el mismo archivo que se guarda en el proyecto. Lo que cambies aquí aparece en el formulario.</p>`:formHTML(c)}</div>
-  <div class="nsf"><span class="dst" data-dst></span><span class="sp"></span><button class="btn" data-x>Cancelar</button><button class="btn solid" data-ok>${I('plus','s')}Crear sala</button></div></div>`;
- requestAnimationFrame(()=>$$('.seg',d).forEach(sgm=>segSet(sgm,sgm.querySelector('button.on'))));
- $$('[data-bud]',d).forEach(budWire);$('.nsc',d).scrollTop=y;NFRESH=0;if(NMODE){const ta=$('[data-src]',d);ta.value=toToml(c);edSync()}else status()}
-function status(){const s=$('[data-dst]');if(!s)return;s.classList.toggle('bad',!!NERR);s.innerHTML=NERR?`${I('x','s')}línea ${NERR.line+1}: ${esc(NERR.err)}`:`${I('check','s')}válido · ${NC.ip} · ${MODOS.find(m=>m[0]===NC.modo)[1].toLowerCase()}${NC.wg?' · cifrada':''}`;$('[data-ok]').disabled=!!NERR}
-function edSync(){const d=$('#nsd'),ta=$('[data-src]',d);const r=parseToml(ta.value);NERR=r.err?r:null;if(r.c)NC=r.c;
- $('[data-hl]',d).innerHTML=hl(ta.value,NERR?NERR.line:-1);$('[data-gut]',d).innerHTML=ta.value.split('\n').map((_,i)=>`<i class="${NERR&&NERR.line===i?'bad':''}">${i+1}</i>`).join('');$('.nsh .mono',d).textContent='rooms/'+slug(NC.nombre)+'.toml';status()}
-let NFRESH=0;function newRoom(pk='diseno'){NFRESH=1;NC=cfgFrom(pk);NOPEN=new Set();NMODE=0;NERR=null;nsRender();const d=$('#nsd');d.classList.add('on');setTimeout(()=>$('#nsn')&&$('#nsn').select(),220)}
-function nsClose(){$('#nsd').classList.remove('on')}
-const nsd=$('#nsd');
-nsd.addEventListener('click',e=>{const c=NC;if(e.target===nsd||e.target.closest('[data-x]'))return nsClose();
- const m=e.target.closest('#nsm button');if(m){const i=[...m.parentNode.querySelectorAll('button')].indexOf(m);if(i===NMODE)return;if(NMODE&&NERR){const s=$('[data-dst]');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');return}NMODE=i;nsRender();if(i)setTimeout(()=>$('[data-src]').focus(),50);return}
- if(e.target.closest('[data-ok]'))return createRoom(c);
- const p=e.target.closest('[data-pre]');if(p){const keep=c.nombre!==PRE[c.pre].n?c.nombre:null;NC=cfgFrom(p.dataset.pre);if(keep)NC.nombre=keep;return nsRender()}
- const sx=e.target.closest('[data-sxh]');if(sx){const sc=sx.parentNode,k=sc.dataset.sx,on=!NOPEN.has(k);on?NOPEN.add(k):NOPEN.delete(k);sc.classList.toggle('open',on);sx.setAttribute('aria-expanded',on);if(on)requestAnimationFrame(()=>$$('.seg',sc).forEach(sgm=>segSet(sgm,sgm.querySelector('button.on'))));return}
- const t=e.target.closest('[data-tg]');if(t){c[t.dataset.tg]=!c[t.dataset.tg];return nsRender()}
- const b=e.target.closest('[data-sg] button');if(b){const k=b.closest('[data-sg]').dataset.sg,v=b.dataset.v;c[k]=k==='ram'?+v:v;if(k==='modo'){c.wg=v!=='sin-red'}return nsRender()}
- const os1=e.target.closest('[data-sg1]');if(os1){c.sis=os1.dataset.sg1;return nsRender()}
- const rm=e.target.closest('[data-rm]');if(rm){c.perm.splice(+rm.dataset.rm,1);return nsRender()}
- const st=e.target.closest('[data-st]');if(st){c.cpu=Math.max(1,Math.min(16,c.cpu+ +st.dataset.st));return nsRender()}});
-nsd.addEventListener('input',e=>{if(e.target.matches('[data-in]')){NC[e.target.dataset.in]=e.target.value;$('.nsh .mono').textContent='rooms/'+slug(NC.nombre)+'.toml';const hh=e.target.closest('.sgrp').querySelector('.lab2 .t3');if(hh)hh.textContent=`rooms/${slug(NC.nombre)}.toml · ${DEVN[NC.pre==='android'?'mob':NC.esc?'desk':'term']}`;NERR=NC.nombre.trim()?null:{err:'la sala necesita un nombre',line:2};status()}if(e.target.matches('[data-src]'))edSync();if(e.target.matches('[data-rg]')){const k=e.target.dataset.rg,v=+e.target.value;if(k==='cpu')NC.cpu=v;else NC.ram=RAMV[v];e.target.nextElementSibling.textContent=k==='cpu'?v+' núcleos':NC.ram+' GB'}});
-nsd.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();return nsClose()}
- if(e.target.matches('[data-add]')&&e.key==='Enter'){const v=e.target.value.trim();if(v&&!NC.perm.includes(v)){NC.perm.push(v);nsRender();setTimeout(()=>$('[data-add]').focus(),30)}}
- if(e.target.matches('[data-src]')&&e.key==='Tab'){e.preventDefault();const ta=e.target,a=ta.selectionStart;ta.setRangeText('  ',a,ta.selectionEnd,'end');edSync()}
- if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!NERR)createRoom(NC)});
-function createRoom(c){if(NERR)return;const n=ROOMS.length+1,sx=SIS.find(x=>x[0]===c.sis);const r={id:'s'+n,n:c.nombre,os:sx[1],ver:sx[2],net:MODOS.find(m=>m[0]===c.modo)[1].toLowerCase(),k:'term',dev:c.esc?'desk':'term',w:[],cap:2,lat:20+n,st:'off',allow:c.modo==='lista-blanca'?c.perm.slice():[],tmp:c.tmp,cfg:c,ip:c.ipOwn?c.ip:'10.42.0.'+(11+ROOMS.length)};
- initRoom(r);r.steps=null;ROOMS.push(r);R[r.id]=r;nsClose();toast('rooms/'+slug(c.nombre)+'.toml guardado · arrancando '+c.nombre);setTimeout(()=>boot(r),250)}
-
 /* ---------- conectar y vista en vivo ---------- */
 let LIVE=null;
 function connect(t,r){if(LIVE||!t)return;openLive(r,t)}
@@ -1254,7 +1026,7 @@ function files(){const{L,r}=LIVE;const fl=$('[data-fl]',L);const list=['code','w
  fl.innerHTML=list.map(([f,k,d],j)=>`<div style="animation-delay:${j*40}ms" data-f="${f}">${I(f.endsWith('/')||f==='/workspace'?'folder':'file','s')}<span>${f}</span><em>${d}</em><i>${k}</i></div>`).join('');
  const show=f=>{$$('[data-f]',fl).forEach(x=>x.classList.toggle('on',x.dataset.f===f));$('[data-dff]',L).innerHTML=(DIFF[f]||[['z','sin cambios en esta sala']]).map(([k,l],n)=>`<div class="${k}" style="animation-delay:${n*35}ms">${esc(l)||' '}</div>`).join('')};
  $$('[data-f]',fl).forEach(x=>x.onclick=()=>show(x.dataset.f));show(r.k==='docs'?'docs/pagos.md':list[0][0])}
-document.addEventListener('keydown',e=>{const tag=document.activeElement&&document.activeElement.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||$('#nsd').classList.contains('on'))return;
+document.addEventListener('keydown',e=>{const tag=document.activeElement&&document.activeElement.tagName;if(tag==='INPUT'||tag==='TEXTAREA')return;
  if(LIVE){const{r}=LIVE;if(e.key==='Escape'){if(LIVE.L.classList.contains('giving'))LIVE.L.classList.remove('giving');else closeLive();return}
   if(e.key==='`'){if(LIVE.mode===1&&hasScreen(LIVE.r))$$('[data-mode] button',LIVE.L)[0].click();else goTerm();return}
   if(r.paused&&r.k==='code'&&LIVE.mode===0){const ln=r.L[r.car.line]||'';if(e.key.length===1&&!e.ctrlKey&&!e.metaKey){r.L[r.car.line]=ln.slice(0,r.car.col)+e.key+ln.slice(r.car.col);r.car.col++;r.dirty=1;r.rv++;e.preventDefault()}else if(e.key==='Backspace'&&r.car.col>0){r.L[r.car.line]=ln.slice(0,r.car.col-1)+ln.slice(r.car.col);r.car.col--;r.dirty=1;r.rv++}
@@ -1264,7 +1036,7 @@ document.addEventListener('keydown',e=>{const tag=document.activeElement&&docume
 addEventListener('resize',()=>{LIVE&&LIVE.lay()});
 
 /* notas y avisos */
-const NOTES={grid:['En reposo, cada sala es una captura tramada que se renueva cada pocos segundos con un barrido. Nada más se mueve.','Solo sube y se anima lo que te espera: la pregunta de Kai, con la matriz de puntos.','Solo las salas con escritorio o móvil tienen pantalla, y está borrosa hasta que pulsas el ojo. Las de terminal son una fila con su última línea.','Abre una sala para verla trabajar en directo. «Nueva sala» abre el formulario o el archivo rooms/*.toml.'],
+const NOTES={grid:['En reposo, cada sala es una captura tramada que se renueva cada pocos segundos con un barrido. Nada más se mueve.','Solo sube y se anima lo que te espera: la pregunta de Kai, con la matriz de puntos.','Solo las salas con escritorio o móvil tienen pantalla, y está borrosa hasta que pulsas el ojo. Las de terminal son una fila con su última línea.','Abre una sala para verla trabajar en directo. Las salas se crean desde el chat o los ajustes, no desde aquí.'],
  live:['Al abrir, la matriz de puntos se enciende desde el centro y se disuelve en el directo mientras se monta el túnel.','Abajo a la izquierda, la cámara de cada agente; la tira de terminal pone la cara de quien escribe.','En un panel estrecho, «Dentro» despliega quién está, la conversación, la red y los snapshots.','Tomar el control pausa a los agentes; al devolverlo, tu nota llega al agente.']};
 function notes(k){const n=$('#notes');n.innerHTML=`<h4><span>QUÉ VES · POR QUÉ</span><span>${n.classList.contains('min')?'+':'−'}</span></h4><ul>${NOTES[k].map(x=>'<li>'+x+'</li>').join('')}</ul>`;n._k=k}
 $('#notes').onclick=()=>{$('#notes').classList.toggle('min');notes($('#notes')._k)};
@@ -1282,7 +1054,7 @@ function loop(ms){if(t0===null)t0=ms;now=WARM+(ms-t0)/1000;
  if(ms-last1>1000){last1=ms;live1s();ROOMS.forEach(r=>{const c=r.cpu;c.push(Math.max(4,Math.min(96,c.at(-1)+(Math.random()-.45)*18+(r.busy?14:0))));c.shift();r.netH.push(Math.max(0,Math.min(100,r.netH.at(-1)+(Math.random()-.5)*20)));r.netH.shift()});if(LIVE)liveChat()}
  requestAnimationFrame(loop)}
 Promise.all(['vendor/lucide-sprite.svg','vendor/logos-sprite.svg'].map(u=>fetch(u).then(r=>r.text()))).then(([a,b])=>{document.body.insertAdjacentHTML('afterbegin','<div style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">'+a+b+'</div>');
- $('#newb').innerHTML=I('plus','s')+'Nueva sala';const tb=$('#toneb'),setTone=on=>{document.body.classList.toggle('tone',on);tb.innerHTML=I('sparkles','s')+(on?'Tonos':'Monocromo');tb.setAttribute('aria-pressed',on);try{localStorage.setItem('sg-tone',on?1:0)}catch(x){}};setTone(/tone=1/.test(location.search)||localStorage.getItem('sg-tone')==='1');tb.onclick=()=>setTone(!document.body.classList.contains('tone'));$('#newb').onclick=()=>newRoom();
+ const tb=$('#toneb'),setTone=on=>{document.body.classList.toggle('tone',on);tb.innerHTML=I('sparkles','s')+(on?'Tonos':'Monocromo');tb.setAttribute('aria-pressed',on);try{localStorage.setItem('sg-tone',on?1:0)}catch(x){}};setTone(/tone=1/.test(location.search)||localStorage.getItem('sg-tone')==='1');tb.onclick=()=>setTone(!document.body.classList.contains('tone'));
  for(let t=0;t<WARM;t+=.05){now=t;ROOMS.forEach(runSeq)}now=WARM;
  buildWall();notes('grid');
  setTimeout(()=>say('Jefe','todos','buenos días: hoy cerramos el pago en un paso'),900);requestAnimationFrame(loop)});
