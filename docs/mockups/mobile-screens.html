@@ -29,48 +29,48 @@ figcaption a:hover{color:var(--text-2)}
 <div id="out"></div>
 <script>
 const S=[
- ['Arranque',[
-  ['boot','Carga','Igual que el escritorio: el logo se dibuja con puntos.'],
-  ['scan','Escanear','Visor de cámara sobre el QR del ordenador.'],
-  ['verify','Verificar','Código de 6 cifras para escribir en el ordenador.'],
-  ['ready','Listo','Equipo, latencia y cifrado.']]],
- ['Conversación',[
-  ['chat','Conversación activa','La app abre aquí: no se empiezan conversaciones nuevas.'],
-  ['convs','Conversaciones del proyecto','Cambiar a otra existente.'],
-  ['thinking','Pensando','Matriz 7×7 y estado con scramble.'],
-  ['delivery','Entrega','Ticket con Ver cambios o Aprobar.'],
-  ['approved','Aprobado','Aprobar se come a Ver cambios.'],
-  ['artifactcard','Artefacto en el hilo','El informe del día como tarjeta.'],
-  ['dictation','Dictado','Borde inferior vivo de puntos.']]],
- ['Compositor',[
-  ['files','Con adjuntos','Solo +, jefe con esfuerzo, micro y enviar.'],
-  ['ultra','Ultra activo','Borde de hormigas y chip ULTRA.'],
-  ['attach','Adjuntar','Cámara, fotos y archivos.'],
-  ['effort','Jefe y esfuerzo','Modelo arriba y la pista del escritorio.'],
-  ['effort-ultra','Esfuerzo ultra','Ultra es el último nivel.'],
-  ['model','Modelo del jefe','Por proveedor, con precio y cuota.']]],
- ['Llamada',[
-  ['call','Llamada con el jefe','Esfera de puntos, subtítulos y Colgar.'],
-  ['callcard','Llamada transcrita','Al colgar queda en el hilo.']]],
- ['Oficina y equipos',[
-  ['office','Oficina','La lista del equipo con su estado.'],
-  ['office-live','Oficina en directo','Sus pantallas en tiempo real; toca una para entrar.'],
-  ['room','Sala','Pantalla, terminal y control.'],
-  ['teams','Equipos','Los ordenadores: CPU, RAM, salas y despertar.'],
-  ['waiting','Te esperan','Preguntas, entregas y límites.'],
-  ['diff','Ver cambios','El diff de la entrega.']]],
- ['Navegación',[
-  ['drawer','Lateral','Pestañas arriba y los proyectos en lista.'],
-  ['project','Proyecto','Conversaciones, equipo e instrucciones.'],
-  ['connectors','Conectores','Encender y apagar; se añaden en el ordenador.'],
-  ['artifact','Artefacto','Informe del día.']]],
- ['Ajustes y avisos',[
-  ['settings','Ajustes','A pantalla completa, con el jefe explicando.'],
-  ['set-avisos','Avisos','Vista previa, canales por tipo y no molestar.'],
-  ['set-look','Apariencia','Blanco y negro o tonos.'],
-  ['set-voz','Voz del jefe','Voz, velocidad y prueba.'],
-  ['banner','Aviso dentro de la app','Mascota con insignia y acciones.'],
-  ['lock','Pantalla de bloqueo','Actividad en vivo, entrega, pregunta y límite.']]]];
+ ['Entrar',[
+  ['boot','Arranque','La singularidad gira en trama de puntos.'],
+  ['scan','Escanear','Apunta al código del PC. Solo una vez.'],
+  ['verify','Verificar','Al confirmarlo en el PC, las cifras se funden.']]],
+ ['Inicio',[
+  ['home','Inicio','La app abre aquí. Toca el fondo y cambia.'],
+  ['homeact','Actividad','Más abajo, lo gastado y cuándo.'],
+  ['drawer','Lateral','De Inicio a cualquier conversación.']]],
+ ['Chat',[
+  ['chat','Chat con el jefe','Se llega por el lateral o escribiendo en Inicio.'],
+  ['plan','Plan abierto','Plegado solo enseña el paso actual.'],
+  ['steps','Pensando','Enseña los pasos y luego los recoge.'],
+  ['mention','Mencionar','Con @ se lo pides a alguien.'],
+  ['boss','El jefe','Esfuerzo y modelo, tocando el título.'],
+  ['ultra','Ultra','El esfuerzo máximo.'],
+  ['menu','Opciones del mensaje','Dejando el dedo encima.'],
+  ['report','Informe del día','Lo escribe el jefe si se lo pides.'],
+  ['dictation','Dictado','El borde de puntos del escritorio.'],
+  ['attach','Adjuntar','Foto, imagen o archivo.'],
+  ['files','Con adjunto','El micro pasa a ser enviar.'],
+  ['empty','Conversación nueva','En un proyecto que ya existe.'],
+  ['error','Error','Reintentar o usar otro modelo.'],
+  ['offline','PC apagado','Lo último que se supo, sin enviar.']]],
+ ['Equipo',[
+  ['tab','Equipo en pestaña','La otra forma, se elige en Ajustes.'],
+  ['office','Oficina','Un dedo mueve, dos amplían.'],
+  ['agent','Tocar a alguien','Qué hace, escribirle o llamarle.'],
+  ['list','Sin 3D','Si el teléfono no puede con la oficina.'],
+  ['kai','Chat con un agente','Igual que el del jefe.'],
+  ['callkai','Llamada','Al colgar queda transcrita en su chat.']]],
+ ['Te esperan',[
+  ['diff','Ver cambios','Solo lectura: aprobar o devolver.'],
+  ['reject','Devolver','Con una nota para quien lo hizo.'],
+  ['done','Resuelto','Cada decisión se queda en una línea.'],
+  ['banner','Aviso en la app','Toca para abrir, sube para quitar.'],
+  ['lock','Pantalla de bloqueo','Se responde sin abrir la app.']]],
+ ['Ajustes',[
+  ['settings','Ajustes','Una sola pantalla, con siete fondos.'],
+  ['voice','Voz del jefe','Se prueba al elegirla.'],
+  ['home&tone=1','Con color','Resalta mascotas y estados.'],
+  ['chat&theme=oled','Tema OLED','Negro puro.'],
+  ['chat&theme=light','Tema claro','Blanco roto.']]]];
 let n=0;document.getElementById('out').innerHTML=S.map(([h,L])=>`<h2>${h}</h2><div class="g">${L.map(([k,t,d])=>`<figure><div class="f"><div><iframe loading="lazy" src="mobile.html?s=${k}" title="${t}"></iframe></div></div><figcaption><b>${t}<i>${String(++n).padStart(2,'0')}</i></b><span>${d}</span><a href="mobile.html?s=${k}" target="_blank">?s=${k}</a></figcaption></figure>`).join('')}</div>`).join('');
 </script>
 </body></html>

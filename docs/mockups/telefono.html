@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Singular · Probar en un teléfono</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Envoltorio de mobile.html: marco, barra de estado, teclado y ratón que se comporta como un dedo. La app no cambia. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:oklch(.27 .003 260);color:oklch(.93 .003 260);font:15px/1.4 "Funnel Sans",system-ui,sans-serif;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#mesa{position:absolute;inset:0 0 64px;display:grid;place-items:center}
+#tel{position:absolute;left:50%;top:50%;margin:calc(var(--h)*-.5px - 10px) 0 0 calc(var(--w)*-.5px - 10px);width:calc(var(--w)*1px + 20px);height:calc(var(--h)*1px + 20px);padding:10px;border-radius:52px;background:#08090a;box-shadow:0 0 0 1.5px oklch(.42 .003 260),0 30px 70px oklch(.1 0 0/.55)}
+#tel::after{content:"";position:absolute;right:-4px;top:168px;width:3px;height:74px;border-radius:0 3px 3px 0;background:oklch(.42 .003 260)}
+#pan{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#131416;isolation:isolate}
+#app{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .25s}
+#app.si{opacity:1}
+/* la barra de estado va en negativo sobre lo que haya debajo: vale para tema claro y oscuro */
+.sis{position:absolute;z-index:2;pointer-events:none;mix-blend-mode:difference;color:#ddd}
+#est{left:0;right:0;top:0;height:40px;padding:4px 26px 0;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+#est svg{height:13px;display:block}
+#gest{left:50%;bottom:8px;width:124px;height:4px;margin-left:-62px;border-radius:2px;background:#ccc}
+#cam{position:absolute;z-index:3;left:50%;top:12px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#000;pointer-events:none}
+.giro #est{display:none}.giro #cam{left:12px;top:50%;margin:-10px 0 0}
+/* teclado */
+#tec{position:absolute;z-index:1;left:0;right:0;bottom:0;height:var(--kh);padding:8px 5px 26px;background:oklch(.24 .003 260);display:grid;grid-template-rows:repeat(4,1fr);gap:8px;transform:translateY(100%);visibility:hidden;transition:transform .26s cubic-bezier(.22,1,.36,1),visibility 0s .26s}
+.esc #tec{transform:none;visibility:visible;transition-delay:0s}
+#tec div{display:flex;gap:5px;justify-content:center}
+#tec button{flex:1 1 0;max-width:34px;border-radius:7px;background:oklch(.34 .003 260);font-size:19px;min-width:0}
+#tec button.x{flex:1.5 1 0;max-width:54px;background:oklch(.29 .003 260);font-size:14px}
+#tec button.sp{flex:5 1 0;max-width:none;font-size:14px}
+#tec button:active,#tec button.on{background:oklch(.93 .003 260);color:oklch(.16 .003 260)}
+.giro #tec button{max-width:none}
+.claro #tec{background:oklch(.87 .004 90);color:oklch(.22 .004 90)}.claro #tec button{background:oklch(.98 .003 90)}.claro #tec button.x{background:oklch(.8 .004 90)}.claro #tec button:active,.claro #tec button.on{background:oklch(.22 .004 90);color:oklch(.97 .003 90)}
+/* mandos fuera del teléfono */
+#man{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 12px}
+#man button{height:40px;padding:0 14px;border-radius:9px;color:oklch(.8 .003 260);white-space:nowrap}
+#man button:hover{background:oklch(.33 .003 260);color:oklch(.97 0 0)}
+#man i{width:1px;height:20px;background:oklch(1 0 0/.16);margin:0 8px}
+@media (max-width:560px){#man button{padding:0 9px;font-size:14px}#man i{margin:0 2px}}
+@media (prefers-reduced-motion:reduce){#tec,#app{transition:none}}
+</style>
+</head>
+<body>
+<div id="mesa"><div id="tel"><div id="pan">
+  <iframe id="app" title="Singular en el móvil"></iframe>
+  <div id="tec" aria-hidden="true"></div>
+  <div id="est" class="sis"><span id="hora"></span><svg viewBox="0 0 50 13" fill="currentColor"><path d="M0 13h2.6V9H0zM4.2 13h2.6V6H4.2zM8.4 13H11V3H8.4zM12.6 13h2.6V0h-2.6z"/><rect x="24.6" y=".6" width="22" height="11.8" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="26.6" y="2.6" width="14" height="7.8" rx="1.8"/><rect x="47.8" y="4.4" width="1.8" height="4.2" rx=".9"/></svg></div>
+  <div id="gest" class="sis"></div><div id="cam"></div>
+</div></div></div>
+<nav id="man" aria-label="Mandos del teléfono"><button id="bat" title="El botón atrás de Android (Esc)">Atrás</button><button id="blo">Bloquear</button><button id="gir">Girar</button><i></i><button id="tam" title="Cambiar de tamaño de teléfono"></button><button id="rei" title="Vuelve al arranque sin tocar los ajustes">Reiniciar</button></nav>
+<script>
+// en un teléfono de verdad no hace falta el marco
+if(matchMedia('(pointer:coarse) and (max-width:600px)').matches)location.replace('mobile.html'+location.search);
+const $=s=>document.querySelector(s),F=$('#app'),tel=$('#tel'),pan=$('#pan');
+// la app vive dentro de un iframe del mismo servidor; abierto como archivo suelto no se puede tocar
+const OK=/^https?:$/.test(location.protocol);if(!OK)$('#pan').insertAdjacentHTML('beforeend','<p style="position:absolute;inset:0;display:grid;place-content:center;gap:10px;padding:32px;text-align:center;color:#bbb;z-index:4">Ábrelo desde el servidor de los mockups:<b style="color:#eee;user-select:text">http://127.0.0.1:4317/telefono.html</b></p>');
+const TAM=[['Mediano',390,844],['Pequeño',360,640],['Grande',430,932]];let ti=0,giro=0;
+const W=()=>F.contentWindow,capas=()=>{try{return W().eval('ST.length')}catch(e){return 0}}; // ST es un const de la app
+function medir(){const[n,a,b]=TAM[ti],w=giro?b:a,h=giro?a:b;tel.style.setProperty('--w',w);tel.style.setProperty('--h',h);pan.style.setProperty('--kh',(giro?190:284)+'px');document.body.classList.toggle('giro',!!giro);
+  const k=Math.min(1,(innerHeight-64-28)/(h+20),(innerWidth-24)/(w+20));tel.style.transform=`scale(${k})`;$('#tam').textContent=`${n} ${a} × ${b}`;bordes()}
+// zonas seguras, como las daría el sistema
+function bordes(){const d=F.contentDocument;if(!d||!d.documentElement)return;const s=d.documentElement.style;s.setProperty('--st',giro?'0px':'36px');s.setProperty('--sb',document.body.classList.contains('esc')?'0px':'18px');s.setProperty('--sl',giro?'34px':'0px')}
+
+/* ---------- El ratón hace de dedo ---------- */
+const DEDO=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"><circle cx="15" cy="15" r="12" fill="rgba(128,128,128,.35)" stroke="white" stroke-opacity=".85" stroke-width="1.5"/></svg>')}") 15 15,pointer`;
+function dedo(w,arrastra){const d=w.document;Object.defineProperty(w.PointerEvent.prototype,'pointerType',{get:()=>'touch'});
+  const st=d.createElement('style');st.textContent=`*{cursor:${DEDO}!important;scrollbar-width:none!important}*::-webkit-scrollbar{display:none}body{user-select:none;-webkit-user-select:none}textarea,input{user-select:text;-webkit-user-select:text}`;d.head.append(st);
+  if(!arrastra)return;let S=null,raf=0;
+  const cabe=(e,y)=>{const c=w.getComputedStyle(e);return y?/auto|scroll/.test(c.overflowY)&&e.scrollHeight>e.clientHeight+1:/auto|scroll/.test(c.overflowX)&&e.scrollWidth>e.clientWidth+1};
+  const busca=(e,y)=>{while(e&&e.nodeType===1){if(cabe(e,y))return e;e=e.parentElement}};
+  d.addEventListener('dragstart',e=>e.preventDefault());
+  d.addEventListener('pointerdown',e=>{cancelAnimationFrame(raf);S=e.button||e.target.closest('textarea,input,.trk,.grab')?null:{x:e.clientX,y:e.clientY,t:e.target,v:0,at:e.timeStamp}},true);
+  d.addEventListener('pointermove',e=>{if(!S||!e.buttons)return;const dx=e.clientX-S.x,dy=e.clientY-S.y;
+    if(!S.eje){if(Math.hypot(dx,dy)<8)return;S.eje=Math.abs(dy)>Math.abs(dx)?'y':'x';S.el=busca(S.t,S.eje==='y');S.mov=1;if(S.el){S.sn=S.el.style.scrollSnapType;S.el.style.scrollSnapType='none'}}
+    if(S.el){const q=S.eje==='y'?dy:dx;S.el[S.eje==='y'?'scrollTop':'scrollLeft']-=q;S.v=.6*S.v+.4*q/Math.max(1,e.timeStamp-S.at)}S.x=e.clientX;S.y=e.clientY;S.at=e.timeStamp},true);
+  const suelta=s=>{if(s.el)s.el.style.scrollSnapType=s.sn||''};
+  const fin=e=>{if(!S)return;const s=S;S=null;if(!s.mov)return;
+    if(s.el){const para=c=>{c.stopPropagation();c.preventDefault()};d.addEventListener('click',para,{capture:true,once:true});setTimeout(()=>d.removeEventListener('click',para,true),60);
+      if(e.timeStamp-s.at>60)return suelta(s);let v=s.v*16;(function f(){if(Math.abs(v)<.3)return suelta(s);s.el[s.eje==='y'?'scrollTop':'scrollLeft']-=v;v*=.95;raf=requestAnimationFrame(f)})()}};
+  d.addEventListener('pointerup',fin,true);d.addEventListener('pointercancel',()=>{if(S)suelta(S);S=null},true)}
+
+/* ---------- Teclado ---------- */
+const T=$('#tec');let may=0;
+[[...'qwertyuiop'],[...'asdfghjklñ'],['⇧',...'zxcvbnm','⌫'],['@',',','espacio','.','ocultar']].forEach(L=>{const r=document.createElement('div');L.forEach(c=>{const b=document.createElement('button');b.tabIndex=-1;b.textContent=c;b.dataset.c=c;if('⇧⌫@,.ocultar'.includes(c)&&!/^[a-z]$/.test(c))b.className='x';if(c==='espacio')b.className='sp';r.append(b)});T.append(r)});
+const mays=v=>{may=v;T.querySelectorAll('button').forEach(b=>{const c=b.dataset.c;if(/^[a-zñ]$/.test(c))b.textContent=v?c.toUpperCase():c;if(c==='⇧')b.classList.toggle('on',!!v)})};
+T.onpointerdown=e=>{e.preventDefault();const b=e.target.closest('button');if(!b)return;const c=b.dataset.c,d=F.contentDocument;
+  if(c==='⇧')return mays(!may);if(c==='ocultar')return d.activeElement.blur();
+  if(c==='⌫')d.execCommand('delete');else d.execCommand('insertText',false,c==='espacio'?' ':may?c.toUpperCase():c);if(may)mays(0)};
+T.onmousedown=e=>e.preventDefault();
+let tt=0;const teclado=v=>{clearTimeout(tt);tt=setTimeout(()=>{document.body.classList.toggle('esc',v);F.style.height=v?`calc(100% - ${getComputedStyle(pan).getPropertyValue('--kh')})`:'';bordes()},v?0:90)};
+
+/* ---------- La app dentro ---------- */
+F.onload=()=>{const w=W(),d=w.document;bordes();dedo(w,1);F.classList.add('si');
+  d.addEventListener('load',e=>{if(e.target.tagName==='IFRAME')dedo(e.target.contentWindow)},true);
+  d.addEventListener('focusin',e=>teclado(e.target.matches('textarea,input')));d.addEventListener('focusout',()=>{if(!d.activeElement.matches('textarea,input'))teclado(false)});
+  d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();atras()}},true);
+  const tema=()=>document.body.classList.toggle('claro',d.documentElement.dataset.theme==='light');tema();new MutationObserver(tema).observe(d.documentElement,{attributeFilter:['data-theme']})};
+function atras(){if(!OK)return;if(document.body.classList.contains('esc'))return F.contentDocument.activeElement.blur();if(capas())W().history.back();else if(!W().eval('HOME'))W().setHome(1)}
+$('#bat').onclick=atras;addEventListener('keydown',e=>{if(e.key==='Escape')atras()});
+$('#blo').onclick=()=>{if(OK&&!F.contentDocument.querySelector('.lock,.boot,.pair'))W().openLock()};
+$('#gir').onclick=()=>{giro=!giro;medir()};$('#tam').onclick=()=>{ti=(ti+1)%TAM.length;medir()};
+$('#rei').onclick=()=>{F.classList.remove('si');document.body.classList.remove('esc');F.style.height='';const n=capas();if(n)W().history.go(-n);setTimeout(()=>W().location.reload(),n?250:0)};
+const hora=()=>$('#hora').textContent=new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});hora();setInterval(hora,5000);
+addEventListener('resize',medir);medir();if(OK)F.src='mobile.html'+location.search;
+</script>
+</body>
+</html>

@@ -290,8 +290,10 @@ kbd{font-family:var(--mono);font-size:10px;font-weight:300;color:var(--text-3);p
 
 /* Inicio */
 .home{overflow:auto;position:relative}
-.field{position:absolute;inset:0 0 auto;height:420px;pointer-events:none;-webkit-mask-image:radial-gradient(70% 90% at 50% 0,#000 20%,transparent 75%);mask-image:radial-gradient(70% 90% at 50% 0,#000 20%,transparent 75%)}
-.home .wrap{position:relative;max-width:760px;margin:0 auto;padding:72px 32px 64px;display:flex;flex-direction:column;gap:44px}
+/* Fondos en semitono (vendor/fondos.js): arriba del Inicio y del chat vacío, se apagan antes del texto */
+.hfondo{position:absolute;left:0;top:0;width:100%;height:var(--fh);display:block}
+.home{--fh:clamp(320px,50vh,560px)}.home.nof .hfondo{display:none}
+.home .wrap{position:relative;max-width:760px;margin:0 auto;padding:calc(var(--fh) - 170px) 32px 64px;display:flex;flex-direction:column;gap:44px}
 .hello{display:flex;flex-direction:column;gap:6px}
 .hello .m{letter-spacing:.08em}
 .hello h1{font-size:32px;font-weight:500;letter-spacing:-.02em;line-height:1.15}
@@ -392,7 +394,8 @@ kbd{font-family:var(--mono);font-size:10px;font-weight:300;color:var(--text-3);p
 .logs .t{color:var(--text-4)}.logs .w{color:var(--text)}
 .logs div.new{animation:enter .35s var(--eo) both,flash 1.4s ease-out}
 @keyframes flash{from{background:var(--hover)}}
-.empty{display:flex;flex-direction:column;gap:16px;align-items:flex-start;padding:40px 0 0}
+.empty{display:flex;flex-direction:column;gap:16px;align-items:flex-start;padding:40px 0 0;position:relative}
+.empty .hfondo{--fh:250px;top:-40px;left:-40px;width:calc(100% + 80px);z-index:-1}.empty:has(.hfondo){padding-top:190px;isolation:isolate}.nof .empty .hfondo{display:none}.nof .empty{padding-top:40px}
 .empty h2{font-size:22px;font-weight:500;letter-spacing:-.01em}
 .sugg{display:flex;flex-direction:column;gap:6px;align-self:stretch}
 .sugg button{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:var(--r2);background:var(--raised);color:var(--text-2);text-align:left;transition:background var(--t1),color var(--t1)}
@@ -932,6 +935,9 @@ body:not(.masc-color) .masc svg{filter:grayscale(1) contrast(1.05)}
 .sgrp>.lab2 .t3{font-size:12.5px}
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.fpk{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.fpk .pick{padding:5px;gap:5px}.fpk canvas{display:block;width:100%;aspect-ratio:16/10;border-radius:calc(var(--r2) - 3px);background:var(--base)}.fpk .pcap{padding:0 3px 1px;font-size:12.5px}
+.fpk .none{display:grid;place-items:center;aspect-ratio:16/10;border-radius:calc(var(--r2) - 3px);background:var(--base);color:var(--text-4)}
 .pick{border-radius:var(--r2);padding:8px;text-align:left;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow var(--t1),transform var(--t2) var(--eo);display:flex;flex-direction:column;gap:8px}
 .pick:hover{transform:translateY(-2px)}
 .pick.on{box-shadow:inset 0 0 0 1.5px var(--text)}
@@ -2443,7 +2449,7 @@ body:not(.shownotes) .notes{opacity:0;transform:translateY(8px);pointer-events:n
 <div class="tip" id="tip"></div><div class="ctip" id="ctip"></div>
 <aside class="notes" id="notes"></aside>
 
-<script src="vendor/crew/crew.js"></script><script src="vendor/crew/clips.js"></script><script src="vendor/crew/characters.js"></script><script src="vendor/crew/render.js"></script>
+<script src="vendor/crew/crew.js"></script><script src="vendor/crew/clips.js"></script><script src="vendor/crew/characters.js"></script><script src="vendor/crew/render.js"></script><script src="vendor/fondos.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2512,7 +2518,7 @@ espera:`
  <div class="decide"><div class="h"><b>${I('users','s')}El jefe quiere contratar 2 desechables</b><span class="m">modo default</span></div>
   <div class="t2">Para paralelizar los tests de pago y de envío. Nemotron 3.5 Super en la sala laboratorio.</div>
   <div class="acts"><button class="btn solid">Permitir</button><button class="btn line">Siempre en este proyecto</button><button class="btn">Denegar</button></div></div>`,
-vacio:`<div class="empty"><div class="dm big glyph" id="glyph"></div><span class="m">BLOG · CHAT NUEVO</span><h2>¿Qué hacemos en blog?</h2><div class="t2">El jefe conoce el repo y a tu equipo: Leo (documentación) y Ana (programación). Pídele algo y él lo reparte.</div>
+vacio:`<div class="empty"><canvas class="hfondo" aria-hidden="true"></canvas><div class="dm big glyph" id="glyph"></div><span class="m">BLOG · CHAT NUEVO</span><h2>¿Qué hacemos en blog?</h2><div class="t2">El jefe conoce el repo y a tu equipo: Leo (documentación) y Ana (programación). Pídele algo y él lo reparte.</div>
  <div class="sugg stg"><button style="--i:1">${I('log-in')}Arregla el login que falla en móvil${I('arrow-right','go')}</button><button style="--i:2">${I('book-open')}Escribe la newsletter de esta semana${I('arrow-right','go')}</button><button style="--i:3">${I('package')}Revisa qué dependencias están obsoletas${I('arrow-right','go')}</button></div></div>`,
 cargando:`<div class="you">Migra la base de datos a Postgres.</div>
  <div><div class="who-h">${AV('Jefe')}<b>Jefe</b><span class="m">3 s</span></div>
@@ -2664,7 +2670,7 @@ function isoSVG(small){
 
 /* ---------- Pantallas ---------- */
 const SCREENS={
- inicio:{home:1,notes:['El compositor se presenta escribiendo ideas, una tras otra. Al hacer clic, desaparece y escribes tú.','Actividad: el total cuenta hacia arriba y se traduce a algo humano (Quijotes, Biblias, horas de lectura).','30 días en barras, 6 meses en mapa de calor. Pasa el ratón por un día.','El fondo es un campo de puntos tramado, como en las referencias de dither.']},
+ inicio:{home:1,notes:['El compositor se presenta escribiendo ideas, una tras otra. Al hacer clic, desaparece y escribes tú.','Actividad: el total cuenta hacia arriba y se traduce a algo humano (Quijotes, Biblias, horas de lectura).','30 días en barras, 6 meses en mapa de calor. Pasa el ratón por un día.','El fondo es una forma en semitono (17 en vendor/fondos.js): cambia sola cada 16 s o con un clic, reacciona al ratón y se elige en Ajustes › Apariencia.']},
  chat:{pane:'Oficina',msgs:'base',notes:['Capas en vez de líneas; solo lleva borde lo que pide una decisión.','El estado se lee por forma: rayas que avanzan (trabajando), discontinuo que parpadea (te espera), relleno (hecho).','Abajo, el pensamiento en vivo: una sola franja como en Claudussy. Ctrl J o clic para abrirla.']},
  sala:{pane:'Salas',msgs:'base',drawer:1,notes:['La pestaña Salas es room.html en calma: capturas tramadas, solo se mueve lo que te espera; el directo, al abrir una sala.','Los cursores se mueven: relleno, contorno y discontinuo, sin color.','Pensamiento en vivo desplegado: carriles por empleado a la izquierda, un único flujo a la derecha que se va escribiendo.']},
  bandeja:{pane:'Bandeja',msgs:'base',notes:['Las comprobaciones se dibujan al entrar; el diff aparece línea a línea.']},
@@ -2701,6 +2707,7 @@ function render(name){
   if(s.slash){$('#cbox').insertAdjacentHTML('afterbegin',`<div class="slash"><div>${I('at-sign','s')}<span>/say <span class="t3">empleado</span></span><span class="m">hablar directo</span></div><div>${I('arrow-up-down','s')}<span>/mode</span><span class="m">cambiar modo</span></div><div>${I('users','s')}<span>/new</span><span class="m">crear empleado</span></div><div>${I('monitor','s')}<span>/room</span><span class="m">abrir sala</span></div></div>`);$('#cin').value='/';$('#cbox').classList.add('has')}
   composer($('#cbox'),['Escribe al jefe. @ menciona, / comandos'],g,true);
   setPane(s.pane,g);
+  const ve=$('#msgs .empty .hfondo');if(ve)fondo(ve,FP.k||'seda',{s:trama,touch:ve.parentElement,c:[.78,.4,.9],y:[.35,.95,0]});
   if($('#glyph'))glyph($('#glyph'),g);
   if($('#scr'))scramble($('#scr'),['leyendo el repo','buscando migraciones','contando tablas: 14','planificando el reparto'],g);
 }
@@ -3203,7 +3210,7 @@ function home(g){
   scrambleOnce($('#hq'),'¿Qué construimos hoy?');
   composer($('#hbox'),['Cuéntame tu próxima idea','Rediseña el checkout para pagar en un paso','Investiga por qué el login falla en móvil','Monta un bot que resuma mis correos cada mañana','Compara tres modelos de embeddings con mis datos'],g);
   $$('.starters button').forEach((b,i)=>b.style.setProperty('--i',i));
-  field($('#fieldc'),g);
+  homeFondo(g);
   countUp($('#tot'),12.4,1400,v=>v.toFixed(1).replace('.',','));
   const eq=$('#eq ul');let ei=0;(function rot(){setTimeout(()=>{if(g!==GEN)return;ei=(ei+1)%eq.children.length;eq.style.transform=`translateY(${-22*ei}px)`;rot()},3000)})();
   chart(1,g);
@@ -3222,6 +3229,15 @@ function chart(mode,g){
       let col=0;(function sweep(){if(g!==GEN)return;for(let r=0;r<7;r++){const c=cells[col*7+r];if(c){setTimeout(()=>{c.classList.add('sw');setTimeout(()=>c.classList.remove('sw'),260)},r*40)}}col++;if(col<W)setTimeout(sweep,45);else{col=0;setTimeout(sweep,6000)}})()},1500)}
   const tip=$('#ctip');$$('#chart [data-t]').forEach(e=>{e.onmouseenter=()=>{const r=e.getBoundingClientRect();tip.textContent=e.dataset.t;tip.style.left=r.left+r.width/2+'px';tip.style.top=r.top+'px';tip.classList.add('on')};e.onmouseleave=()=>tip.classList.remove('on')});
 }
+/* Fondo del Inicio: el elegido en Ajustes o uno distinto cada vez; un clic en el fondo pasa al siguiente, punto a punto */
+const FP={k:'',s:'fina'};try{Object.assign(FP,JSON.parse(localStorage.getItem('sg-fondo')||'{}'))}catch(e){}
+const fpSave=()=>{try{localStorage.setItem('sg-fondo',JSON.stringify(FP))}catch(e){}document.body.classList.toggle('nof',FP.k==='no')};fpSave();
+const trama=()=>({fina:3.2,media:4.4,gruesa:6.2})[FP.s]||3.2;let FH=null,fhi=Math.random()*FONDOS.length|0;
+function homeFondo(g){const H=$('.home'),cv=$('#fieldc'),he=$('.home .hello');H.classList.toggle('nof',FP.k==='no');
+  FH=fondo(cv,FP.k&&FP.k!=='no'?FP.k:FONDOS[fhi=(fhi+1)%FONDOS.length][0],{s:trama,touch:H,c:[.74,.4,1],y:h=>{const e=Math.min(1,(he.offsetTop-6)/h);return[Math.max(.05,e-.5),e,0]}});
+  const otro=()=>{if(FP.k)return;fhi=(fhi+1)%FONDOS.length;FH.set(FONDOS[fhi][0])};
+  H.addEventListener('click',e=>{if(!FP.k&&!e.target.closest('button,textarea,input,a,[data-go],.box,.act,.split,.lst,h1')&&e.clientY-cv.getBoundingClientRect().top<cv.clientHeight)otro()});
+  (function v(){setTimeout(()=>{if(g!==GEN)return;if(!document.hidden&&!RM)otro();v()},16000)})()}
 /* Campo de puntos tramado (dither) */
 let COL='#ddd';const colSync=()=>COL=getComputedStyle(document.body).color;
 function field(cv,g){const x=cv.getContext('2d');function fit(){const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;x.setTransform(d,0,0,d,0,0)}fit();colSync();let last=0,mx=-999,my=-999,mr=0;
@@ -3439,10 +3455,11 @@ const PAGES={
      +grp(1,'Respuestas','',`<div class="swrow"><div>Idioma de las respuestas</div><div class="seg"><span class="th"></span><button class="on">Como yo</button><button>Español</button><button>English</button></div></div><div class="swrow"><div>Modo de trabajo por defecto</div><div class="seg"><span class="th"></span><button>Preguntar</button><button>Plan</button><button class="on">Auto</button></div></div>`+tg('Puntos de control automáticos','Uno antes de cada mensaje tuyo, para volver atrás con el código.',1))
      +grp(2,'Equipo','',`<div class="swrow"><div>Recursión<div class="t3">Que los empleados contraten a otros para repartir su parte.</div></div><div style="display:flex;gap:16px;align-items:center"><span class="chainx off" id="rch">${MZ('opus')}${I('arrow-right','s')}${MZ('mini')}${I('arrow-right','s')}${MZ('tensor')}</span><button class="tgl" id="rtg" aria-label="Recursión"></button></div></div>`+tg('Revisor automático','Un segundo modelo revisa cada entrega antes de que llegue a ti.',0)+`<div class="swrow"><div>Si falla un proveedor</div><div class="seg"><span class="th"></span><button class="on">Preguntarme</button><button>Usar el siguiente</button></div></div>`),
    Apariencia:()=>grp(0,'Tema','Con barrido circular al cambiar.',`<div class="cards3">${[['','Oscuro','moon'],['oled','OLED','contrast'],['light','Claro','sun']].map(([t,n,ic])=>`<button class="pick ${t===th?'on':''}" data-th="${t}"><div class="tmini" data-theme="${t||'dark'}"><div class="r"><i></i><i></i><i></i></div><div class="w"><i class="t"></i><i></i><i style="width:70%"></i><div class="bx"></div></div></div><div class="pcap"><span style="display:flex;gap:7px;align-items:center">${I(ic,'s')}${n}</span><span class="ok">${I('check','s')}</span></div></button>`).join('')}</div>`)
-     +grp(1,'Mascotas','En la oficina siempre van a color.',`<div class="cards2">${[['mono','Monocromo','Encajan con la marca'],['cl','Coloridas','Por toda la app']].map(([k,n,d],i)=>`<button class="pick ${(i===1)===mc?'on':''}" data-mc="${i}"><div class="crewl ${k}">${['opus','mini','tensor','qwen','sol'].map(c=>MZ(c,['idle','type','think','idle','walk'][['opus','mini','tensor','qwen','sol'].indexOf(c)])).join('')}</div><div class="pcap"><span>${n} <span class="t3">· ${d}</span></span><span class="ok">${I('check','s')}</span></div></button>`).join('')}</div>`)
-     +grp(2,'Densidad','',`<div class="cards3">${[['Compacta',3],['Normal',6],['Amplia',10]].map(([n,gp],i)=>`<button class="pick ${i===1?'on':''}" data-pk="dens"><div class="dens" style="--g:${gp}px"><i></i><i></i><i></i></div><div class="pcap"><span>${n}</span><span class="ok">${I('check','s')}</span></div></button>`).join('')}</div>`)
-     +grp(3,'Indicadores de progreso','Los que verás mientras el equipo trabaja.',`<div class="ldgrid">${[['ring','anillo'],['orbit','órbita'],['scan','barrido'],['tick','aspa'],['mat','matriz'],['snk','serpiente'],['eq','ecualizador'],['brl','braille'],['dots3','puntos'],['arc','arco'],['blk','bloques'],['pls','pulso']].map(([k,n])=>`<div><span>${k==='ring'?LD.ring(.6,1):LD[k]()}</span><span>${n}</span></div>`).join('')}</div>`)
-     +grp(4,'Movimiento','',`<div class="swrow"><div>Reducir movimiento<div class="t3">Sin pulsos ni recorridos animados.</div></div><div style="display:flex;align-items:center"><span class="rmdemo" id="rmd"><i></i></span><button class="tgl" id="rmt" aria-label="Reducir movimiento"></button></div></div>`+tg('Pensamiento en vivo','La franja de abajo del chat.',1)+`<div class="swrow"><div>Idioma</div><div class="seg"><span class="th"></span><button class="on">Español</button><button>English</button><button>Deutsch</button></div></div>`),
+     +grp(1,'Fondo','Arriba del Inicio y en los chats vacíos. Haz clic en el del Inicio para cambiarlo.',`<div class="fpk">${[['','Ir variando'],['no','Ninguno'],...FONDOS].map(([k,n])=>`<button class="pick ${k===FP.k?'on':''}" data-fo="${k}">${k==='no'?`<span class="none">${I('eye-off')}</span>`:'<canvas aria-hidden="true"></canvas>'}<span class="pcap"><span>${n}</span><span class="ok">${I('check','s')}</span></span></button>`).join('')}</div><div class="swrow" style="margin-top:10px"><div>Trama<div class="t3">Lo fino que es el punto.</div></div><div class="seg" id="ftr"><span class="th"></span>${['fina','media','gruesa'].map(k=>`<button class="${FP.s===k?'on':''}" data-tr="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div></div>`)
+     +grp(2,'Mascotas','En la oficina siempre van a color.',`<div class="cards2">${[['mono','Monocromo','Encajan con la marca'],['cl','Coloridas','Por toda la app']].map(([k,n,d],i)=>`<button class="pick ${(i===1)===mc?'on':''}" data-mc="${i}"><div class="crewl ${k}">${['opus','mini','tensor','qwen','sol'].map(c=>MZ(c,['idle','type','think','idle','walk'][['opus','mini','tensor','qwen','sol'].indexOf(c)])).join('')}</div><div class="pcap"><span>${n} <span class="t3">· ${d}</span></span><span class="ok">${I('check','s')}</span></div></button>`).join('')}</div>`)
+     +grp(3,'Densidad','',`<div class="cards3">${[['Compacta',3],['Normal',6],['Amplia',10]].map(([n,gp],i)=>`<button class="pick ${i===1?'on':''}" data-pk="dens"><div class="dens" style="--g:${gp}px"><i></i><i></i><i></i></div><div class="pcap"><span>${n}</span><span class="ok">${I('check','s')}</span></div></button>`).join('')}</div>`)
+     +grp(4,'Indicadores de progreso','Los que verás mientras el equipo trabaja.',`<div class="ldgrid">${[['ring','anillo'],['orbit','órbita'],['scan','barrido'],['tick','aspa'],['mat','matriz'],['snk','serpiente'],['eq','ecualizador'],['brl','braille'],['dots3','puntos'],['arc','arco'],['blk','bloques'],['pls','pulso']].map(([k,n])=>`<div><span>${k==='ring'?LD.ring(.6,1):LD[k]()}</span><span>${n}</span></div>`).join('')}</div>`)
+     +grp(5,'Movimiento','',`<div class="swrow"><div>Reducir movimiento<div class="t3">Sin pulsos ni recorridos animados.</div></div><div style="display:flex;align-items:center"><span class="rmdemo" id="rmd"><i></i></span><button class="tgl" id="rmt" aria-label="Reducir movimiento"></button></div></div>`+tg('Pensamiento en vivo','La franja de abajo del chat.',1)+`<div class="swrow"><div>Idioma</div><div class="seg"><span class="th"></span><button class="on">Español</button><button>English</button><button>Deutsch</button></div></div>`),
    Seguridad:()=>grp(0,'Estado','',`<div class="shield"><span class="big3">${I('shield-check')}</span><div><b style="font-weight:500;font-size:16px">Todo en orden</b><div class="t3">Última comprobación hace 2 min</div></div></div><div class="chk">${['Secretos cifrados con ML-KEM híbrido y el llavero del sistema','Cada sala es un contenedor aislado','Detector de inyecciones activo','Las claves nunca entran en las salas'].map((x,k)=>`<div style="animation-delay:${k*90}ms">${LD.done()}<span>${x}</span></div>`).join('')}</div>`)
      +grp(1,'Permisos por empleado','Pulsa una casilla para cambiarla: permitir, preguntar o nunca.',`<div class="pmx"><span></span>${['Red total','Salir de su sala','Instalar paquetes','Gastar más de 1 €'].map(h=>`<span class="hd">${h}</span>`).join('')}${[['Ana','mini',[1,0,0,1]],['Kai','tensor',[1,1,0,1]],['Leo','qwen',[2,2,0,1]],['Desechables','sol',[2,2,1,2]]].map(([n,c,v])=>`<div class="wh">${MZ(c,'idle','',1)}${n}</div>${v.map(x=>`<button class="pst" data-s="${x}">${PST[x]}</button>`).join('')}`).join('')}</div>`)
      +grp(2,'Secretos','Cifrados en tu equipo. Ningún empleado los ve: el daemon los inyecta en la llamada.',`<div class="secl">${[['claude','Anthropic','sk-ant-••••3f9a','hace 3 min'],['openrouter','OpenRouter','sk-or-••••91c2','hace 1 h'],['','GitHub','ghp_••••7d0e','ayer'],['','Stripe (pruebas)','sk_test_••••42aa','hace 5 días']].map(([l,n,k,t])=>`<div class="secr"><span class="ltile">${l?LG(l):I('key-round','s')}</span><div><b>${n}</b></div><span class="m">${k}</span><span class="t3">usada ${t}</span><button data-rot>${I('refresh-cw','s')}Rotar</button></div>`).join('')}</div>`+tg('Pedir Windows Hello para ver un secreto','',1))
@@ -3498,6 +3515,9 @@ const PAGES={
    $$('.seg',S).forEach(sg=>segWire(sg));
    $$('.pick[data-pk]',S).forEach(b=>b.onclick=()=>$$(`.pick[data-pk="${b.dataset.pk}"]`,S).forEach(x=>x.classList.toggle('on',x===b)));
    $$('.pick[data-th]',S).forEach(b=>b.onclick=()=>{$$('.pick[data-th]',S).forEach(x=>x.classList.toggle('on',x===b));setTheme(b.dataset.th,b)});
+   $$('.pick[data-fo]',S).forEach((b,i)=>{const cv=$('canvas',b);if(cv){const F=fondo(cv,b.dataset.fo||FONDOS[0][0],{mini:1,s:()=>trama()*.8,c:[.55,.45,.9]});if(!b.dataset.fo){let j=0;(function v(){setTimeout(()=>{if(!cv.isConnected)return;if(!RM)F.set(FONDOS[j=(j+1)%FONDOS.length][0]);v()},2600)})()}}
+     b.onclick=()=>{FP.k=b.dataset.fo;fpSave();$$('.pick[data-fo]',S).forEach(x=>x.classList.toggle('on',x===b))}});
+   $$('[data-tr]',S).forEach(b=>b.addEventListener('click',()=>{FP.s=b.dataset.tr;fpSave()}));
    $$('.pick[data-mc]',S).forEach(b=>b.onclick=()=>{$$('.pick[data-mc]',S).forEach(x=>x.classList.toggle('on',x===b));document.body.classList.toggle('masc-color',b.dataset.mc==='1')});
    $$('[data-vp]',S).forEach(b=>b.onclick=()=>{VOICE.p=b.dataset.vp;$$('[data-vp]',S).forEach(x=>x.classList.toggle('on',x===b))});$$('[data-st]',S).forEach(b=>b.onclick=()=>$$('[data-st]',S).forEach(x=>x.classList.toggle('on',x===b)));
    const tc=$('#tcall',S);if(tc)tc.addEventListener('click',()=>CALLT.on=tc.classList.contains('on'));const bp=$('#bossp',S);if(bp)modelPicker(bp);
@@ -3708,7 +3728,7 @@ function vortex(cv,o={}){const x=cv.getContext('2d'),dpr=Math.min(2,devicePixelR
   if(RM)step();else requestAnimationFrame(loop);
   return{set:v=>sp=v,stop:()=>live=0}}
 /* ---------- Pantalla de arranque ---------- */
-const BOOTV=['vórtice','matriz','equipo'];
+const BOOTV=['vórtice','matriz','equipo','trama'];
 function bootMatrix(cv){const x=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect(),W=r.width,H=r.height,S=Math.min(200,H*.52),cx=W*.62,cy=H/2,G=9,D=[];
   cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
   for(let gx=G/2;gx<W;gx+=G)for(let gy=G/2;gy<H;gy+=G){const u=(gx-cx)/S*116.48+58.24,w=(gy-cy)/S*116.48+58.24;D.push({x:gx,y:gy,l:LGR.some(([a,b,c,e])=>u>=a&&u<=a+c&&w>=b&&w<=b+e),ph:Math.random()*6.283})}
@@ -3721,12 +3741,13 @@ function bootMatrix(cv){const x=cv.getContext('2d'),dpr=Math.min(2,devicePixelRa
   return{upd:v=>{p=v;RM&&f()},fin:()=>{end=1;RM&&f()},stop:()=>live=0}}
 function boot(done,v){if($('.boot'))return;try{v=v||new URLSearchParams(location.search).get('boot');if(!v){const i=((+localStorage.getItem('sg-booti')||0)+1)%BOOTV.length;localStorage.setItem('sg-booti',i);v=BOOTV[i]}}catch(e){}if(!BOOTV.includes(v))v='vórtice';const db=$('#dboot');if(db)db.textContent='arranque: '+v;
   const B=document.createElement('div');B.className='boot';const N=56,CR=[['mini','ANA'],['tensor','KAI'],['opus','JEFE'],['qwen','LEO'],['sol','IRIS']],WK=[2,0,1,3,4];
-  const ST=v==='equipo'?['Despertando al jefe','Despertando a Ana','Despertando a Kai','Despertando a Leo','Despertando a Iris']:v==='matriz'?['Leyendo la configuración','Montando Podman','Cargando las imágenes base','Abriendo las salas','Conectando con Claude Code']:['Arrancando el demonio','Montando Podman','Abriendo las salas','Despertando a los empleados','Conectando con Claude Code'];
-  const vis=v==='equipo'?`<div class="bcrew">${CR.map(([c,n],k)=>`<div class="bcm" style="--k:${k}">${MZ(c,'sleep')}<span>${n}</span></div>`).join('')}</div>`:v==='matriz'?'<canvas></canvas>':`<canvas></canvas>${LG3()}`;
+  const ST=v==='equipo'?['Despertando al jefe','Despertando a Ana','Despertando a Kai','Despertando a Leo','Despertando a Iris']:v==='matriz'?['Leyendo la configuración','Montando Podman','Cargando las imágenes base','Abriendo las salas','Conectando con Claude Code']:v==='trama'?['Arrancando el demonio','Tramando los puntos','Abriendo las salas','Despertando a los empleados','Conectando con Claude Code']:['Arrancando el demonio','Montando Podman','Abriendo las salas','Despertando a los empleados','Conectando con Claude Code'];
+  const vis=v==='equipo'?`<div class="bcrew">${CR.map(([c,n],k)=>`<div class="bcm" style="--k:${k}">${MZ(c,'sleep')}<span>${n}</span></div>`).join('')}</div>`:v==='matriz'||v==='trama'?'<canvas></canvas>':`<canvas></canvas>${LG3()}`;
   B.innerHTML=`<div class="bootc" role="progressbar" aria-label="Cargando Singular" aria-valuemin="0" aria-valuemax="100"><div class="bvis">${vis}</div><div class="btx"><div class="bwm">${[...'Singular'].map((c,k)=>`<span style="--k:${k}">${c}</span>`).join('')}</div><div class="bby">by singularity</div><div class="bft"><div class="bsr"><span class="bst"></span><span class="bpc">000</span></div><div class="bbar">${'<i></i>'.repeat(N)}</div><div class="blgl"><b>© 2026 Singularity · código abierto</b><br>Singular 0.1 (F0.5). Claude y Claude Code son marcas de Anthropic; Codex, de OpenAI; Hermes, de Nous Research. Podman, Docker, Debian, Ubuntu, Alpine, Arch, Kali y Android pertenecen a sus dueños. Singular no está afiliado a ninguno de ellos.</div></div></div></div>`;
   document.body.appendChild(B);let E;
   if(v==='vórtice'){const vx=vortex($('canvas',B),{at:$('.lg3',B),hole:84,n:340,trail:1,ring:1});E={upd:p=>vx.set(1+p*1.4),fin:()=>vx.set(8),stop:vx.stop}}
   else if(v==='matriz')E=bootMatrix($('canvas',B));
+  else if(v==='trama'){fondo($('canvas',B),FP.k&&FP.k!=='no'?FP.k:'singularidad',{s:trama,c:[.62,.5,.95]});E={upd:()=>{},fin:()=>{},stop:()=>{}}}
   else{const M=$$('.bcm',B),wake=j=>{const m=M[j];if(m.classList.contains('on'))return;m.classList.add('on');$('.masc',m).outerHTML=MZ(CR[j][0],'idle')};E={upd:p=>WK.forEach((j,k)=>{if(p>=(k+.6)/5)wake(j)}),fin:()=>WK.forEach(wake),stop:()=>{}}}
   const T=$$('.bbar i',B),st=$('.bst',B),pc=$('.bpc',B),C=$('.bootc',B);
   const K=[[0,0],[.16,.2],[.3,.24],[.52,.58],[.66,.62],[.88,.96],[1,1]],ease=t=>{for(let j=1;j<K.length;j++)if(t<=K[j][0]){const[a,b]=K[j-1],[c,d]=K[j],u=(t-a)/(c-a);return b+(d-b)*(1-Math.pow(1-u,3))}return 1};
@@ -3870,7 +3891,7 @@ Promise.all(['vendor/lucide-sprite.svg','vendor/logos-sprite.svg'].map(u=>fetch(
 
 <template id="t-home">
   <div class="home">
-    <canvas class="field" id="fieldc" style="width:100%"></canvas>
+    <canvas class="hfondo" id="fieldc" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hello"><span class="m" id="hi">Buenas noches</span><h1 id="hq">¿Qué construimos hoy?</h1></div>
       <div>
