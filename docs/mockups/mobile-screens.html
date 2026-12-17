@@ -30,36 +30,47 @@ figcaption a:hover{color:var(--text-2)}
 <script>
 const S=[
  ['Arranque',[
-  ['splash','Arranque','El logo se construye sobre el campo tramado.'],
-  ['pair','Emparejar','Código de 6 dígitos del escritorio, caret fino.'],
-  ['paired','Emparejado','Las cajas se funden en una píldora: VÁLIDO.']]],
+  ['boot','Carga','Igual que el escritorio: el logo se dibuja con puntos, estado y porcentaje.'],
+  ['scan','Escanear','Visor de cámara sobre el código QR del ordenador.'],
+  ['verify','Verificar','Código de 6 cifras para escribir en el ordenador.'],
+  ['ready','Listo','Equipo, latencia y cifrado. Sin equipos inventados.']]],
  ['Conversación',[
-  ['home','Inicio','Saludo con scramble y sugerencias con su dato.'],
-  ['temporal','Conversación temporal','No se guarda ni entra en la memoria del jefe.'],
+  ['home','Inicio','Saludo, atajos y la actividad del mes, como en el escritorio.'],
+  ['chat','Conversación en curso','Plan, equipo, llamada transcrita y punto de control.'],
   ['thinking','Pensando','Matriz 7×7 y estado con scramble.'],
-  ['chat','Respuesta con entrega','Pensamiento plegado, herramientas, ticket.'],
-  ['approved','Aprobado','Aprobar se come a Devolver: APROBADO.'],
-  ['task','Tarea delegada','El jefe reparte y la tarea late con su glifo.'],
+  ['delivery','Entrega','Ticket con cruces de registro: Ver cambios o Aprobar.'],
+  ['approved','Aprobado','Aprobar se come a Ver cambios: APROBADO.'],
   ['artifactcard','Artefacto en el hilo','El informe del día como tarjeta.'],
   ['dictation','Dictado','Borde inferior vivo de puntos.']]],
- ['Hojas y pantallas completas',[
-  ['plus','Adjuntos y herramientas','Cámara, fotos, archivos; web, pensamiento, Ultracode, sala.'],
-  ['selector','Con quién hablas','Jefe o empleado, y esfuerzo con el peine.'],
-  ['diff','Ver cambios','El diff de la entrega, con Devolver y Aprobar.'],
-  ['artifact','Artefacto','Informe del día, vista y código.'],
-  ['voice','Modo voz','La matriz escucha en anillo y habla en pulsos.']]],
+ ['Compositor',[
+  ['files','Con adjuntos','La caja del escritorio: clip, proyecto, modo, modelo y esfuerzo.'],
+  ['ultra','Ultra activo','Borde de hormigas y chip ULTRA en la caja.'],
+  ['attach','Adjuntar','Cámara, fotos, archivos y desde un conector.'],
+  ['project-sheet','Proyecto','Cambiar de proyecto; los nuevos se crean en el escritorio.'],
+  ['mode','Modo','Preguntar, Aceptar ediciones, Plan, Auto y Sin permisos.'],
+  ['model','Modelo del jefe','Por proveedor, con precio y cuota.'],
+  ['effort','Esfuerzo','La pista del escritorio, con Modo rápido.'],
+  ['effort-ultra','Esfuerzo ultra','Ultra es el último nivel, no un interruptor aparte.']]],
+ ['Llamada',[
+  ['call','Llamada con el jefe','Esfera de puntos, subtítulos y Colgar.'],
+  ['callcard','Llamada transcrita','Al colgar queda en el hilo, desplegable.']]],
  ['Equipo y salas',[
-  ['office','Oficina','Cada empleado con su estado en glifo.'],
+  ['waiting','Te esperan','Preguntas, entregas y límites en una hoja.'],
+  ['office','Oficina','Cada empleado con su estado.'],
   ['room','Sala en vivo','Pantalla en ASCII, terminal y control.'],
-  ['island','Actividad en la isla','Las pruebas de Kai en la isla dinámica.']]],
+  ['diff','Ver cambios','El diff de la entrega, con Devolver y Aprobar.']]],
  ['Navegación',[
-  ['drawer','Menú lateral','Chats, proyectos, artefactos y la parte de Singular.'],
-  ['projects','Proyectos','Solo los existentes: se crean en el escritorio.'],
-  ['project','Proyecto','Equipo, instrucciones de solo lectura, conocimiento.']]],
+  ['drawer','Lateral: proyectos','Proyectos, no conversaciones.'],
+  ['teams','Lateral: equipos','Los ordenadores a los que se asoma el móvil.'],
+  ['project','Proyecto','Conversaciones, equipo, instrucciones y conocimiento.'],
+  ['connectors','Conectores','Encender, apagar y revisar lo que vive en el ordenador.'],
+  ['connector','Conector','Permisos por acción y quién lo usa.'],
+  ['explore','Explorar conectores','Servicios para conectar.'],
+  ['artifact','Artefacto','Informe del día, vista y código.']]],
  ['Avisos',[
   ['banner','Aviso dentro de la app','Mascota con insignia y acciones.'],
   ['lock','Pantalla de bloqueo','Actividad en vivo, entrega, pregunta y límite.'],
-  ['avisos','Ajustes de avisos','Qué te llega, no molestar y actividad en vivo.']]]];
+  ['settings','Ajustes','Avisos, no molestar, tonos y equipos.']]]];
 let n=0;document.getElementById('out').innerHTML=S.map(([h,L])=>`<h2>${h}</h2><div class="g">${L.map(([k,t,d])=>`<figure><div class="f"><div><iframe loading="lazy" src="mobile.html?s=${k}" title="${t}"></iframe></div></div><figcaption><b>${t}<i>${String(++n).padStart(2,'0')}</i></b><span>${d}</span><a href="mobile.html?s=${k}" target="_blank">?s=${k}</a></figcaption></figure>`).join('')}</div>`).join('');
 </script>
 </body></html>
