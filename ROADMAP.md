@@ -116,7 +116,7 @@ Construcción: subagentes Hermes con QC (`hermes-crew`). Commit por fase cerrada
 ## F9 · Pizarra, documentos, reuniones
 | # | Fase | Hito ✔ |
 |---|---|---|
-| 9.1 | Pizarra compartida (tareas + canvas) | jefe planifica, empleados marcan, tú comentas |
+| 9.1 | Pizarra compartida (tareas + canvas); las salas se colocan en ella como máquinas reales (monitor, teléfono, terminal) y se arrastran notas, archivos o tareas de la pizarra a una sala para encargárselos | jefe planifica, empleados marcan, tú comentas; arrastrar una nota a una sala se la encarga a quien está dentro |
 | 9.2 | Tablero kanban + DAG de tareas en paralelo | DAG de 6 tareas ejecuta respetando dependencias |
 | 9.3 | Editor de documentos colaborativo (md, docx, pdf, slides, hojas) | editar a la vez con un agente |
 | 9.4 | Artefactos y diagramas | artefacto HTML generado y previsualizado |
