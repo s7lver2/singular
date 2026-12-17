@@ -69,6 +69,8 @@ Construcción: subagentes Hermes con QC (`hermes-crew`). Commit por fase cerrada
 | 4.11 | Presets de sala incluidos en la app: Programación, Navegador, Laboratorio, Documentación, Datos, Pentesting y Personalizada (Containerfile sobre Alpine, Debian, Ubuntu o Arch) | crear una sala desde cada preset y `exec` funciona |
 | 4.12 | Preset Android: emulador sin cabeza con `adb` y pantalla en vivo (o Redroid en Linux) | el agente instala un APK, lo abre y entrega captura + log |
 | 4.13 | ~~Presets iOS y macOS~~ (aparcado: sin Mac no hay forma legal; se retoma si hace falta) | — |
+| 4.14 | Red por sala: IP propia, subred y espacio de red aislados, cortafuegos por sala, tráfico entre salas cifrado (WireGuard) y disco de la sala cifrado | 2 salas con IP distinta no se ven entre sí sin regla; volcar el disco de una sala apagada no muestra nada en claro |
+| 4.15 | Preset Diseño: sala para diseñadores (Penpot, Inkscape, GIMP, Figma en navegador, fuentes, paletas) con escritorio en vivo | un agente maqueta una pantalla y entrega el archivo y las capturas |
 
 ## F5 · Ergonomía por modelo
 | # | Fase | Hito ✔ |
@@ -88,6 +90,8 @@ Construcción: subagentes Hermes con QC (`hermes-crew`). Commit por fase cerrada
 | 6.2 | Embeddings locales + RAG + búsqueda (gratis y de pago) | consulta semántica devuelve el doc correcto |
 | 6.3 | Skills, plugins, MCP (propio y externo), hooks | un MCP externo usado por un empleado; un hook bloquea una acción |
 | 6.4 | Consultar otras bibliotecas | proyecto B consulta la biblioteca de A |
+| 6.5 | Hooks nativos al estilo Claude Code (antes y después de cada herramienta, al terminar, al preguntar), por proyecto y por empleado | un hook bloquea un `rm -rf` y otro formatea cada archivo guardado |
+| 6.6 | Plugins y MCP: instalar, activar por empleado o por sala, catálogo | instalar un plugin que añade una herramienta y un MCP, y que un empleado los use |
 
 ## F7 · Oficina 3D
 | # | Fase | Hito ✔ |
@@ -118,6 +122,7 @@ Construcción: subagentes Hermes con QC (`hermes-crew`). Commit por fase cerrada
 | 9.4 | Artefactos y diagramas | artefacto HTML generado y previsualizado |
 | 9.5 | Sala de reuniones: debate entre agentes, tú puedes entrar | reunión de 3 agentes con decisión registrada en la Biblioteca |
 | 9.6 | Conflictos: mini-merge coordinado por el jefe | 2 empleados editan el mismo archivo y se resuelve |
+| 9.7 | Crear desde el chat documentos, pizarras, hojas, diagramas y presentaciones, tú o los agentes | pedir «hazme una pizarra con el plan» y abrirla editable |
 
 ## F10 · Móvil ∥ (tras F7)
 | # | Fase | Hito ✔ |
@@ -126,6 +131,7 @@ Construcción: subagentes Hermes con QC (`hermes-crew`). Commit por fase cerrada
 | 10.2 | WireGuard | funciona fuera de casa |
 | 10.3 | Chat reducido + oficina en vivo | hablar con el jefe y ver la oficina desde el móvil |
 | 10.4 | Aprobaciones, lanzar tareas, límites de uso, push | aprobar un entregable desde una notificación |
+| 10.5 | Enlace web de supervisión: versión reducida de la app en el navegador, como las sesiones remotas de Claude; enlace firmado, caducable y revocable | abrir el enlace desde otro equipo fuera de casa y ver chat, salas y aprobaciones |
 
 ## F11 · Proveedores ampliados y login
 | # | Fase | Hito ✔ |

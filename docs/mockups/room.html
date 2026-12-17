@@ -42,7 +42,7 @@ kbd{font:10px var(--mono);color:var(--text-3);box-shadow:inset 0 0 0 1px var(--l
 @keyframes dot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-2px)}}
 
 /* ---------- página ---------- */
-.app{display:grid;grid-template-rows:52px 46px 1fr 40px;height:100vh}
+.app{display:grid;grid-template-rows:52px 1fr 40px;height:100vh}
 .hdr{display:flex;align-items:center;gap:12px;padding:0 18px;box-shadow:inset 0 -1px 0 var(--line);min-width:0}
 .crumb{font-size:12.5px;color:var(--text-3);display:flex;gap:8px;align-items:center;white-space:nowrap}
 .crumb b{color:var(--text);font-weight:500;font-size:15px}
@@ -52,7 +52,7 @@ kbd{font:10px var(--mono);color:var(--text-3);box-shadow:inset 0 0 0 1px var(--l
 .zoom{display:flex;align-items:center;gap:8px;color:var(--text-3)}
 .zoom input{-webkit-appearance:none;appearance:none;width:90px;height:3px;border-radius:2px;background:var(--line-2);outline:none}
 .zoom input::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--text);cursor:pointer}
-/* barra de acciones, al estilo iTALC */
+/* mensaje */
 .tools{display:flex;align-items:center;gap:4px;padding:0 14px;box-shadow:inset 0 -1px 0 var(--line);position:relative;z-index:5;background:var(--base)}
 .tools .tsel{font:11px var(--mono);color:var(--text-3);margin-right:10px;white-space:nowrap;min-width:230px}
 .tools .tsel b{color:var(--text);font-weight:400}
@@ -66,7 +66,7 @@ kbd{font:10px var(--mono);color:var(--text-3);box-shadow:inset 0 0 0 1px var(--l
 .body{display:grid;grid-template-columns:1fr auto;min-height:0}
 .wall{overflow:auto;min-height:0;position:relative}
 .wall.grid{padding:16px 18px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tw),1fr));gap:14px;align-content:start}
-.wall.aula{background:var(--base) radial-gradient(var(--line) 1px,transparent 1px) 0 0/20px 20px}
+.wall.devs{display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-start;gap:44px 48px;padding:40px 44px;background:var(--base) radial-gradient(var(--line) 1px,transparent 1px) 0 0/20px 20px}
 .map{position:relative;transform-origin:0 0}
 .zone{position:absolute;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
 .zone span{position:absolute;left:14px;top:-9px;padding:0 8px;background:var(--base);font:10px var(--mono);color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;display:flex;gap:6px;align-items:center}
@@ -91,7 +91,9 @@ kbd{font:10px var(--mono);color:var(--text-3);box-shadow:inset 0 0 0 1px var(--l
 .cap b{color:var(--text);font-weight:400}
 .go{position:absolute;right:8px;top:8px;z-index:8;display:flex;gap:6px;align-items:center;height:24px;padding:0 6px 0 9px;border-radius:6px;background:var(--text);color:var(--inv);font:500 11.5px var(--sans);opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .3s var(--eo)}
 .go kbd{color:var(--inv);box-shadow:inset 0 0 0 1px oklch(.16 0 0/.3)}
-.tile:hover .go{opacity:1;transform:none}
+.tile:hover .go,.tile:hover .mn{opacity:1;transform:none}
+.mn{position:absolute;right:8px;top:38px;z-index:8;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:oklch(.12 .003 260/.85);color:var(--text);opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .3s var(--eo)}
+.devs .mn{top:6px;right:6px}
 .evchip{position:absolute;left:10px;bottom:34px;z-index:9;max-width:calc(100% - 80px);padding:5px 10px;border-radius:7px;background:var(--text);color:var(--inv);font:500 11.5px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:chip 3s var(--eo) forwards;pointer-events:none}
 @keyframes chip{0%{opacity:0;transform:translateY(8px)}10%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
 /* cámara de la mascota sobre la pantalla */
@@ -101,7 +103,7 @@ kbd{font:10px var(--mono);color:var(--text-3);box-shadow:inset 0 0 0 1px var(--l
 .pip>span.talk{box-shadow:0 0 0 1.5px var(--text),0 6px 16px -6px #000}
 .pip .bb{position:absolute;right:0;bottom:calc(100% + 7px);width:max-content;max-width:210px;padding:5px 9px;border-radius:9px 9px 2px 9px;background:var(--text);color:var(--inv);font:500 11.5px/1.35 var(--sans);white-space:normal;text-align:left;animation:bbin .35s var(--eo)}
 @keyframes bbin{from{opacity:0;transform:translateY(5px) scale(.9)}}
-.foot{display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;align-items:center;padding:9px 12px 10px}
+.foot{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 12px 10px}
 .ck{width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--line-2);display:grid;place-items:center;color:var(--inv);transition:background .15s,box-shadow .15s}
 .ck .ic{width:12px;height:12px;stroke-width:2.4;opacity:0}
 .tile:hover .ck{box-shadow:inset 0 0 0 1.5px var(--text-3)}
@@ -184,33 +186,33 @@ kbd{font:10px var(--mono);color:var(--text-3);box-shadow:inset 0 0 0 1px var(--l
 .presets b{font-weight:500;display:flex;gap:7px;align-items:center}
 .presets span{font:10px var(--mono);color:var(--text-3)}
 
-/* ---------- aula (iTALC): cada equipo con su forma ---------- */
-.aula .tile{position:absolute;left:0;top:0;width:var(--w);background:none;box-shadow:none;animation:none;transition:none;touch-action:none}
-.aula .tile.drag{z-index:20;cursor:grabbing}
-.aula .tile.drag .thumb{box-shadow:0 0 0 7px oklch(.26 .003 260),0 0 0 8px var(--text-3),0 30px 50px -20px #000}
-.aula .tile .thumb{border-radius:6px;box-shadow:0 0 0 7px oklch(.23 .003 260),0 0 0 8px var(--line-2),0 22px 40px -22px #000;transition:box-shadow .2s}
-.aula .tile.sel .thumb{box-shadow:0 0 0 7px oklch(.23 .003 260),0 0 0 9px var(--text),0 22px 40px -22px #000}
-.aula .tile.ask .thumb{animation:none;box-shadow:0 0 0 7px oklch(.23 .003 260),0 0 0 9px var(--text)}
-.aula .dev-desk{--w:290px}
-.aula .dev-mob{--w:124px}.aula .dev-mob .thumb{aspect-ratio:9/18.5;border-radius:20px;box-shadow:0 0 0 6px oklch(.23 .003 260),0 0 0 7px var(--line-2),0 22px 40px -22px #000}
-.aula .dev-mob.sel .thumb{box-shadow:0 0 0 6px oklch(.23 .003 260),0 0 0 8px var(--text)}
-.aula .dev-mob .thumb::after{display:none}
-.aula .dev-term{--w:210px}.aula .dev-term .thumb{aspect-ratio:4/3;border-radius:16px}
-.aula .stand{display:block;position:relative;height:26px;margin-top:8px}
-.aula .stand::before{content:"";position:absolute;left:50%;top:0;width:22px;height:16px;margin-left:-11px;background:linear-gradient(90deg,oklch(.2 .003 260),oklch(.27 .003 260),oklch(.2 .003 260))}
-.aula .stand::after{content:"";position:absolute;left:50%;top:16px;width:96px;height:7px;margin-left:-48px;border-radius:4px;background:oklch(.25 .003 260);box-shadow:0 0 0 1px var(--line-2)}
-.aula .dev-term .stand::before{width:150px;height:14px;margin-left:-75px;top:2px;border-radius:0 0 8px 8px;background:oklch(.22 .003 260);box-shadow:0 0 0 1px var(--line-2)}
-.aula .dev-term .stand::after{display:none}
-.aula .dev-mob .stand{display:none}
-.aula .foot{grid-template-columns:auto auto 1fr;padding:6px 0 0;gap:7px}
-.aula .dev-mob .foot{grid-template-columns:1fr;justify-items:center;text-align:center}
-.aula .dev-mob .foot .who,.aula .dev-mob .foot .ck,.aula .dev-mob .nm span{display:none}
-.aula .tile .qr{display:none!important}
-.aula .foot .rt,.aula .cap,.aula .go,.aula .tags>:not(.ty),.aula .tile.new{display:none}
-.aula .nm span{font-size:9.5px}
-.aula .pip .masc{width:26px;height:26px}.aula .pip>span{width:30px;height:30px}
-.aula .dev-mob .pip{right:50%;margin-right:-15px;bottom:6px}
-.aula .tile.off .thumb{outline:none}
+/* ---------- equipos: cada sala con la forma de su máquina ---------- */
+.devs .tile{position:relative;width:var(--w);background:none;box-shadow:none}
+.devs .tile.drag{z-index:20;cursor:grabbing}
+.devs .tile.drag .thumb{box-shadow:0 0 0 7px oklch(.26 .003 260),0 0 0 8px var(--text-3),0 30px 50px -20px #000}
+.devs .tile .thumb{border-radius:6px;box-shadow:0 0 0 7px oklch(.23 .003 260),0 0 0 8px var(--line-2),0 22px 40px -22px #000;transition:box-shadow .2s}
+.devs .tile.sel .thumb{box-shadow:0 0 0 7px oklch(.23 .003 260),0 0 0 9px var(--text),0 22px 40px -22px #000}
+.devs .tile.ask .thumb{animation:none;box-shadow:0 0 0 7px oklch(.23 .003 260),0 0 0 9px var(--text)}
+.devs .dev-desk{--w:290px}
+.devs .dev-mob{--w:124px}.devs .dev-mob .thumb{aspect-ratio:9/18.5;border-radius:20px;box-shadow:0 0 0 6px oklch(.23 .003 260),0 0 0 7px var(--line-2),0 22px 40px -22px #000}
+.devs .dev-mob.sel .thumb{box-shadow:0 0 0 6px oklch(.23 .003 260),0 0 0 8px var(--text)}
+.devs .dev-mob .thumb::after{display:none}
+.devs .dev-term{--w:210px}.devs .dev-term .thumb{aspect-ratio:4/3;border-radius:16px}
+.devs .stand{display:block;position:relative;height:26px;margin-top:8px}
+.devs .stand::before{content:"";position:absolute;left:50%;top:0;width:22px;height:16px;margin-left:-11px;background:linear-gradient(90deg,oklch(.2 .003 260),oklch(.27 .003 260),oklch(.2 .003 260))}
+.devs .stand::after{content:"";position:absolute;left:50%;top:16px;width:96px;height:7px;margin-left:-48px;border-radius:4px;background:oklch(.25 .003 260);box-shadow:0 0 0 1px var(--line-2)}
+.devs .dev-term .stand::before{width:150px;height:14px;margin-left:-75px;top:2px;border-radius:0 0 8px 8px;background:oklch(.22 .003 260);box-shadow:0 0 0 1px var(--line-2)}
+.devs .dev-term .stand::after{display:none}
+.devs .dev-mob .stand{display:none}
+.devs .foot{grid-template-columns:auto 1fr;padding:6px 0 0;gap:7px}
+.devs .dev-mob .foot{grid-template-columns:1fr;justify-items:center;text-align:center}
+.devs .dev-mob .foot .who,.devs .dev-mob .nm span{display:none}
+.devs .tile .qr{display:none!important}
+.devs .foot .rt,.devs .cap,.devs .go,.devs .tags>:not(.ty),.devs .tile.new{display:none}
+.devs .nm span{font-size:9.5px}
+.devs .pip .masc{width:26px;height:26px}.devs .pip>span{width:30px;height:30px}
+.devs .dev-mob .pip{right:50%;margin-right:-15px;bottom:6px}
+.devs .tile.off .thumb{outline:none}
 
 /* conversación en vivo */
 .chat{width:330px;box-shadow:inset 1px 0 0 var(--line);display:flex;flex-direction:column;min-height:0;transition:width .35s var(--eo)}
@@ -519,11 +521,9 @@ kbd{font:10px var(--mono);color:var(--text-3);box-shadow:inset 0 0 0 1px var(--l
   <div class="crumb"><span>tienda-web</span><span>/</span><b>Salas</b></div>
   <div class="seg" id="flt"><span class="th"></span></div><span id="waitc"></span>
   <span class="sp"></span>
-  <div class="seg" id="vw"><span class="th"></span><button class="on" data-v="grid">${'' }Mosaico</button><button data-v="aula">Aula</button></div>
-  <label class="zoom" title="Tamaño"><svg class="shp" viewBox="0 0 16 14"><rect x="4" y="4" width="8" height="6" rx="1"/></svg><input type="range" id="zm" min="0" max="100" value="35"><svg class="shp" viewBox="0 0 16 14"><rect x="1" y="1" width="14" height="12" rx="1.5"/></svg></label>
-  <button class="btn" id="cht"></button>
+  <div class="seg" id="vw"><span class="th"></span><button class="on" data-v="grid">${'' }Mosaico</button><button data-v="devs">Equipos</button></div>
+    <button class="btn" id="cht"></button>
  </header>
- <div class="tools" id="tools"></div>
  <div class="body"><main class="wall grid" id="wall"></main><aside class="chat" id="chat"><div class="chh"><i class="live2"></i>Conversación en vivo<span class="sp"></span><span id="chn"></span></div><div class="chl" id="chl"></div><div class="cty" id="cty"></div></aside></div>
  <footer class="tick"><span class="lv"><i></i>en directo</span><div class="evs" id="evs"></div><button class="btn sm" id="evb">Historial <kbd id="evn">0</kbd></button><div class="evlist" id="evl"></div></footer>
 </div>
@@ -759,52 +759,40 @@ function spark(a){const n=a.length,pts=a.map((v,i)=>`${(i/(n-1)*70).toFixed(1)},
 function tileHTML(r,i){const run=isOn(r),full=r.w.length>=r.cap;
  return`<div class="thumb">${r.st==='off'?`<div class="offm">${LG('os-'+r.os)}<span>sala apagada · ${r.ver}</span><button class="btn line sm" data-boot>${I('play','s')}Encender</button></div>`:r.st==='boot'?`<div class="bootm" data-bootm></div>`:''}
   <div class="tags"><span class="ty">${SHP[r.st==='off'?'off':r.dev]}${r.st==='off'?'apagada':DEVN[r.dev]}</span><span>${LG('os-'+r.os)}${r.ver}</span>${r.rec?'<span class="rec">rec</span>':''}${r.tmp?'<span>desechable</span>':''}${run&&full?'<span>llena</span>':''}</div>
-  ${run?`<div class="go">${I('monitor','s')}Conectar<kbd>${i+1}</kbd></div><div class="cap" data-cap></div><div class="pip" data-pip>${r.w.map(w=>`<span data-pw="${w}">${MZ(WK[w].c,'type')}</span>`).join('')}</div>`:''}
-  ${r.locked?`<div class="ov lock">${I('lock')}<span>Pausada por ti</span></div>`:''}${r.present?presHTML():''}
+  ${run?`<div class="go">${I('monitor','s')}Conectar<kbd>${i+1}</kbd></div><button class="mn" data-mn title="Más">⋯</button><div class="cap" data-cap></div><div class="pip" data-pip>${r.w.map(w=>`<span data-pw="${w}">${MZ(WK[w].c,'type')}</span>`).join('')}</div>`:''}
+  ${r.locked?`<div class="ov lock">${I('lock')}<span>Pausada por ti</span></div>`:''}
   <div class="conn"><div data-c="0">${I('check','s')}Túnel cifrado con la sala</div><div data-c="1">${I('check','s')}WebRTC · ${r.lat} ms</div><div data-c="2">${I('check','s')}Pantalla ${r.lat>200?'540p':'1080p'} · ${r.lat>200?'20':'60'} fps</div><div class="bar"><i></i></div></div></div>
  <div class="stand"></div>
- <div class="foot"><span class="ck" data-ck>${I('check')}</span><div class="who">${r.w.length?r.w.map(w=>MZ(WK[w].c,'type')).join(''):`<span class="nobody">${I('box','s')}</span>`}</div>
+ <div class="foot"><div class="who">${r.w.length?r.w.map(w=>MZ(WK[w].c,'type')).join(''):`<span class="nobody">${I('box','s')}</span>`}</div>
   <div class="nm"><b><span class="dot ${r.st==='ask'?'w':run?'':'off'}" data-dot></span>${r.n}</b><span>${r.ver} · red ${r.net}${r.w.length?' · '+r.w.join(', '):''}</span></div>
   <div class="rt">${run?`<svg class="spk" viewBox="0 0 70 18" preserveAspectRatio="none" data-spk></svg><span class="lat ${r.lat>200?'hi':''}" data-lat>${r.lat} ms</span>`:`<span>${r.st==='boot'?'arrancando':'apagada'}</span>`}</div></div>
  <div class="qr"><p></p><button class="btn solid sm" data-yes>Sí, modo de prueba</button><button class="btn line sm" data-wait>Espera</button></div>`}
 const presHTML=()=>`<div class="ov pres"><small>EL JEFE PRESENTA · tu pantalla</small><b>Pago en un paso<br>2 de 5 tareas</b><span class="pb3"><i></i></span></div>`;
-function mountTile(r,i,el){const t=el||document.createElement('div');t.className=`tile dev-${devOf(r)}${r.st==='off'?' off':''}${r.st==='boot'?' boot':''}${r.st==='ask'?' ask':''}${SEL.has(r.id)?' sel':''}`;t.dataset.id=r.id;t.innerHTML=tileHTML(r,i);if(!el)t.style.animationDelay=i*50+'ms';
+function mountTile(r,i,el){const t=el||document.createElement('div');t.className=`tile dev-${devOf(r)}${r.st==='off'?' off':''}${r.st==='boot'?' boot':''}${r.st==='ask'?' ask':''}`;t.dataset.id=r.id;t.innerHTML=tileHTML(r,i);if(!el)t.style.animationDelay=i*50+'ms';
  if(isOn(r)){const s=buildStage(r,false);t.querySelector('.thumb').prepend(s);t.stage=s}else t.stage=null;
  TILES[r.id]=t;placeTile(t);return t}
-function wireTile(t){t.addEventListener('pointerdown',e=>{if(e.button!==0)return;const r=R[t.dataset.id];if(!r)return;t._down={x:e.clientX,y:e.clientY,moved:false};
-  if(VIEW==='aula'){const p=POS[r.id]||{x:0,y:0};t._down.px=p.x;t._down.py=p.y;t.setPointerCapture(e.pointerId)}});
- t.addEventListener('pointermove',e=>{const d=t._down;if(!d||VIEW!=='aula')return;const dx=(e.clientX-d.x)/ZA,dy=(e.clientY-d.y)/ZA;if(!d.moved&&Math.hypot(dx,dy)<5)return;d.moved=true;t.classList.add('drag');const r=R[t.dataset.id];POS[r.id]={x:Math.max(0,Math.round((d.px+dx)/10)*10),y:Math.max(0,Math.round((d.py+dy)/10)*10)};placeTile(t)});
- t.addEventListener('pointerup',e=>{const d=t._down;t._down=null;t.classList.remove('drag');if(d&&d.moved){savePos();return}tileClick(t,e)});
- t.addEventListener('contextmenu',e=>{e.preventDefault();ctxMenu(R[t.dataset.id],e.clientX,e.clientY)})}
+function wireTile(t){t.addEventListener('click',e=>tileClick(t,e));t.addEventListener('contextmenu',e=>{e.preventDefault();ctxMenu(R[t.dataset.id],e.clientX,e.clientY)})}
 function tileClick(t,e){const r=R[t.dataset.id];if(!r)return;
  if(e.target.closest('[data-boot]')){boot(r);return}if(e.target.closest('[data-yes]')){answer(r,'yes');return}if(e.target.closest('[data-wait]')){answer(r,'wait');return}
- if(e.target.closest('[data-ck]')||e.ctrlKey||e.metaKey||e.shiftKey||(VIEW==='aula'&&SEL.size&&!e.target.closest('.thumb'))){toggleSel(r.id);return}
+ if(e.target.closest('[data-mn]')){e.stopPropagation();const b=e.target.closest('[data-mn]').getBoundingClientRect();ctxMenu(r,b.left-170,b.bottom+4);return}
  if(isOn(r))connect(t,r)}
 function toggleSel(id,on){if(on??!SEL.has(id))SEL.add(id);else SEL.delete(id);TILES[id]&&TILES[id].classList.toggle('sel',SEL.has(id));tools()}
 const PRESETS=[{n:'Linux',os:'debian',ver:'Debian 13',net:'lista blanca',dev:'desk'},{n:'Laboratorio',os:'ubuntu',ver:'Ubuntu 24.04',net:'sin red',dev:'term'},{n:'Android',os:'android',ver:'Android 15',net:'lista blanca',dev:'mob'},{n:'Hackers',os:'kali',ver:'Kali 2025.3',net:'sin red',dev:'term'}];
 function newTile(){const t=document.createElement('div');t.className='tile new';t.style.animationDelay=ROOMS.length*50+'ms';t.innerHTML=`<div class="thumb"><div class="newm">${I('plus')}<span>Nueva sala</span><span class="mono t3" style="font-size:10.5px">desde un preset</span></div></div>`;
  t.onclick=e=>{const b=e.target.closest('[data-p]');if(b){e.stopPropagation();addRoom(PRESETS[+b.dataset.p]);return}if(t.querySelector('.presets'))return;
   t.querySelector('.thumb').innerHTML=`<div class="presets">${PRESETS.map((p,i)=>`<button data-p="${i}" style="animation-delay:${i*60}ms"><b>${SHP[p.dev]}${LG('os-'+p.os)}${p.n}</b><span>${p.ver} · ${DEVN[p.dev]}</span></button>`).join('')}</div>`};return t}
-/* aula: posiciones libres, agrupadas por tipo */
-let POS={};try{POS=JSON.parse(localStorage.getItem('sg-aula')||'{}')}catch(e){}
-const savePos=()=>{try{localStorage.setItem('sg-aula',JSON.stringify(POS))}catch(e){}};
-const ZONES=[['desk','Escritorios',40,50,1010,300],['mob','Móviles',1090,50,330,360],['term','Terminales y servicios',40,430,1380,280]];
-function autoPos(){const c={desk:0,mob:0,term:0};ROOMS.forEach(r=>{const d=r.dev,k=c[d]++;POS[r.id]=d==='desk'?{x:70+k*320,y:90}:d==='mob'?{x:1120+k*150,y:90}:{x:70+k*270,y:470}});savePos()}
-let ZA=1;
-function placeTile(t){if(VIEW!=='aula'){t.style.transform='';return}const p=POS[t.dataset.id];if(p)t.style.transform=`translate(${p.x}px,${p.y}px)`}
-function buildWall(){wall.innerHTML='';SEL.forEach(id=>!R[id]&&SEL.delete(id));
- const host=VIEW==='aula'?document.createElement('div'):wall;if(VIEW==='aula'){host.className='map';host.style.width='1460px';host.style.height='760px';host.innerHTML=ZONES.map(([d,n,x,y,w,h])=>`<div class="zone" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><span>${SHP[d]}${n}</span></div>`).join('');wall.appendChild(host);if(ROOMS.some(r=>!POS[r.id]))autoPos()}
- ROOMS.forEach((r,i)=>{const t=mountTile(r,i);wireTile(t);host.appendChild(t)});if(VIEW==='grid')wall.appendChild(newTile());
- wall.className='wall '+VIEW;zoom();refit();filter();live1s();pips()}
+function placeTile(){}
+const ORD={desk:0,mob:1,term:2,off:3};
+function buildWall(){wall.innerHTML='';const list=VIEW==='devs'?[...ROOMS].sort((a,b)=>ORD[devOf(a)]-ORD[devOf(b)]):ROOMS;
+ list.forEach(r=>{const t=mountTile(r,ROOMS.indexOf(r));wireTile(t);wall.appendChild(t)});if(VIEW==='grid')wall.appendChild(newTile());
+ wall.className='wall '+VIEW;refit();filter();live1s();pips()}
 function fitTile(t){if(!t.stage)return;const r=R[t.dataset.id],th=t.querySelector('.thumb'),w=th.clientWidth,h=th.clientHeight;if(!w)return;let s,x,y;
  if(r.dev==='mob'){s=h/586;x=w/2-480*s;y=-14*s}else{s=Math.max(w/960,h/600);x=(w-960*s)/2;y=(h-600*s)/2}t.stage.style.transform=`translate(${x}px,${y}px) scale(${s})`}
 function refit(){Object.values(TILES).forEach(fitTile)}
 new ResizeObserver(refit).observe(wall);
-function zoom(){const v=+$('#zm').value/100;if(VIEW==='grid'){document.documentElement.style.setProperty('--tw',Math.round(240+v*300)+'px');const m=$('.map',wall);if(m)m.style.transform=''}else{ZA=.55+v*.9;const m=$('.map',wall);if(m){m.style.transform=`scale(${ZA})`;m.style.marginBottom=(760*(ZA-1))+'px'}}requestAnimationFrame(refit)}
-$('#zm').oninput=zoom;
 function remount(r){const t=TILES[r.id];mountTile(r,ROOMS.indexOf(r),t);fitTile(t);filter();pips()}
 function addRoom(p){const n=ROOMS.length+1;const r={id:'s'+n,n:p.n+' '+n,os:p.os,ver:p.ver,net:p.net,k:'term',dev:p.dev==='mob'?'term':p.dev==='desk'?'term':'term',dev0:p.dev,w:[],cap:2,lat:20+n,st:'off',allow:[]};r.dev='term';initRoom(r);ROOMS.push(r);R[r.id]=r;
- if(VIEW==='grid'){const nt=wall.querySelector('.tile.new');const t=mountTile(r,ROOMS.length-1);wireTile(t);wall.insertBefore(t,nt)}else{POS[r.id]={x:70+(ROOMS.length%5)*270,y:640};const t=mountTile(r,ROOMS.length-1);wireTile(t);$('.map',wall).appendChild(t)}
+ {const nt=wall.querySelector('.tile.new');const t=mountTile(r,ROOMS.length-1);wireTile(t);nt?wall.insertBefore(t,nt):wall.appendChild(t)}
  const nt=wall.querySelector('.tile.new');if(nt)nt.replaceWith(newTile());refit();boot(r)}
 function boot(r){r.st='boot';remount(r);const L=['podman run --rm '+r.os+':'+r.ver.split(' ').pop().toLowerCase(),'montando /workspace · solo lectura','red: '+r.net,r.os==='android'?'arrancando el emulador':'arrancando la sesión','conectando con Singular'];let k=0;
  const step=()=>{const b=TILES[r.id].querySelector('[data-bootm]');if(!b)return;if(k<L.length){const bar=b.querySelector('.bar');if(bar)bar.remove();b.insertAdjacentHTML('beforeend',`<div>$ ${esc(L[k])}</div><div class="bar"><i style="transform:scaleX(${k/L.length})"></i></div>`);k++;requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=b.querySelector('.bar i');if(i)i.style.transform=`scaleX(${k/L.length})`}));setTimeout(step,480)}
@@ -822,35 +810,12 @@ function fltHTML(){const c=k=>ROOMS.filter(r=>k==='all'||(k==='off'?!isOn(r)&&r.
 const flt=$('#flt');
 function segSet(seg,btn){if(!btn)return;const th=seg.querySelector('.th');th.style.width=btn.offsetWidth+'px';th.style.transform=`translateX(${btn.offsetLeft}px)`;seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===btn))}
 flt.onclick=e=>{const b=e.target.closest('button');if(!b)return;FLT=b.dataset.f;segSet(flt,b);filter()};
-function filter(){ROOMS.forEach(r=>{const t=TILES[r.id];if(!t)return;const d=devOf(r);const ok=FLT==='all'||(FLT==='off'?d==='off':FLT===d);t.classList.toggle('hide',!ok&&VIEW==='grid');t.style.opacity=!ok&&VIEW==='aula'?.18:''});const n=wall.querySelector('.tile.new');if(n)n.classList.toggle('hide',FLT!=='all')}
-$('#vw').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===VIEW)return;VIEW=b.dataset.v;segSet($('#vw'),b);$('#zm').value=VIEW==='aula'?30:35;buildWall();tools();notes(VIEW)};
-/* barra de acciones (iTALC) */
-const ACTS=[['msg','message-square','Mensaje'],['pres','monitor','Presentar'],['lock','lock','Pausar'],['snap','camera','Snapshot'],['on','play','Encender'],['off','moon','Apagar']];
-function targets(){const s=[...SEL].map(id=>R[id]).filter(Boolean);return s.length?s:ROOMS}
-function tools(){const n=SEL.size;$('#tools').innerHTML=`<span class="tsel">${n?`<b>${n}</b> seleccionada${n>1?'s':''} · las acciones van a ellas`:'Sin selección · las acciones van a <b>todas</b>'}</span>
- ${ACTS.map(([a,ic,l])=>`<button class="tact ${(a==='pres'&&targets().some(r=>r.present))||(a==='lock'&&targets().some(r=>r.locked))?'on':''}" data-a="${a}">${I(ic,'s')}<span class="tl">${a==='lock'&&targets().some(r=>r.locked)?'Reanudar':l}</span></button>`).join('')}
- <span class="sp"></span>${VIEW==='aula'?`<button class="tact" data-a="sort">${I('layout-grid','s')}Ordenar por tipo</button>`:''}<button class="tact" data-a="all">${n?'Quitar selección':'Seleccionar todo'}</button>
- <div class="tmsg" id="tmsg"><span class="t2" style="white-space:nowrap">Mensaje para ${n?n+' sala'+(n>1?'s':''):'todas las salas'}</span><input id="tmi" placeholder="Paramos 5 minutos, guardad lo que tengáis"><button class="btn" data-a="mclose">Cancelar</button><button class="btn solid" data-a="msend">${I('send','s')}Enviar</button></div>`}
-$('#tools').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,T=targets();
- if(a==='msg'){$('#tmsg').classList.add('on');setTimeout(()=>$('#tmi').focus(),200);return}
- if(a==='mclose'){$('#tmsg').classList.remove('on');return}
- if(a==='msend'){sendMsg($('#tmi').value.trim()||'Paramos 5 minutos, guardad lo que tengáis');return}
- if(a==='pres'){const on=!T.some(r=>r.present);T.filter(isOn).forEach(r=>{r.present=on;remount(r)});toast(on?'Presentas tu pantalla en '+T.filter(isOn).length+' salas':'Presentación terminada');tools();return}
- if(a==='lock'){const on=!T.some(r=>r.locked);T.filter(isOn).forEach(r=>{r.locked=on;if(!on&&r.s0!=null)r.s0+=now-(r.lockAt||now);r.lockAt=now;remount(r)});toast(on?'Agentes en pausa':'Agentes en marcha');tools();return}
- if(a==='snap'){T.filter(isOn).forEach((r,i)=>setTimeout(()=>{r.flash=now;r.snaps.unshift({t:clock(),n:'desde el aula'})},i*90));toast('Snapshot de '+T.filter(isOn).length+' salas');return}
- if(a==='on'){T.filter(r=>r.st==='off').forEach((r,i)=>setTimeout(()=>boot(r),i*200));return}
- if(a==='off'){const L=T.filter(isOn);if(!SEL.size){toast('Selecciona las salas que quieras apagar');return}L.forEach((r,i)=>setTimeout(()=>powerOff(r),i*150));SEL.clear();tools();return}
- if(a==='sort'){autoPos();ROOMS.forEach(r=>{const t=TILES[r.id];t.style.transition='transform .6s var(--eo)';placeTile(t);setTimeout(()=>t.style.transition='',650)});return}
- if(a==='all'){if(SEL.size)SEL.clear();else ROOMS.forEach(r=>SEL.add(r.id));ROOMS.forEach(r=>TILES[r.id]&&TILES[r.id].classList.toggle('sel',SEL.has(r.id)));tools()}};
-document.addEventListener('keydown',e=>{if(e.target.id==='tmi'){if(e.key==='Enter')sendMsg(e.target.value.trim()||'Paramos 5 minutos, guardad lo que tengáis');if(e.key==='Escape')$('#tmsg').classList.remove('on')}});
-function sendMsg(txt){const T=targets().filter(r=>isOn(r)&&r.w.length);const a=$('#tmi').getBoundingClientRect();$('#tmsg').classList.remove('on');$('#tmi').value='';
- say('tú',SEL.size?T.map(r=>r.n).join(', '):'todos',txt);
- T.forEach((r,i)=>{const t=TILES[r.id];if(!t)return;const b=t.querySelector('.thumb').getBoundingClientRect();const f=document.createElement('div');f.className='flyc';f.innerHTML=I('message-square','s')+esc(txt.slice(0,22))+(txt.length>22?'…':'');f.style.left=a.left+'px';f.style.top=a.top+'px';document.body.appendChild(f);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform=`translate(${b.left+b.width/2-a.left-60}px,${b.top+b.height/2-a.top}px) scale(.7)`;f.style.opacity=.3}));
-  setTimeout(()=>{f.remove();r.w.forEach(w=>happy(r,w,'nod'));log(r,'tú',`<b>tú: ${esc(txt)}</b>`);setTimeout(()=>{const w=r.w[0];r.say[w]={txt:['¡recibido!','vale, guardo y paro','entendido','ok, lo apunto'][i%4],t:now};pips()},500)},780+i*60)});toast('Mensaje enviado a '+T.length+' salas')}
-/* menú contextual, como en iTALC */
+function filter(){ROOMS.forEach(r=>{const t=TILES[r.id];if(!t)return;const d=devOf(r);const ok=FLT==='all'||(FLT==='off'?d==='off':FLT===d);t.classList.toggle('hide',!ok)});const n=wall.querySelector('.tile.new');if(n)n.classList.toggle('hide',FLT!=='all')}
+$('#vw').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===VIEW)return;VIEW=b.dataset.v;segSet($('#vw'),b);buildWall();notes(VIEW)};
+function tools(){}
+/* menú de cada sala */
 function ctxMenu(r,x,y){$$('.ctx').forEach(c=>c.remove());const on=isOn(r);const m=document.createElement('div');m.className='ctx';
- m.innerHTML=`<div class="hd">${r.n} · ${DEVN[r.dev]} · ${r.ver}</div>${on?`<button data-c="open">${I('monitor','s')}Conectar</button><button data-c="ctl">${I('hand','s')}Tomar el control</button><button data-c="msg">${I('message-square','s')}Mensaje a esta sala</button><button data-c="snap">${I('camera','s')}Snapshot</button><button data-c="lock">${I('lock','s')}${r.locked?'Reanudar':'Pausar'}</button><hr><button data-c="off">${I('moon','s')}Apagar</button>`:`<button data-c="on">${I('play','s')}Encender</button>`}<hr><button data-c="sel">${I('check','s')}${SEL.has(r.id)?'Quitar de la selección':'Seleccionar'}</button>`;
+ m.innerHTML=`<div class="hd">${r.n} · ${DEVN[r.dev]} · ${r.ver}</div>${on?`<button data-c="open">${I('monitor','s')}Conectar</button><button data-c="ctl">${I('hand','s')}Tomar el control</button><button data-c="snap">${I('camera','s')}Snapshot</button><button data-c="lock">${I('lock','s')}${r.locked?'Reanudar':'Pausar'}</button><hr><button data-c="off">${I('moon','s')}Apagar</button>`:`<button data-c="on">${I('play','s')}Encender</button>`}`;
  m.style.left=Math.min(x,innerWidth-220)+'px';m.style.top=Math.min(y,innerHeight-300)+'px';document.body.appendChild(m);
  m.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;m.remove();const t=TILES[r.id];
   if(c==='open')connect(t,r);if(c==='ctl'){connect(t,r);setTimeout(()=>LIVE&&LIVE.r===r&&CURK.includes(r.k)&&take(),1500)}if(c==='msg'){SEL.clear();SEL.add(r.id);ROOMS.forEach(q=>TILES[q.id]&&TILES[q.id].classList.toggle('sel',SEL.has(q.id)));tools();$('#tmsg').classList.add('on');setTimeout(()=>$('#tmi').focus(),200)}
@@ -978,14 +943,12 @@ document.addEventListener('keydown',e=>{const tag=document.activeElement&&docume
   if(r.paused&&r.k==='code'&&LIVE.mode===0){const ln=r.L[r.car.line]||'';if(e.key.length===1&&!e.ctrlKey&&!e.metaKey){r.L[r.car.line]=ln.slice(0,r.car.col)+e.key+ln.slice(r.car.col);r.car.col++;r.dirty=1;r.rv++;e.preventDefault()}else if(e.key==='Backspace'&&r.car.col>0){r.L[r.car.line]=ln.slice(0,r.car.col-1)+ln.slice(r.car.col);r.car.col--;r.dirty=1;r.rv++}
    else if(e.key==='Enter'){r.L.splice(r.car.line+1,0,'');r.car={line:r.car.line+1,col:0};r.rv++}else if(e.key==='ArrowUp'&&r.car.line>0){r.car.line--;r.car.col=Math.min(r.car.col,r.L[r.car.line].length);r.rv++}else if(e.key==='ArrowDown'&&r.car.line<r.L.length-1){r.car.line++;r.car.col=Math.min(r.car.col,r.L[r.car.line].length);r.rv++}
    else if(e.key==='ArrowLeft'&&r.car.col>0){r.car.col--;r.rv++}else if(e.key==='ArrowRight'&&r.car.col<ln.length){r.car.col++;r.rv++}}return}
- if(e.key==='Escape'){SEL.clear();ROOMS.forEach(r=>TILES[r.id]&&TILES[r.id].classList.remove('sel'));tools();return}
- if((e.ctrlKey||e.metaKey)&&e.key==='a'){e.preventDefault();ROOMS.forEach(r=>SEL.add(r.id));ROOMS.forEach(r=>TILES[r.id]&&TILES[r.id].classList.add('sel'));tools();return}
  const n=+e.key;if(n>=1&&n<=9){const r=ROOMS[n-1];if(r&&isOn(r))connect(TILES[r.id],r)}});
 addEventListener('resize',()=>{LIVE&&LIVE.lay();refit()});
 
 /* notas y avisos */
-const NOTES={grid:['Un mosaico por contenedor o máquina virtual, con su pantalla en directo y la cámara de cada mascota abajo a la derecha.','El tipo se ve sin leer: los móviles enseñan el teléfono, las terminales tienen fósforo y líneas de barrido, las apagadas son una raya de tele apagada.','A la derecha, la conversación en vivo entre agentes. Kai te pregunta y puedes contestar desde ahí.','Barra de acciones como iTALC: mensaje, presentar, pausar, snapshot, encender y apagar, para la selección o para todas. Clic derecho en una sala para su menú.','«Aula» coloca cada equipo con su forma real y se arrastran donde quieras.'],
- aula:['Cada equipo con su forma: monitor con pie, teléfono o terminal.','Arrástralos para colocarlos como en tu oficina; se guarda la posición.','«Ordenar por tipo» los vuelve a agrupar por zonas.','Con algo seleccionado, clic en el pie de un equipo lo añade a la selección. Ctrl+A selecciona todo, Esc la quita.'],
+const NOTES={grid:['Un mosaico por contenedor o máquina virtual, con su pantalla en directo y la cámara de cada mascota abajo a la derecha.','El tipo se ve sin leer: los móviles enseñan el teléfono, las terminales tienen fósforo y líneas de barrido, las apagadas son una raya de tele apagada.','A la derecha, la conversación en vivo entre agentes. Kai te pregunta y puedes contestar desde ahí.','Clic para conectar; «⋯» o clic derecho para pausar, hacer snapshot o apagar.'],
+ devs:['Cada sala como el equipo que es: monitor con pie, teléfono o terminal.','Van en fila por tipo: escritorios, móviles, terminales y al final las apagadas.','Clic para conectar; «⋯» o clic derecho para el resto.'],
  live:['La miniatura se abre a pantalla completa y el vídeo se enfoca al estabilizarse.','Abajo a la izquierda, la cámara de cada agente: habla con bocadillos cuando escribe en la conversación.','La tira de terminal pone la cara de quien escribe cada bloque. Tecla `.','Tomar el control pausa a los agentes y aparca sus cursores. En Programación puedes escribir en el editor.','Al devolverlo, la nota vuela a la cámara del agente y te contesta.']};
 function notes(k){const n=$('#notes');n.innerHTML=`<h4><span>QUÉ VES · POR QUÉ</span><span>${n.classList.contains('min')?'+':'−'}</span></h4><ul>${NOTES[k].map(x=>'<li>'+x+'</li>').join('')}</ul>`;n._k=k}
 $('#notes').onclick=()=>{$('#notes').classList.toggle('min');notes($('#notes')._k)};
@@ -1005,7 +968,7 @@ function loop(ms){if(t0===null)t0=ms;now=(ms-t0)/1000;
  requestAnimationFrame(loop)}
 Promise.all(['vendor/lucide-sprite.svg','vendor/logos-sprite.svg'].map(u=>fetch(u).then(r=>r.text()))).then(([a,b])=>{document.body.insertAdjacentHTML('afterbegin','<div style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">'+a+b+'</div>');
  if(EMB||innerWidth<1100)$('#chat').classList.add('min');chtLabel();
- const vw=$('#vw');vw.innerHTML='<span class="th"></span><button class="on" data-v="grid">'+I('layout-grid','s')+'Mosaico</button><button data-v="aula">'+I('users','s')+'Aula</button>';
+ const vw=$('#vw');vw.innerHTML='<span class="th"></span><button class="on" data-v="grid">'+I('layout-grid','s')+'Mosaico</button><button data-v="devs">'+I('monitor','s')+'Equipos</button>';
  buildWall();tools();notes('grid');requestAnimationFrame(()=>{segSet(vw,$('#vw button'));segSet(flt,$('#flt button'))});
  setTimeout(()=>say('Jefe','todos','buenos días: hoy cerramos el pago en un paso'),900);requestAnimationFrame(loop)});
 </script>
