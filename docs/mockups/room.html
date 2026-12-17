@@ -185,7 +185,35 @@ body.tone{--ok:oklch(.8 .14 155);--err:oklch(.72 .17 25);--warn:oklch(.84 .14 80
 .nsd.on .nsb{transform:none}
 .nsh{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 18px;box-shadow:inset 0 -1px 0 var(--line);flex-wrap:wrap}
 .nsh b{font-weight:500;font-size:15px}.nsh .mono{font-size:10.5px;color:var(--text-3)}
-.nsc{overflow:auto;padding:4px 18px 16px}
+.nsc{overflow:auto;padding:0 18px 18px}
+/* formulario de nueva sala: nombre, tipo y ajustes plegados con su resumen */
+.nhero{display:flex;flex-direction:column;gap:4px;padding:18px 0 18px}
+.nname{font:500 22px/1.2 var(--sans);letter-spacing:-.01em;color:var(--text);outline:none;background:none;padding:2px 0;border-radius:0;box-shadow:inset 0 -1px 0 transparent;transition:box-shadow var(--t1)}
+.nname:hover{box-shadow:inset 0 -1px 0 var(--line-2)}.nname:focus{box-shadow:inset 0 -1.5px 0 var(--text)}
+.nname::placeholder{color:var(--text-4)}
+.npath{font:10.5px var(--mono);color:var(--text-3)}
+.ntys{display:flex;flex-wrap:wrap;gap:6px}
+.nty{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px 0 9px;border-radius:8px;font-size:12.5px;color:var(--text-2);box-shadow:inset 0 0 0 1px var(--line-2);transition:background var(--t1),color var(--t1),box-shadow var(--t1)}
+.nty:hover{color:var(--text);background:var(--hover)}
+.nty.on{background:var(--text);color:var(--inv);box-shadow:none}
+.nty .shp{width:14px;height:12px;opacity:.75}.nty.on .shp{opacity:1}
+.ndsc{font:11px var(--mono);color:var(--text-3);margin:9px 0 16px}
+.nsxs{border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.nsx+.nsx{box-shadow:inset 0 1px 0 var(--line)}
+.nsxh{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px 0 14px;text-align:left;transition:background var(--t1)}
+.nsxh:hover{background:var(--hover)}
+.nsxh .nk{font-size:13px;color:var(--text);flex:none}
+.nsxh .nv{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:6px;font:11px var(--mono);color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nsxh .nv .lgo{width:11px;height:11px}
+.nsxh>svg{flex:none;color:var(--text-4);transition:transform .35s var(--eo)}
+.nsx.open .nsxh>svg{transform:rotate(180deg)}
+.nsx.open .nsxh .nv{opacity:0}
+.nsxb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--eo)}
+.nsx.open .nsxb{grid-template-rows:1fr}
+.nsxb>.fv{overflow:hidden;min-height:0;padding:0 14px;gap:12px;opacity:0;transition:opacity .2s,padding .35s var(--eo)}
+.nsx.open .nsxb>.fv{padding:2px 14px 16px;opacity:1}
+.nsxb .opt b{font-size:12.5px}.nsxb .opt span{font-size:11px}
+
 .fr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 16px;padding:13px 0;align-items:start}
 .fr+.fr{box-shadow:inset 0 1px 0 var(--line)}
 .fr>label{font-size:12.5px;color:var(--text-3);padding-top:6px}
@@ -959,22 +987,27 @@ function hl(src,bad){return src.split('\n').map((l,i)=>{let h=esc(l);const cm=h.
   return(i===bad?`<span class="bad">${h||' '}</span>`:h)+tail}).join('\n')+'\n'}
 const tg=(k,on)=>`<button class="tgl ${on?'on':''}" data-tg="${k}" role="switch" aria-checked="${!!on}"></button>`;
 const sg=(k,opts,cur)=>`<div class="seg wrap" data-sg="${k}"><span class="th"></span>${opts.map(([v,l,lg])=>`<button data-v="${v}" class="${String(v)===String(cur)?'on':''}">${lg?LG('os-'+lg):''}${l}</button>`).join('')}</div>`;
-function formHTML(c){const dev=c.pre==='android'?'mob':c.esc?'desk':'term';
- return`<div class="fr"><label>Preset</label><div class="pres">${Object.entries(PRE).map(([k,p])=>`<button data-pre="${k}" class="${c.pre===k?'on':''}"><b>${SHP[k==='android'?'mob':p.esc?'desk':'term']}${p.n}</b><span>${p.d}</span></button>`).join('')}</div></div>
- <div class="fr"><label for="nsn">Nombre</label><div class="fv"><input class="inp" id="nsn" data-in="nombre" value="${esc(c.nombre)}" spellcheck="false"><span class="mono t3" style="font-size:10.5px">rooms/${slug(c.nombre)}.toml · ${DEVN[dev]}</span></div></div>
- <div class="fr"><label>Sistema</label><div class="fv">${sg('sis',SIS.map(x=>[x[0],x[2],x[1]]),c.sis)}</div></div>
- <div class="fr"><label>Red</label><div class="fv">${sg('modo',MODOS,c.modo)}
+let NOPEN=new Set();
+const nsec=(k,n,sum,body)=>`<section class="nsx ${NOPEN.has(k)?'open':''}" data-sx="${k}"><button class="nsxh" data-sxh aria-expanded="${NOPEN.has(k)}"><span class="nk">${n}</span><span class="nv">${sum}</span>${I('chevron-down','s')}</button><div class="nsxb"><div class="fv">${body}</div></div></section>`;
+function formHTML(c){const dev=c.pre==='android'?'mob':c.esc?'desk':'term',sis=SIS.find(x=>x[0]===c.sis)||SIS[0],lab=(L,v)=>(L.find(x=>x[0]===v)||[,''])[1];
+ return`<div class="nhero"><input class="nname" id="nsn" data-in="nombre" value="${esc(c.nombre)}" spellcheck="false" aria-label="Nombre de la sala" placeholder="Nombre de la sala"><span class="npath">rooms/${slug(c.nombre)}.toml · ${DEVN[dev]}</span></div>
+ <div class="ntys" role="radiogroup" aria-label="Tipo de sala">${Object.entries(PRE).map(([k,p])=>`<button data-pre="${k}" role="radio" aria-checked="${c.pre===k}" class="nty ${c.pre===k?'on':''}">${SHP[k==='android'?'mob':p.esc?'desk':'term']}${p.n}</button>`).join('')}</div>
+ <p class="ndsc">${PRE[c.pre].d}</p>
+ <div class="nsxs">
+ ${nsec('sis','Sistema',`${LG('os-'+sis[1])}${sis[2]}`,sg('sis',SIS.map(x=>[x[0],x[2],x[1]]),c.sis))}
+ ${nsec('red','Red',`${lab(MODOS,c.modo)}${c.modo==='lista-blanca'?` · ${c.perm.length} dominio${c.perm.length===1?'':'s'}`:''}${c.wg?' · cifrada':''}`,`${sg('modo',MODOS,c.modo)}
   <div class="chips ${c.modo==='lista-blanca'?'':'dis'}">${c.perm.map((h,i)=>`<span>${esc(h)}<button data-rm="${i}" aria-label="Quitar ${esc(h)}">${I('x','s')}</button></span>`).join('')}<input data-add placeholder="${c.modo==='lista-blanca'?'añadir dominio y Enter':c.modo==='total'?'con red total no hace falta lista':'sin red: nada sale de la sala'}"></div>
-  <div class="opt"><div><b>IP propia</b><span>${c.ipOwn?`<span class="ipv">${c.ip}</span> en la subred aislada 10.42.0.0/24`:'la asigna Singular al arrancar'}</span></div>${tg('ipOwn',c.ipOwn)}</div>
-  <div class="opt"><div><b>Cifrar el tráfico</b><span>WireGuard entre esta sala y las demás</span></div>${tg('wg',c.wg)}</div></div></div>
- <div class="fr"><label>Disco</label><div class="fv"><div class="opt"><div><b>Cifrar el disco</b><span>LUKS2; la clave vive en el llavero de tu equipo</span></div>${tg('disco',c.disco)}</div>
-  <div class="opt"><div><b>Código del proyecto</b></div>${sg('cod',CODS,c.cod)}</div></div></div>
- <div class="fr"><label>Recursos</label><div class="fv"><div class="row"><span class="stp"><button data-st="-1" aria-label="Menos CPU">−</button><b>${c.cpu} cpu</b><button data-st="1" aria-label="Más CPU">+</button></span>${sg('ram',RAMS.map(r=>[r,r+' GB']),c.ram)}</div>
-  <div class="opt"><div><b>GPU</b><span>para diseño, vídeo o modelos locales</span></div>${tg('gpu',c.gpu)}</div></div></div>
- <div class="fr"><label>Pantalla</label><div class="fv"><div class="opt"><div><b>Escritorio en directo</b><span>sin escritorio la sala es solo terminal</span></div>${tg('esc',c.esc)}</div>
-  <div class="opt"><div><b>Desechable</b><span>se borra al terminar la tarea</span></div>${tg('tmp',c.tmp)}</div></div></div>`}
+  <div class="opt"><div><b>IP propia</b><span>${c.ipOwn?`<span class="ipv">${c.ip}</span> en la subred aislada`:'la asigna Singular al arrancar'}</span></div>${tg('ipOwn',c.ipOwn)}</div>
+  <div class="opt"><div><b>Cifrar el tráfico</b><span>WireGuard entre salas</span></div>${tg('wg',c.wg)}</div>`)}
+ ${nsec('disco','Disco y código',`${c.disco?'cifrado':'sin cifrar'} · código ${lab(CODS,c.cod).toLowerCase()}`,`<div class="opt"><div><b>Cifrar el disco</b><span>LUKS2, clave en tu llavero</span></div>${tg('disco',c.disco)}</div>
+  <div class="opt"><div><b>Código del proyecto</b><span>qué ve la sala de tu repo</span></div></div>${sg('cod',CODS,c.cod)}`)}
+ ${nsec('rec','Recursos',`${c.cpu} cpu · ${c.ram} GB${c.gpu?' · GPU':''}`,`<div class="row"><span class="stp"><button data-st="-1" aria-label="Menos CPU">−</button><b>${c.cpu} cpu</b><button data-st="1" aria-label="Más CPU">+</button></span>${sg('ram',RAMS.map(r=>[r,r+' GB']),c.ram)}</div>
+  <div class="opt"><div><b>GPU</b><span>diseño, vídeo o modelos locales</span></div>${tg('gpu',c.gpu)}</div>`)}
+ ${nsec('pan','Pantalla',`${c.esc?'escritorio en directo':'solo terminal'}${c.tmp?' · desechable':''}`,`<div class="opt"><div><b>Escritorio en directo</b><span>sin escritorio, la sala es solo terminal</span></div>${tg('esc',c.esc)}</div>
+  <div class="opt"><div><b>Desechable</b><span>se borra al terminar la tarea</span></div>${tg('tmp',c.tmp)}</div>`)}
+ </div>`}
 function nsRender(){const d=$('#nsd'),c=NC;
- d.innerHTML=`<div class="nsb" role="dialog" aria-modal="true" aria-labelledby="nst"><div class="nsh"><b id="nst">Nueva sala</b><span class="mono">rooms/${slug(c.nombre)}.toml</span><span class="sp"></span><div class="seg" id="nsm"><span class="th"></span><button class="${NMODE?'':'on'}">Formulario</button><button class="${NMODE?'on':''}">Archivo</button></div><button class="btn" data-x aria-label="Cerrar">${I('x','s')}</button></div>
+ d.innerHTML=`<div class="nsb" role="dialog" aria-modal="true" aria-labelledby="nst"><div class="nsh"><b id="nst">Nueva sala</b><span class="mono">${NMODE?`rooms/${slug(c.nombre)}.toml`:""}</span><span class="sp"></span><div class="seg" id="nsm"><span class="th"></span><button class="${NMODE?'':'on'}">Formulario</button><button class="${NMODE?'on':''}">Archivo</button></div><button class="btn" data-x aria-label="Cerrar">${I('x','s')}</button></div>
   <div class="nsc">${NMODE?`<div class="ced"><div class="gut" data-gut></div><div class="wr"><pre data-hl></pre><textarea data-src spellcheck="false" aria-label="rooms/${slug(c.nombre)}.toml"></textarea></div></div><p class="fhint">Es el mismo archivo que se guarda en el proyecto. Lo que cambies aquí aparece en el formulario.</p>`:formHTML(c)}</div>
   <div class="nsf"><span class="dst" data-dst></span><span class="sp"></span><button class="btn" data-x>Cancelar</button><button class="btn solid" data-ok>${I('plus','s')}Crear sala</button></div></div>`;
  requestAnimationFrame(()=>$$('.seg',d).forEach(sgm=>segSet(sgm,sgm.querySelector('button.on'))));
@@ -982,13 +1015,14 @@ function nsRender(){const d=$('#nsd'),c=NC;
 function status(){const s=$('[data-dst]');if(!s)return;s.classList.toggle('bad',!!NERR);s.innerHTML=NERR?`${I('x','s')}línea ${NERR.line+1}: ${esc(NERR.err)}`:`${I('check','s')}válido · ${NC.ip} · ${MODOS.find(m=>m[0]===NC.modo)[1].toLowerCase()}${NC.wg?' · cifrada':''}`;$('[data-ok]').disabled=!!NERR}
 function edSync(){const d=$('#nsd'),ta=$('[data-src]',d);const r=parseToml(ta.value);NERR=r.err?r:null;if(r.c)NC=r.c;
  $('[data-hl]',d).innerHTML=hl(ta.value,NERR?NERR.line:-1);$('[data-gut]',d).innerHTML=ta.value.split('\n').map((_,i)=>`<i class="${NERR&&NERR.line===i?'bad':''}">${i+1}</i>`).join('');$('.nsh .mono',d).textContent='rooms/'+slug(NC.nombre)+'.toml';status()}
-function newRoom(pk='diseno'){NC=cfgFrom(pk);NMODE=0;NERR=null;nsRender();const d=$('#nsd');d.classList.add('on');setTimeout(()=>$('#nsn')&&$('#nsn').select(),220)}
+function newRoom(pk='diseno'){NC=cfgFrom(pk);NOPEN=new Set();NMODE=0;NERR=null;nsRender();const d=$('#nsd');d.classList.add('on');setTimeout(()=>$('#nsn')&&$('#nsn').select(),220)}
 function nsClose(){$('#nsd').classList.remove('on')}
 const nsd=$('#nsd');
 nsd.addEventListener('click',e=>{const c=NC;if(e.target===nsd||e.target.closest('[data-x]'))return nsClose();
  const m=e.target.closest('#nsm button');if(m){const i=[...m.parentNode.querySelectorAll('button')].indexOf(m);if(i===NMODE)return;if(NMODE&&NERR){const s=$('[data-dst]');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');return}NMODE=i;nsRender();if(i)setTimeout(()=>$('[data-src]').focus(),50);return}
  if(e.target.closest('[data-ok]'))return createRoom(c);
  const p=e.target.closest('[data-pre]');if(p){const keep=c.nombre!==PRE[c.pre].n?c.nombre:null;NC=cfgFrom(p.dataset.pre);if(keep)NC.nombre=keep;return nsRender()}
+ const sx=e.target.closest('[data-sxh]');if(sx){const sc=sx.parentNode,k=sc.dataset.sx,on=!NOPEN.has(k);on?NOPEN.add(k):NOPEN.delete(k);sc.classList.toggle('open',on);sx.setAttribute('aria-expanded',on);if(on)requestAnimationFrame(()=>$$('.seg',sc).forEach(sgm=>segSet(sgm,sgm.querySelector('button.on'))));return}
  const t=e.target.closest('[data-tg]');if(t){c[t.dataset.tg]=!c[t.dataset.tg];return nsRender()}
  const b=e.target.closest('[data-sg] button');if(b){const k=b.closest('[data-sg]').dataset.sg,v=b.dataset.v;c[k]=k==='ram'?+v:v;if(k==='modo'){c.wg=v!=='sin-red'}return nsRender()}
  const rm=e.target.closest('[data-rm]');if(rm){c.perm.splice(+rm.dataset.rm,1);return nsRender()}
