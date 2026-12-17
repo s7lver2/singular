@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Singular · Móvil · 3 direcciones (0.8)</title>
+<title>Singular · Móvil · 3 direcciones de marca (0.8)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600&family=Martian+Mono:wght@300;400&display=swap" rel="stylesheet">
 <script src="vendor/crew/crew.js"></script><script src="vendor/crew/clips.js"></script><script src="vendor/crew/characters.js"></script><script src="vendor/crew/render.js"></script>
@@ -16,422 +16,404 @@ h1{font-weight:500;font-size:22px;letter-spacing:-.01em}
 .sub{color:var(--text-3);font:11px var(--mono);margin-top:6px}
 .tg{margin-left:auto;font:500 12px var(--sans);color:var(--text-2);background:none;border:1px solid var(--line-2);border-radius:8px;padding:6px 11px;cursor:pointer}
 .tg[aria-pressed=true]{color:var(--text);background:var(--raised)}
-section{margin-top:52px}
+section{margin-top:56px}
 .hd{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
 .hd b{font:300 12px var(--mono);color:var(--text-3)}
 .hd h2{font-weight:500;font-size:17px}
-.why{color:var(--text-2);max-width:68ch;margin-bottom:18px}
+.why{color:var(--text-2);max-width:70ch;margin-bottom:6px}
+.refs{font:10.5px var(--mono);color:var(--text-4);margin-bottom:18px}
 .row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
 .cap{font:10.5px var(--mono);color:var(--text-3);margin-top:10px;max-width:340px}
 svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 svg.i.s{width:13px;height:13px}
-.mono{font-family:var(--mono)}
+.m{font-family:var(--mono)}
 
 /* teléfono */
-.ph{width:340px;height:700px;border-radius:44px;border:1px solid var(--line-2);background:oklch(.12 .003 260);padding:9px;flex:none}
-.sc{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--base);display:flex;flex-direction:column}
-.sb{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 28px;font:600 13px var(--sans);flex:none}
+.ph{width:340px;height:700px;border-radius:46px;border:1px solid var(--line-2);background:oklch(.12 .003 260);padding:9px;flex:none}
+.sc{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--base);display:flex;flex-direction:column;isolation:isolate}
+.sb{height:42px;display:flex;align-items:center;justify-content:space-between;padding:2px 26px 0 30px;font:600 13px var(--sans);flex:none;position:relative;z-index:5}
 .sb span{display:flex;gap:5px;align-items:center;color:var(--text-2)}
-.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:14px;background:oklch(.08 0 0);z-index:20}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:27px;border-radius:14px;background:oklch(.08 0 0);z-index:20}
 .hb{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:2px;background:var(--text-3);z-index:20}
+canvas.bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 
 .masc{display:inline-grid;place-items:center;width:22px;height:22px;flex:none}
 .masc svg{width:100%;height:100%;filter:grayscale(1) contrast(1.05);overflow:visible}
 .tone .masc svg{filter:none}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--text-3);flex:none}
-.dot.on{background:var(--ok)}.dot.w{background:none;box-shadow:inset 0 0 0 1.5px var(--warn)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;border-radius:10px;font:500 13.5px var(--sans);border:1px solid var(--line-2);background:var(--raised);color:var(--text);cursor:pointer}
-.btn.solid{background:var(--text);color:var(--inv);border-color:transparent}
-.btn.sm{height:30px;font-size:12.5px;padding:0 11px;border-radius:8px}
-.diff{font:10.5px var(--mono);color:var(--text-3);display:flex;gap:10px;white-space:nowrap;overflow:hidden}
-.diff i{font-style:normal;color:var(--text-2)}
-.bars{display:flex;gap:2px;align-items:flex-end;height:14px}
-.bars i{width:3px;border-radius:1px;background:var(--text-3)}
-.tone .bars i.p{background:var(--ok)}
-.ttl{font-weight:600;font-size:26px;letter-spacing:-.02em;padding:6px 22px 0}
-.ey{font:10px var(--mono);color:var(--text-3);text-transform:uppercase;letter-spacing:.08em}
+.logo{width:22px;height:22px;color:var(--text)}
+.logo rect{transform-box:fill-box;transform-origin:center}
+.logo.build rect{animation:lgIn .5s var(--eo) both}
+.logo.build rect:nth-child(2){animation-delay:.08s}.logo.build rect:nth-child(3){animation-delay:.16s}.logo.build rect:nth-child(4){animation-delay:.24s}.logo.build rect:nth-child(5){animation-delay:.32s}
+@keyframes lgIn{from{opacity:0;transform:scale(.2)}}
 
-/* ---- A · Bandeja ---- */
-.a-h{display:flex;align-items:baseline;justify-content:space-between;padding:6px 22px 0}
-.a-h small{font:11px var(--mono);color:var(--text-3)}
-.stack{position:relative;height:330px;margin:18px 16px 0}
-.cd{position:absolute;inset:0;border-radius:22px;background:var(--surface);border:1px solid var(--line-2);padding:18px;display:flex;flex-direction:column;gap:12px}
-.cd.b1{transform:translateY(14px) scale(.95);opacity:.6;z-index:1}
-.cd.b2{transform:translateY(26px) scale(.9);opacity:.3;z-index:0}
-.cd.f{z-index:2;box-shadow:0 18px 40px -12px oklch(0 0 0/.6)}
-.cd .k{display:flex;align-items:center;gap:10px}
-.cd .k .masc{width:40px;height:40px;background:var(--raised);border-radius:11px}
-.cd .k b{font-weight:500;display:block}
-.cd .k span{font:10.5px var(--mono);color:var(--text-3)}
-.cd h3{font-weight:500;font-size:19px;letter-spacing:-.01em;line-height:1.25}
-.cd p{color:var(--text-2);font-size:13px}
-.chk{display:grid;gap:6px;font-size:12.5px;color:var(--text-2)}
-.chk div{display:flex;gap:8px;align-items:center}
-.chk svg{color:var(--ok)}
-.cd .act{margin-top:auto;display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
-.swipe .cd.f{animation:sw 4.6s var(--eo) infinite}
-@keyframes sw{0%,30%{transform:none}50%,62%{transform:translateX(150px) rotate(8deg);opacity:1}72%{transform:translateX(420px) rotate(14deg);opacity:0}73%{transform:translateY(14px) scale(.95);opacity:0}100%{transform:none;opacity:1}}
-.yes{position:absolute;left:30px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font:500 12px var(--sans);color:var(--ok);opacity:0;z-index:1}
-.yes .ck{width:52px;height:52px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center}
-.yes svg{width:24px;height:24px}
-.swipe .yes{animation:ys 4.6s var(--eo) infinite}
-@keyframes ys{0%,32%{opacity:0;transform:translateY(-50%) scale(.8)}50%,66%{opacity:1;transform:translateY(-50%) scale(1)}76%,100%{opacity:0}}
-.done{margin:26px 22px 0;display:grid;gap:2px}
-.done .ey{margin-bottom:8px}
-.dn{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--text-2)}
-.dn .masc{width:20px;height:20px}
-.dn time{margin-left:auto;font:10px var(--mono);color:var(--text-4)}
-.tabs{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:8px 10px 24px;flex:none}
-.tabs a{display:flex;flex-direction:column;align-items:center;gap:4px;font:500 10.5px var(--sans);color:var(--text-3);position:relative}
-.tabs a.on{color:var(--text)}
-.tabs a svg{width:20px;height:20px}
-.tabs a em{position:absolute;top:-4px;left:calc(50% + 6px);font:600 9.5px var(--mono);font-style:normal;background:var(--text);color:var(--inv);border-radius:7px;padding:1px 5px}
-.tone .tabs a em{background:var(--warn)}
+/* matriz 7×7 */
+.dm{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--g,1.5px);width:var(--z,22px);height:var(--z,22px);flex:none}
+.dm i{border-radius:50%;background:var(--text);opacity:.12}
+.tone .dm.w i{background:var(--warn)}
+/* píldora de dictado */
+.dp{position:relative;margin:0 12px 24px;height:54px;border-radius:27px;background:var(--surface);border:1px solid var(--line-2);display:flex;align-items:center;gap:8px;padding:0 8px 0 18px;flex:none;z-index:3;overflow:hidden}
+.dp .ph2{flex:1;color:var(--text-4);font-size:14.5px}
+.dp .ci{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--text-2);border:1px solid var(--line-2)}
+.dp .ci.go{background:var(--text);color:var(--inv);border-color:transparent}
+.dp canvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:22px;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.dp.rec .ph2{color:var(--text-2)}
+.reg{position:absolute;width:11px;height:11px;z-index:2}
+.reg::before,.reg::after{content:"";position:absolute;background:var(--text-3)}
+.reg::before{left:5px;top:0;width:1px;height:11px}.reg::after{top:5px;left:0;height:1px;width:11px}
 
-/* ---- B · Walkie ---- */
-.b-top{padding:0 0 10px;border-bottom:1px solid var(--line);flex:none}
-.b-pr{display:flex;align-items:center;gap:8px;font-weight:500;padding:0 4px 10px}
-.b-pr small{font:10.5px var(--mono);color:var(--text-3);font-weight:400}
-.b-pr svg{margin-left:auto;color:var(--text-3)}
-.strip{display:flex;gap:6px;padding:0 14px}
-.mm{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 6px;border-radius:12px;background:var(--surface);position:relative}
-.mm .masc{width:30px;height:30px}
-.mm span{font:500 10.5px var(--sans);color:var(--text-2)}
-.mm .dot{position:absolute;top:7px;right:9px}
-.mm small{font:9px var(--mono);color:var(--text-4)}
-.th{flex:1;overflow:hidden;padding:14px 14px 0;display:flex;flex-direction:column;gap:12px;justify-content:flex-end}
-.msg{display:flex;gap:8px;align-items:flex-end;max-width:92%}
-.msg .masc{width:26px;height:26px;background:var(--surface);border-radius:8px}
-.bub{background:var(--surface);border-radius:16px 16px 16px 5px;padding:9px 12px;font-size:13.5px;color:var(--text)}
-.me{align-self:flex-end}
-.me .bub{background:var(--raised);border-radius:16px 16px 5px 16px}
-.ap{border:1px solid var(--line-2);border-radius:16px;overflow:hidden;background:var(--panel);margin-left:34px}
-.ap .ah{padding:11px 12px;display:grid;gap:6px}
-.ap .ah b{font-weight:500;font-size:14px}
-.ap .af{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.ap .af button{height:40px;background:none;border:0;color:var(--text-2);font:500 13px var(--sans);display:flex;gap:6px;align-items:center;justify-content:center;cursor:pointer}
-.ap .af button+button{border-left:1px solid var(--line);color:var(--text)}
-.typ{display:inline-flex;gap:3px}
-.typ i{width:5px;height:5px;border-radius:50%;background:var(--text-3);animation:tp 1.2s infinite}
-.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
-@keyframes tp{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-2px)}}
-.cmp{display:flex;gap:8px;align-items:center;padding:12px 14px 26px;flex:none}
-.cmp .in{flex:1;height:42px;border-radius:21px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;padding:0 16px;color:var(--text-4);font-size:13.5px}
-.cmp .mic{width:42px;height:42px;border-radius:50%;background:var(--text);color:var(--inv);display:grid;place-items:center}
-.cmp .mic svg{width:18px;height:18px}
-/* oficina desplegada */
-.ofx{margin:2px 14px 0;background:var(--surface);border-radius:18px;margin-top:2px;padding:12px;display:grid;gap:8px;animation:dw .7s var(--eo) both}
-@keyframes dw{from{opacity:0;transform:translateY(-10px)}}
-.desk{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px;border-radius:12px;background:var(--panel)}
-.desk .masc{width:36px;height:36px}
-.desk b{font-weight:500;font-size:13px;display:block}
-.desk span{font:10px var(--mono);color:var(--text-3);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
-.desk.w{box-shadow:inset 0 0 0 1px var(--line-2)}
-.tone .desk.w{box-shadow:inset 0 0 0 1px var(--warn)}
-.grab{width:36px;height:4px;border-radius:2px;background:var(--line-2);margin:10px auto 0}
+/* ---- A · Instrumento ---- */
+.a-mt{display:flex;justify-content:space-between;padding:4px 22px 0;font:9.5px var(--mono);color:var(--text-3);letter-spacing:.06em;position:relative;z-index:2}
+.a-hero{position:relative;margin:18px 22px 0;height:236px;display:grid;place-items:center}
+.a-axis{position:absolute;left:0;top:10px;bottom:10px;display:flex;flex-direction:column;justify-content:space-between;font:8.5px var(--mono);color:var(--text-4)}
+.a-axis2{position:absolute;right:0;top:10px;bottom:10px;width:6px;background:repeating-linear-gradient(to bottom,var(--line-2) 0 1px,transparent 1px 9px)}
+.a-st{text-align:center;padding:0 22px;position:relative;z-index:2}
+.a-st b{display:block;font-weight:500;font-size:22px;letter-spacing:-.01em;min-height:32px}
+.a-st span{font:10px var(--mono);color:var(--text-3)}
+.a-ls{margin:20px 22px 0;display:grid}
+.a-r{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.a-r .masc{width:24px;height:24px}
+.a-r b{font-weight:500;font-size:13.5px}
+.a-r small{display:block;font:9.5px var(--mono);color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.a2{padding:10px 24px 0;display:flex;flex-direction:column;flex:1}
+.a2 .k{display:flex;align-items:center;gap:10px;margin-top:22px}
+.a2 .k .masc{width:46px;height:46px}
+.a2 .k b{font-weight:500;font-size:15px;display:block}.a2 .k span{font:10px var(--mono);color:var(--text-3)}
+.a2 h3{font-weight:500;font-size:28px;letter-spacing:-.02em;line-height:1.15;margin-top:20px}
+.a2 .big{display:flex;gap:26px;margin-top:22px}
+.a2 .big div{font:10px var(--mono);color:var(--text-3)}
+.a2 .big b{display:block;font:300 34px var(--mono);color:var(--text);letter-spacing:-.04em}
+.tests{display:grid;grid-template-columns:repeat(18,1fr);gap:4px;margin-top:22px}
+.tests i{aspect-ratio:1;border-radius:50%;background:var(--text);opacity:.14;animation:tOn .3s var(--eo) forwards}
+.tone .tests i{background:var(--ok)}
+@keyframes tOn{to{opacity:1}}
+.tests+span{font:10px var(--mono);color:var(--text-3);margin-top:8px;display:block}
+/* fusión en píldora (625) */
+.fuse{position:relative;margin:auto 0 30px;height:58px;display:flex;gap:8px}
+.fuse button{flex:1;border-radius:18px;border:0;font:500 15px var(--sans);transition:flex .6s var(--eo),border-radius .6s var(--eo),opacity .3s,background .4s,color .4s;cursor:pointer}
+.fuse .no{background:var(--raised);color:var(--text)}
+.fuse .yes{background:var(--text);color:var(--inv);font-family:var(--mono);font-size:14px;letter-spacing:.06em}
+.tone .fuse.done .yes{background:var(--ok)}
+.fuse.done{gap:0}.fuse.done .no{flex:0;opacity:0;padding:0}.fuse.done .yes{border-radius:29px;letter-spacing:.5em}
 
-/* ---- C · Mirilla ---- */
-.floor{position:relative;flex:1;overflow:hidden}
-.floor .dm{top:44px;position:absolute;inset:0;background-image:radial-gradient(oklch(1 0 0/.09) 1px,transparent 1.2px);background-size:12px 12px;mask-image:linear-gradient(to bottom,#000 55%,transparent)}
-.fh{position:absolute;top:2px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:baseline;z-index:3}
-.fh b{font-weight:600;font-size:20px;letter-spacing:-.01em}
-.fh small{font:10.5px var(--mono);color:var(--text-3)}
-.sp{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translate(-50%,-50%);z-index:2}
-.sp .masc{width:62px;height:62px}
-.sp .tb{width:70px;height:10px;border-radius:3px;background:var(--raised);margin-top:-14px;z-index:-1}
-.sp .lb{font:500 11px var(--sans);display:flex;gap:5px;align-items:center;background:var(--base);padding:2px 7px;border-radius:7px;border:1px solid var(--line)}
-.sp .sub2{font:9.5px var(--mono);color:var(--text-3);max-width:110px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp.jf .masc{width:74px;height:74px}
-.ping{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--text-3);z-index:1}
-.ping::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--text-3);animation:pg 2.4s var(--eo) infinite}
-@keyframes pg{to{transform:scale(5);opacity:0}}
-.lnk{position:absolute;inset:0;z-index:1}
-.lnk path{stroke:var(--line-2);stroke-width:1;fill:none;stroke-dasharray:3 4;animation:da 2s linear infinite}
-@keyframes da{to{stroke-dashoffset:-14}}
-.sh{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:26px 26px 0 0;border-top:1px solid var(--line-2);z-index:5;padding:0 18px 28px;box-shadow:0 -20px 40px -10px oklch(0 0 0/.5)}
-.sh.p1{height:230px}
-.sh.p2{height:470px;animation:up 4.8s var(--eo) infinite}
-@keyframes up{0%,18%{transform:translateY(240px)}38%,88%{transform:none}100%{transform:translateY(240px)}}
-.lv{display:flex;gap:6px;margin:12px 0 14px}
-.lv span{flex:1;height:3px;border-radius:2px;background:var(--line-2)}
-.lv span.on{background:var(--text-2)}
-.sum{display:flex;gap:16px;font-size:13px;color:var(--text-2);margin-bottom:14px}
-.sum b{color:var(--text);font-weight:600;font-size:22px;display:block;letter-spacing:-.02em}
-.rw{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--panel);margin-bottom:8px}
-.rw .masc{width:28px;height:28px}
-.rw div{flex:1;min-width:0}
-.rw b{font-weight:500;font-size:13px;display:block}
-.rw span{font:10px var(--mono);color:var(--text-3);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh .th{padding:4px 0 0;justify-content:flex-start}
-.sh .cmp{padding:10px 0 0}
+/* ---- B · Consola ---- */
+.b-h{display:flex;align-items:center;gap:10px;padding:4px 22px 0}
+.b-h b{font-weight:500;font-size:16px}
+.b-h small{margin-left:auto;font:10px var(--mono);color:var(--text-3)}
+.b-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 16px 0}
+.b-t{background:var(--surface);border-radius:22px;padding:16px 14px 12px;display:grid;justify-items:center;gap:10px;position:relative}
+.b-t .masc{width:22px;height:22px}
+.b-t .tn{justify-self:stretch;display:flex;gap:7px;align-items:center}.b-t .tn span{margin-left:auto}
+.b-t .tn b{font-weight:500;font-size:13.5px}.b-t .tn span{font:9.5px var(--mono);color:var(--text-3)}
+.b-t.w{box-shadow:inset 0 0 0 1px var(--line-2)}
+.tone .b-t.w{box-shadow:inset 0 0 0 1px var(--warn)}
+.b-n{display:flex;gap:22px;margin:22px 22px 0}
+.b-n div{font:10px var(--mono);color:var(--text-3)}
+.b-n b{display:block;font:300 30px var(--mono);color:var(--text);letter-spacing:-.04em}
+.b2h{display:flex;align-items:center;gap:10px;padding:4px 18px 0}
+.b2h svg{color:var(--text-3)}
+.b2h b{font-weight:500;font-size:15px}.b2h span{font:9.5px var(--mono);color:var(--text-3);display:block}
+.b2h .dm{margin-left:auto}
+.b-scr{position:relative;margin:14px 14px 0;height:250px;border-radius:18px;background:oklch(.12 .003 260);overflow:hidden;border:1px solid var(--line)}
+.b-scr canvas{position:absolute;inset:0;width:100%;height:100%}
+.b-scr .tag{position:absolute;left:10px;top:10px;font:9.5px var(--mono);color:var(--text-3);background:var(--base);padding:2px 7px;border-radius:6px;z-index:2}
+.tty{margin:12px 18px 0;font:10px/1.8 var(--mono);color:var(--text-2);height:92px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.tty div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tty .c::before{content:"❯ ";color:var(--text-4)}.tty .n{color:var(--text-4)}
+/* deslizar para aprobar (557) */
+.sl{position:relative;margin:auto 16px 28px;height:62px;border-radius:31px;background:var(--surface);border:1px solid var(--line-2);overflow:hidden}
+.sl .tk{position:absolute;inset:0 24px;display:flex;justify-content:space-between;align-items:center}
+.sl .tk i{width:1.5px;height:14px;border-radius:1px;background:var(--line-2);transition:background .15s,height .15s}
+.sl .tk i.on{background:var(--text);height:22px}
+.tone .sl .tk i.on{background:var(--ok)}
+.sl .lb{position:absolute;inset:0;display:grid;place-items:center;font:500 14px var(--sans);color:var(--text-2);pointer-events:none}
+.sl .th{position:absolute;left:5px;top:5px;width:52px;height:52px;border-radius:50%;background:var(--text);color:var(--inv);display:grid;place-items:center;z-index:2}
+
+/* ---- C · Hilo tramado ---- */
+.c-pull{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0 6px;font:9.5px var(--mono);color:var(--text-4);position:relative;z-index:2}
+.c-pull i{width:34px;height:4px;border-radius:2px;background:var(--line-2)}
+.c-h{display:flex;align-items:center;gap:8px;padding:0 20px 8px;position:relative;z-index:2}
+.c-h b{font-weight:500;font-size:16px}.c-h small{font:10px var(--mono);color:var(--text-3)}
+.c-th{flex:1;padding:6px 18px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;position:relative;z-index:2;overflow:hidden}
+.c-j{font-size:14.5px;line-height:1.55}
+.c-sig{display:flex;align-items:center;gap:7px;font:9.5px var(--mono);color:var(--text-3);margin-bottom:-8px}
+.c-me{align-self:flex-end;background:var(--raised);border-radius:18px 18px 6px 18px;padding:8px 13px;font-size:14px;max-width:80%}
+.tkt{position:relative;border:1px solid var(--line-2);border-radius:16px;padding:14px 14px 12px;background:oklch(.155 .003 260/.85)}
+.tkt .reg{width:9px;height:9px}
+.tkt .reg::before{left:4px;height:9px}.tkt .reg::after{top:4px;width:9px}
+.tkt .r1{left:-5px;top:-5px}.tkt .r2{right:-5px;top:-5px}.tkt .r3{left:-5px;bottom:-5px}.tkt .r4{right:-5px;bottom:-5px}
+.tkt .hh{display:flex;justify-content:space-between;font:9.5px var(--mono);color:var(--text-3);letter-spacing:.06em}
+.tkt b.t{display:block;font-weight:500;font-size:17px;margin:8px 0 10px}
+.ld{display:flex;font:10.5px var(--mono);color:var(--text-2);gap:6px;line-height:1.9}
+.ld::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--line-2);margin-bottom:6px}
+.ld span:last-child{order:2;color:var(--text)}
+.stamp{margin-top:12px;height:44px;border-radius:22px;background:var(--text);color:var(--inv);display:grid;place-items:center;font:500 14px var(--sans)}
+.stamp.done{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text);font:400 12.5px var(--mono);letter-spacing:.45em}
+.tone .stamp.done{color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.c-of{position:relative;height:330px;flex:none;overflow:hidden;border-bottom:1px solid var(--line)}
+.c-of canvas{position:absolute;inset:0;width:100%;height:100%}
+.c-of .sp{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translate(-50%,-50%);z-index:2}
+.c-of .sp .masc{width:56px;height:56px}
+.c-of .sp span{font:9.5px var(--mono);color:var(--text-2);background:var(--base);padding:1px 6px;border-radius:5px;display:flex;gap:5px;align-items:center}
+.c-of .mt{position:absolute;left:18px;right:18px;top:4px;display:flex;justify-content:space-between;font:9.5px var(--mono);color:var(--text-3);z-index:2}
 
 /* ---- comunes ---- */
-.cam{flex:1;position:relative;background:radial-gradient(120% 80% at 50% 40%,oklch(.26 .01 250),oklch(.12 .005 250));overflow:hidden}
-.cam .scr{position:absolute;left:50%;top:44%;width:200px;height:200px;transform:translate(-50%,-50%) perspective(500px) rotateX(8deg) rotateZ(-3deg);background:oklch(.2 .004 260);border-radius:10px;display:grid;place-items:center}
-.qr{width:132px;height:132px;display:grid;grid-template-columns:repeat(21,1fr);gap:0;padding:6px;background:oklch(.93 .003 260);border-radius:4px}
-.qr i{background:oklch(.16 .003 260)}.qr i.o{background:none}
-.fr{position:absolute;left:50%;top:44%;width:236px;height:236px;transform:translate(-50%,-50%)}
-.fr i{position:absolute;width:34px;height:34px;border:3px solid var(--text);border-radius:4px}
-.fr i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.fr i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
-.fr i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.fr i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
-.scan{position:absolute;left:14px;right:14px;height:2px;background:var(--text);box-shadow:0 0 14px 2px oklch(1 0 0/.25);animation:sc 2.4s var(--eo) infinite alternate}
-@keyframes sc{from{top:14px}to{top:220px}}
-.camt{position:absolute;left:24px;right:24px;bottom:34px;text-align:center;display:grid;gap:6px}
-.camt b{font-weight:500;font-size:17px}
-.camt span{color:var(--text-2);font-size:13px}
-.camt small{font:10px var(--mono);color:var(--text-3);margin-top:8px}
-.lock{flex:1;background:radial-gradient(90% 60% at 30% 10%,oklch(.27 .02 250),oklch(.14 .006 260));display:flex;flex-direction:column;align-items:center;padding:30px 12px 0}
+.spl{flex:1;display:grid;place-items:center;position:relative}
+.spl .in{display:grid;justify-items:center;gap:18px;position:relative;z-index:2}
+.spl .logo{width:84px;height:84px}
+.spl b{font-weight:500;font-size:24px;letter-spacing:-.01em;min-height:34px}
+.spl small{font:10px var(--mono);color:var(--text-3)}
+.pr{flex:1;display:flex;flex-direction:column;align-items:center;padding:70px 22px 0;text-align:center;position:relative}
+.pr b{font-weight:500;font-size:21px;letter-spacing:-.01em}
+.pr p{color:var(--text-2);font-size:13.5px;margin-top:8px;max-width:28ch}
+.otp{position:relative;display:flex;gap:6px;margin-top:34px}
+.otp::before{content:"";position:absolute;inset:0 18px;border-radius:16px;background:var(--text);opacity:0;transition:opacity .35s var(--eo)}
+.otp i{position:relative;width:42px;height:54px;border-radius:13px;background:var(--raised);display:grid;place-items:center;font:400 21px var(--mono);font-style:normal;color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2);transition:transform .5s var(--eo),background .35s,border-radius .5s var(--eo),color .3s}
+.otp i.cur{box-shadow:inset 0 0 0 1.5px var(--text-2)}
+.otp i.cur::after{content:"";position:absolute;width:2px;height:22px;background:var(--text);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.otp.m::before{opacity:1}
+.otp.m i{background:transparent;border-radius:0;box-shadow:none;color:var(--inv);transform:translateX(calc((2.5 - var(--k))*6px))}
+.tone .otp.m::before{background:var(--ok)}
+.pr small{font:10px var(--mono);color:var(--text-3);margin-top:22px}
+.pr .dsk{margin-top:auto;margin-bottom:34px;display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--text-2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-align:left}
+.pr .dsk small{display:block;margin:0}
+.lock{flex:1;background:radial-gradient(90% 60% at 30% 10%,oklch(.24 .01 250),oklch(.13 .004 260));display:flex;flex-direction:column;align-items:center;padding:26px 12px 0;margin-top:-42px;padding-top:72px;position:relative}
 .lock .d{font:500 13px var(--sans);color:var(--text-2)}
 .lock .h{font-weight:300;font-size:78px;letter-spacing:-.04em;line-height:1;margin:4px 0 34px}
-.nt{width:100%;background:oklch(.24 .006 260/.92);border-radius:20px;padding:12px 14px;display:grid;gap:8px;animation:nt 3.6s var(--eo) infinite}
-@keyframes nt{0%{transform:translateY(-24px);opacity:0}12%,100%{transform:none;opacity:1}}
+.nt{width:100%;background:oklch(.24 .006 260/.94);border-radius:20px;padding:12px 14px;display:grid;gap:8px}
 .nt .nh{display:flex;align-items:center;gap:8px;font:500 11.5px var(--sans);color:var(--text-2)}
-.nt .nh .lg{width:20px;height:20px;border-radius:6px;background:var(--text);color:var(--inv);display:grid;place-items:center;font:600 11px var(--sans)}
+.nt .nh .ic{width:22px;height:22px;border-radius:7px;background:var(--base);display:grid;place-items:center}
+.nt .nh .ic .logo{width:13px;height:13px}
 .nt .nh time{margin-left:auto;font-weight:400;color:var(--text-3)}
-.nt b{font-weight:600;font-size:14px}
-.nt p{font-size:13px;color:var(--text-2);margin-top:-4px}
+.nt .bd{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.nt b{font-weight:600;font-size:14px;display:block}
+.nt p{font-size:13px;color:var(--text-2)}
 .nt .na{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
 .nt .na span{height:36px;border-radius:11px;background:oklch(1 0 0/.08);display:grid;place-items:center;font:500 13px var(--sans)}
-.nt2{width:100%;margin-top:8px;background:oklch(.24 .006 260/.6);border-radius:18px;padding:11px 14px;font-size:12.5px;color:var(--text-2);display:flex;gap:8px;align-items:center}
-.nt2 .lg{width:18px;height:18px;border-radius:5px;background:var(--text-3);color:var(--inv);display:grid;place-items:center;font:600 10px var(--sans)}
-
-/* patrón de la app móvil de Claude */
-.tb2{display:flex;align-items:center;gap:6px;padding:0 12px 8px;flex:none}
-.tb2 .ib{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;color:var(--text-2);position:relative}
-.tb2 .ib svg{width:20px;height:20px}
-.tb2 .ib em{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--text);box-shadow:0 0 0 2px var(--base)}
-.tone .tb2 .ib em{background:var(--warn)}
-.tb2 .tt{flex:1;min-width:0;display:flex;justify-content:center;align-items:center;gap:4px;font-weight:500;font-size:15px}
-.tb2 .tt svg{color:var(--text-3)}
-.tb2 .tt small{font:10.5px var(--mono);color:var(--text-3);margin-left:4px}
-.fh.tb2{left:0;right:0;padding:0 12px}
-.cmp{padding:8px 12px 24px;flex:none;display:block}
-.sc>.cmp{margin-top:auto}
-.cmp .box{border:1px solid var(--line-2);background:var(--surface);border-radius:24px;padding:13px 10px 10px;display:grid;gap:12px}
-.cmp .ph2{color:var(--text-4);font-size:14.5px;padding:0 6px}
-.cmp .tools{display:flex;gap:6px;align-items:center}
-.cmp .ci{width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--text-2)}
-.cmp .ci.go{background:var(--text);color:var(--inv);border-color:transparent}
-.cmp .gap{flex:1}
-.sh .cmp{padding:10px 0 0}
-.msg:not(.me):not(.wk){max-width:100%}
-.msg:not(.me):not(.wk)>.masc{display:none}
-.msg:not(.me):not(.wk) .bub{background:none;padding:0 2px;font-size:14.5px;line-height:1.55}
-.ap{margin-left:0}
-.acts2{display:flex;gap:14px;color:var(--text-4);padding:0 2px;margin-top:-4px}
-.wk .bub{background:none;padding:0}
-/* menú lateral */
-.dim{position:absolute;inset:0;background:oklch(0 0 0/.55);z-index:5}
-.drw{position:absolute;top:0;bottom:0;left:0;width:84%;background:var(--surface);padding:50px 12px 26px;display:flex;flex-direction:column;gap:2px;z-index:6;animation:dr .8s var(--eo) both}
-@keyframes dr{from{transform:translateX(-100%)}}
-.dsr{height:40px;border-radius:12px;background:var(--raised);display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--text-4);font-size:14px;margin-bottom:10px}
-.di{display:flex;gap:12px;align-items:center;min-height:40px;padding:0 10px;border-radius:11px;font-size:14.5px;color:var(--text-2)}
-.di.on{background:var(--raised);color:var(--text)}
-.di em{margin-left:auto;font:10.5px var(--mono);font-style:normal;color:var(--text-3)}
-.di.sm{font-size:13.5px;min-height:34px}
-.drw .ey{padding:14px 10px 4px}
-.acc{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 10px 0;border-top:1px solid var(--line);font-size:13px}
-.acc .av{width:32px;height:32px;border-radius:50%;background:var(--raised);display:grid;place-items:center;color:var(--text-2)}
-.acc small{display:block;font:10px var(--mono);color:var(--text-3)}
 </style></head>
 <body>
 <div class="top">
- <div><h1>Móvil · tres direcciones</h1><p class="sub">0.8 · mini mockups a 340 px · estructura inspirada en la app móvil de Claude</p></div>
+ <div><h1>Móvil · tres direcciones de marca</h1><p class="sub">0.8 · segunda ronda · lenguaje de la app de escritorio y de REF.md</p></div>
  <button class="tg" id="tone" aria-pressed="false">Tonos</button>
 </div>
 
 <!-- A -->
 <section>
- <div class="hd"><b>A</b><h2>Bandeja</h2></div>
- <p class="why">El móvil es un mando: la pantalla principal es la cola de lo que espera tu decisión. Una tarjeta a la vez; deslizas a la derecha para aprobar y a la izquierda para devolver. El chat y la oficina viven en el menú lateral, como los chats en la app de Claude.</p>
+ <div class="hd"><b>A</b><h2>Instrumento</h2></div>
+ <p class="why">El móvil como aparato de medida. Un único glifo de 7×7 dice qué pasa ahora; alrededor, cruces de registro, eje y datos en mono. Las entregas llegan de una en una y se aprueban con la fusión en píldora del emparejado.</p>
+ <p class="refs">364 instrumento · 655 matriz como carácter · 625 fusión en píldora · 648 dictado</p>
  <div class="row">
   <div><div class="ph"><div class="sc"><i class="isl"></i>
    <div class="sb">9:41<span><svg class="i s"><use href="#i-wifi"/></svg><svg class="i s"><use href="#i-battery-medium"/></svg></span></div>
-   <div class="tb2"><span class="ib"><svg class="i"><use href="#i-panel-left"/></svg><em></em></span><span class="tt">Pendiente<svg class="i s"><use href="#i-chevron-down"/></svg><small>3</small></span><span class="ib"><svg class="i"><use href="#i-pencil"/></svg></span></div>
-   <div class="stack">
-    <div class="cd b2"></div><div class="cd b1"></div>
-    <div class="cd f">
-     <div class="k"><span class="masc" data-c="mini" data-st="nod"></span><div><b>Ana</b><span>entrega · hace 2 min</span></div></div>
-     <h3>Pago en un paso, listo para revisar</h3>
-     <div class="diff"><i>+42</i><i>−8</i>3 archivos · pago-un-paso</div>
-     <div class="chk"><div><svg class="i s"><use href="#i-check"/></svg>18 de 18 pruebas en verde</div><div><svg class="i s"><use href="#i-check"/></svg>Kai lo ha revisado</div></div>
-     <div class="act"><span class="btn">Devolver</span><span class="btn solid">Aprobar</span></div>
-    </div>
+   <div class="a-mt"><span>SNG · TIENDA</span><span data-clk>09:41:07</span></div>
+   <div class="a-hero"><i class="reg" style="left:14px;top:0"></i><i class="reg" style="right:14px;top:0"></i><i class="reg" style="left:14px;bottom:0"></i><i class="reg" style="right:14px;bottom:0"></i>
+    <div class="a-axis"><span>-24</span><span>-12</span><span>0</span><span>12</span><span>24</span></div><div class="a-axis2"></div>
+    <div class="dm" data-dm="wave" style="--z:168px;--g:9px"></div></div>
+   <div class="a-st"><b data-scr="3 trabajando · 1 te espera|Kai termina las pruebas|Ana espera tu visto bueno"></b><span>2,10 € hoy · medio Quijote leído</span></div>
+   <div class="a-ls">
+    <div class="a-r"><span class="masc" data-c="mini" data-st="nod"></span><div><b>Ana</b><small>pago en un paso · te espera</small></div><div class="dm w" data-dm="ring"></div></div>
+    <div class="a-r"><span class="masc" data-c="tensor" data-st="type"></span><div><b>Kai</b><small>npm test pay · 16/18</small></div><div class="dm" data-dm="wave"></div></div>
+    <div class="a-r"><span class="masc" data-c="qwen" data-st="think"></span><div><b>Leo</b><small>sala navegador · ficha</small></div><div class="dm" data-dm="scan"></div></div>
    </div>
-   <div class="done"><p class="ey">Hecho hoy</p>
-    <div class="dn"><span class="masc" data-c="tensor" data-st="idle"></span>Kai cerró la migración de cupones<time>11:02</time></div>
-   </div>
-   <div class="cmp"><div class="box"><span class="ph2">Responde o pide algo al jefe</span><div class="tools"><span class="ci"><svg class="i s"><use href="#i-plus"/></svg></span><span class="ci"><svg class="i s"><use href="#i-sliders-horizontal"/></svg></span><span class="gap"></span><span class="ci"><svg class="i s"><use href="#i-mic"/></svg></span><span class="ci go"><svg class="i s"><use href="#i-audio-lines"/></svg></span></div></div></div>
-   <i class="hb"></i></div></div><p class="cap">Inicio: la cola, de una en una</p></div>
+   <div class="dp" style="margin-top:auto"><span class="ph2">Pide algo al jefe</span><span class="ci"><svg class="i s"><use href="#i-mic"/></svg></span></div>
+   <i class="hb"></i></div></div><p class="cap">Inicio: un glifo, una frase, el equipo en tres líneas</p></div>
 
-  <div><div class="ph swipe"><div class="sc"><i class="isl"></i>
+  <div><div class="ph"><div class="sc"><i class="isl"></i>
    <div class="sb">9:41<span><svg class="i s"><use href="#i-wifi"/></svg><svg class="i s"><use href="#i-battery-medium"/></svg></span></div>
-   <div class="tb2"><span class="ib"><svg class="i"><use href="#i-panel-left"/></svg><em></em></span><span class="tt">Pendiente<svg class="i s"><use href="#i-chevron-down"/></svg><small>3</small></span><span class="ib"><svg class="i"><use href="#i-pencil"/></svg></span></div>
-   <div class="stack">
-    <div class="yes"><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Aprobado</div>
-    <div class="cd b1" style="z-index:1"><div class="k"><span class="masc" data-c="opus" data-st="think"></span><div><b>Jefe</b><span>pregunta · hace 6 min</span></div></div><h3>¿Subo el límite de Kai a 4 € hoy?</h3><p>Va al 92 % y le queda la batería de pruebas.</p></div>
-    <div class="cd f">
-     <div class="k"><span class="masc" data-c="mini" data-st="nod"></span><div><b>Ana</b><span>entrega · hace 2 min</span></div></div>
-     <h3>Pago en un paso, listo para revisar</h3>
-     <div class="diff"><i>+42</i><i>−8</i>3 archivos · pago-un-paso</div>
-     <div class="chk"><div><svg class="i s"><use href="#i-check"/></svg>18 de 18 pruebas en verde</div><div><svg class="i s"><use href="#i-check"/></svg>Kai lo ha revisado</div></div>
-     <div class="act"><span class="btn">Devolver</span><span class="btn solid">Aprobar</span></div>
-    </div>
+   <div class="a-mt"><span>ENTREGA 01 / 02</span><span>×</span></div>
+   <div class="a2">
+    <div class="k"><span class="masc" data-c="mini" data-st="nod"></span><div><b>Ana</b><span>programación · hace 2 min</span></div></div>
+    <h3>Pago en un paso</h3>
+    <div class="big"><div><b>+42</b>líneas</div><div><b>−8</b>líneas</div><div><b>3</b>archivos</div></div>
+    <div class="tests" id="tests"></div><span>18 / 18 pruebas en verde · revisado por Kai</span>
+    <div class="fuse" id="fuse"><button class="no">Devolver</button><button class="yes">Aprobar</button></div>
    </div>
-   <div class="cmp"><div class="box"><span class="ph2">Responde o pide algo al jefe</span><div class="tools"><span class="ci"><svg class="i s"><use href="#i-plus"/></svg></span><span class="ci"><svg class="i s"><use href="#i-sliders-horizontal"/></svg></span><span class="gap"></span><span class="ci"><svg class="i s"><use href="#i-mic"/></svg></span><span class="ci go"><svg class="i s"><use href="#i-audio-lines"/></svg></span></div></div></div>
-   <i class="hb"></i></div></div><p class="cap">Gesto: deslizar para aprobar, sale la siguiente</p></div>
+   <i class="hb"></i></div></div><p class="cap">Entrega: Aprobar se come a Devolver y se funde en «APROBADO»</p></div>
  </div>
 </section>
 
 <!-- B -->
 <section>
- <div class="hd"><b>B</b><h2>Walkie</h2></div>
- <p class="why">Una sola pantalla: la conversación con el jefe. Lo que necesita tu firma llega como mensaje con sus botones. Arriba, el equipo en una tira; tócala y se despliega la oficina en pequeño.</p>
+ <div class="hd"><b>B</b><h2>Consola de bolsillo</h2></div>
+ <p class="why">Cada empleado es una matriz viva: onda si trabaja, anillo si espera, cruz si está en pausa. Debajo, cifras grandes en mono. Al tocar a alguien ves su sala en ASCII y su terminal, y apruebas deslizando.</p>
+ <p class="refs">655 matrices · 608 ASCII como imagen · 557 slider · 648 dictado</p>
  <div class="row">
   <div><div class="ph"><div class="sc"><i class="isl"></i>
    <div class="sb">9:41<span><svg class="i s"><use href="#i-wifi"/></svg><svg class="i s"><use href="#i-battery-medium"/></svg></span></div>
-   <div class="b-top">
-    <div class="tb2"><span class="ib"><svg class="i"><use href="#i-panel-left"/></svg></span><span class="tt">tienda<svg class="i s"><use href="#i-chevron-down"/></svg><small>3 activos</small></span><span class="ib"><svg class="i"><use href="#i-pencil"/></svg></span></div>
-    <div class="strip">
-     <div class="mm"><i class="dot on"></i><span class="masc" data-c="opus" data-st="idle"></span><span>Jefe</span></div>
-     <div class="mm"><i class="dot w"></i><span class="masc" data-c="mini" data-st="nod"></span><span>Ana</span></div>
-     <div class="mm"><i class="dot on"></i><span class="masc" data-c="tensor" data-st="type"></span><span>Kai</span></div>
-     <div class="mm"><i class="dot on"></i><span class="masc" data-c="qwen" data-st="think"></span><span>Leo</span></div>
-    </div>
+   <div class="b-h"><span data-logo></span><b>tienda</b><small>4 en la oficina</small></div>
+   <div class="b-g">
+    <div class="b-t"><div class="dm" data-dm="glyph" style="--z:92px;--g:5px"></div><div class="tn"><span class="masc" data-c="opus" data-st="think"></span><b>Jefe</b><span>reparte</span></div></div>
+    <div class="b-t w"><div class="dm w" data-dm="ring" style="--z:92px;--g:5px"></div><div class="tn"><span class="masc" data-c="mini" data-st="nod"></span><b>Ana</b><span>te espera</span></div></div>
+    <div class="b-t"><div class="dm" data-dm="wave" style="--z:92px;--g:5px"></div><div class="tn"><span class="masc" data-c="tensor" data-st="type"></span><b>Kai</b><span>16/18</span></div></div>
+    <div class="b-t"><div class="dm" data-dm="pause" style="--z:92px;--g:5px"></div><div class="tn"><span class="masc" data-c="qwen" data-st="idle"></span><b>Leo</b><span>en pausa</span></div></div>
    </div>
-   <div class="th">
-    <div class="msg me"><div class="bub">¿Cómo va lo del pago?</div></div>
-    <div class="msg"><span class="masc" data-c="opus" data-st="idle"></span><div class="bub">Ana lo ha terminado y Kai lo ha revisado. Solo falta tu visto bueno:</div></div>
-    <div class="ap"><div class="ah"><b>Pago en un paso</b><div class="diff"><i>+42</i><i>−8</i>18/18 pruebas</div></div>
-     <div class="af"><button><svg class="i s"><use href="#i-file-diff"/></svg>Ver cambios</button><button><svg class="i s"><use href="#i-check"/></svg>Aprobar</button></div></div>
-    <div class="acts2"><svg class="i s"><use href="#i-copy"/></svg><svg class="i s"><use href="#i-rotate-ccw"/></svg><svg class="i s"><use href="#i-audio-lines"/></svg></div>
-    <div class="msg wk"><span class="masc" data-c="opus" data-st="think"></span><div class="bub"><span class="typ"><i></i><i></i><i></i></span></div></div>
-   </div>
-   <div class="cmp"><div class="box"><span class="ph2">Habla con el jefe</span><div class="tools"><span class="ci"><svg class="i s"><use href="#i-plus"/></svg></span><span class="ci"><svg class="i s"><use href="#i-sliders-horizontal"/></svg></span><span class="gap"></span><span class="ci"><svg class="i s"><use href="#i-mic"/></svg></span><span class="ci go"><svg class="i s"><use href="#i-audio-lines"/></svg></span></div></div></div>
-   <i class="hb"></i></div></div><p class="cap">Inicio: el hilo es la app</p></div>
+   <div class="b-n"><div><b>2,10 €</b>hoy</div><div><b>0,5</b>Quijotes leídos</div></div>
+   <div class="dp" style="margin-top:auto"><span class="ph2">Pide algo al jefe</span><span class="ci"><svg class="i s"><use href="#i-mic"/></svg></span></div>
+   <i class="hb"></i></div></div><p class="cap">Inicio: el equipo como cuatro glifos vivos</p></div>
 
   <div><div class="ph"><div class="sc"><i class="isl"></i>
    <div class="sb">9:41<span><svg class="i s"><use href="#i-wifi"/></svg><svg class="i s"><use href="#i-battery-medium"/></svg></span></div>
-   <div class="b-top" style="border:0">
-    <div class="tb2"><span class="ib"><svg class="i"><use href="#i-panel-left"/></svg></span><span class="tt">tienda<svg class="i s"><use href="#i-chevron-down"/></svg><small>oficina</small></span><span class="ib"><svg class="i"><use href="#i-pencil"/></svg></span></div>
-    <div class="ofx">
-     <div class="desk"><span class="masc" data-c="opus" data-st="think"></span><div><b>Jefe</b><span>repartiendo la batería de pruebas</span></div><i class="dot on"></i></div>
-     <div class="desk w"><span class="masc" data-c="mini" data-st="nod"></span><div><b>Ana</b><span>espera tu aprobación</span></div><span class="btn sm solid">Ver</span></div>
-     <div class="desk"><span class="masc" data-c="tensor" data-st="type"></span><div><b>Kai</b><span>npm test pay · 14/18</span></div><div class="bars" data-bars></div></div>
-     <div class="desk"><span class="masc" data-c="qwen" data-st="think"></span><div><b>Leo</b><span>sala navegador · ficha</span></div><div class="bars" data-bars></div></div>
-    </div>
-    <div class="grab"></div>
-   </div>
-   <div class="th" style="opacity:.35;filter:blur(1px)">
-    <div class="msg"><span class="masc" data-c="opus" data-st="idle"></span><div class="bub">Ana lo ha terminado y Kai lo ha revisado.</div></div>
-   </div>
-   <div class="cmp"><div class="box"><span class="ph2">Habla con el jefe</span><div class="tools"><span class="ci"><svg class="i s"><use href="#i-plus"/></svg></span><span class="ci"><svg class="i s"><use href="#i-sliders-horizontal"/></svg></span><span class="gap"></span><span class="ci"><svg class="i s"><use href="#i-mic"/></svg></span><span class="ci go"><svg class="i s"><use href="#i-audio-lines"/></svg></span></div></div></div>
-   <i class="hb"></i></div></div><p class="cap">Tira desplegada: la oficina en pequeño</p></div>
+   <div class="b2h"><svg class="i"><use href="#i-arrow-left"/></svg><span class="masc" data-c="mini" data-st="nod" style="width:30px;height:30px"></span><div><b>Ana</b><span>sala programación · 10.42.0.11</span></div><div class="dm w" data-dm="ring"></div></div>
+   <div class="b-scr"><span class="tag">pantalla en vivo · ascii</span><canvas data-scrn></canvas></div>
+   <div class="tty" id="tty"></div>
+   <div class="sl" id="sl"><div class="tk"></div><span class="lb">Desliza para aprobar</span><span class="th"><svg class="i"><use href="#i-arrow-right"/></svg></span></div>
+   <i class="hb"></i></div></div><p class="cap">Sala de Ana: su pantalla en ASCII, terminal y slider</p></div>
  </div>
 </section>
 
 <!-- C -->
 <section>
- <div class="hd"><b>C</b><h2>Mirilla</h2></div>
- <p class="why">La oficina en vivo arriba, siempre: ves a tu equipo trabajar. Abajo, una hoja con tres alturas: resumen, aprobaciones y chat completo. Para echar un vistazo desde el sofá.</p>
+ <div class="hd"><b>C</b><h2>Hilo tramado</h2></div>
+ <p class="why">La conversación con el jefe sobre la oficina en ASCII de poco contraste. Tiras hacia abajo y la oficina aparece entera, tramada. El jefe escribe con scramble, los empleados firman con su glifo y las entregas son tickets que se sellan.</p>
+ <p class="refs">608 ASCII de fondo · 364 cruces de registro · 625 sello · 648 dictado activo</p>
  <div class="row">
-  <div><div class="ph"><div class="sc"><i class="isl"></i>
+  <div><div class="ph"><div class="sc"><i class="isl"></i><canvas class="bg" data-ascii></canvas>
    <div class="sb">9:41<span><svg class="i s"><use href="#i-wifi"/></svg><svg class="i s"><use href="#i-battery-medium"/></svg></span></div>
-   <div class="floor"><div class="dm"></div>
-    <div class="tb2 fh"><span class="ib"><svg class="i"><use href="#i-panel-left"/></svg><em></em></span><span class="tt">tienda<svg class="i s"><use href="#i-chevron-down"/></svg><small>en vivo</small></span><span class="ib"><svg class="i"><use href="#i-pencil"/></svg></span></div>
-    <svg class="lnk" viewBox="0 0 322 420"><path d="M161 120 L80 240"/><path d="M161 120 L242 240"/><path d="M161 120 L161 330"/></svg>
-    <div class="sp jf" style="left:50%;top:120px"><span class="masc" data-c="opus" data-st="think"></span><i class="tb"></i><span class="lb"><i class="dot on"></i>Jefe</span></div>
-    <div class="sp" style="left:25%;top:240px"><span class="masc" data-c="mini" data-st="nod"></span><i class="tb"></i><span class="lb"><i class="dot w"></i>Ana</span><span class="sub2">espera tu visto bueno</span></div>
-    <div class="sp" style="left:75%;top:240px"><span class="masc" data-c="tensor" data-st="type"></span><i class="tb"></i><span class="lb"><i class="dot on"></i>Kai</span><span class="sub2">npm test pay</span></div>
-    <div class="ping" style="left:58%;top:178px"></div>
+   <div class="c-pull"><i></i>tira para ver la oficina</div>
+   <div class="c-h"><span data-logo></span><b>tienda</b><small>· 3 activos</small></div>
+   <div class="c-th">
+    <div class="c-me">¿Cómo va lo del pago?</div>
+    <p class="c-j" data-scr1="Ana lo ha terminado y Kai lo ha revisado. Solo falta tu sello:"></p>
+    <div class="tkt"><i class="reg r1"></i><i class="reg r2"></i><i class="reg r3"></i><i class="reg r4"></i>
+     <div class="hh"><span>TICKET 0042</span><span>ANA → MAIN</span></div><b class="t">Pago en un paso</b>
+     <div class="ld"><span>cambios</span><span>+42 −8</span></div><div class="ld"><span>pruebas</span><span>18 / 18</span></div><div class="ld"><span>revisión</span><span>Kai</span></div>
+     <div class="stamp">Sellar</div></div>
+    <div class="c-sig"><div class="dm" data-dm="wave" style="--z:12px;--g:1px"></div>KAI · 9:40</div>
+    <p class="c-j" style="color:var(--text-2)">Batería completa, 18 de 18.</p>
    </div>
-   <div class="sh p1"><div class="lv"><span class="on"></span><span></span><span></span></div>
-    <div class="sum"><div><b>3</b>trabajando</div><div><b>1</b>te espera</div><div><b>2,10 €</b>hoy</div></div>
-    <div class="rw"><span class="masc" data-c="mini" data-st="nod"></span><div><b>Pago en un paso</b><span>Ana · +42 −8 · 18/18</span></div><span class="btn sm solid">Aprobar</span></div>
-   </div>
-   <i class="hb"></i></div></div><p class="cap">Inicio: oficina arriba, hoja en el primer nivel</p></div>
+   <div class="dp rec"><span class="ph2">Escuchando…</span><span class="ci"><svg class="i s"><use href="#i-x"/></svg></span><span class="ci go"><svg class="i s"><use href="#i-check"/></svg></span><canvas data-band></canvas></div>
+   <i class="hb"></i></div></div><p class="cap">Inicio: hilo sobre ASCII, dictado activo abajo</p></div>
 
   <div><div class="ph"><div class="sc"><i class="isl"></i>
    <div class="sb">9:41<span><svg class="i s"><use href="#i-wifi"/></svg><svg class="i s"><use href="#i-battery-medium"/></svg></span></div>
-   <div class="floor"><div class="dm"></div>
-    <div class="tb2 fh"><span class="ib"><svg class="i"><use href="#i-panel-left"/></svg><em></em></span><span class="tt">tienda<svg class="i s"><use href="#i-chevron-down"/></svg><small>en vivo</small></span><span class="ib"><svg class="i"><use href="#i-pencil"/></svg></span></div>
-    <div class="sp jf" style="left:30%;top:90px"><span class="masc" data-c="opus" data-st="idle"></span><i class="tb"></i><span class="lb"><i class="dot on"></i>Jefe</span></div>
-    <div class="sp" style="left:72%;top:90px"><span class="masc" data-c="tensor" data-st="type"></span><i class="tb"></i><span class="lb"><i class="dot on"></i>Kai</span></div>
+   <div class="c-of"><canvas data-dith></canvas><div class="mt"><span>OFICINA · TIENDA</span><span data-clk>09:41:07</span></div>
+    <div class="sp" style="left:50%;top:92px"><span class="masc" data-c="opus" data-st="think"></span><span><div class="dm" data-dm="glyph" style="--z:10px;--g:1px"></div>Jefe</span></div>
+    <div class="sp" style="left:24%;top:210px"><span class="masc" data-c="mini" data-st="nod"></span><span><div class="dm w" data-dm="ring" style="--z:10px;--g:1px"></div>Ana</span></div>
+    <div class="sp" style="left:76%;top:210px"><span class="masc" data-c="tensor" data-st="type"></span><span><div class="dm" data-dm="wave" style="--z:10px;--g:1px"></div>Kai</span></div>
    </div>
-   <div class="sh p2"><div class="lv"><span class="on"></span><span class="on"></span><span class="on"></span></div>
-    <div class="th">
-     <div class="msg me"><div class="bub">¿Cómo va lo del pago?</div></div>
-     <div class="msg"><span class="masc" data-c="opus" data-st="idle"></span><div class="bub">Listo y revisado. ¿Lo apruebo y lo junto con la rama principal?</div></div>
-     <div class="rw" style="margin:0"><div><b>Pago en un paso</b><span>+42 −8 · 18/18</span></div><span class="btn sm solid">Aprobar</span></div>
-     <div class="msg wk"><span class="masc" data-c="opus" data-st="think"></span><div class="bub"><span class="typ"><i></i><i></i><i></i></span></div></div>
-    </div>
-    <div class="cmp"><div class="box"><span class="ph2">Habla con el jefe</span><div class="tools"><span class="ci"><svg class="i s"><use href="#i-plus"/></svg></span><span class="ci"><svg class="i s"><use href="#i-sliders-horizontal"/></svg></span><span class="gap"></span><span class="ci"><svg class="i s"><use href="#i-mic"/></svg></span><span class="ci go"><svg class="i s"><use href="#i-audio-lines"/></svg></span></div></div></div>
+   <div class="c-th" style="padding-top:14px">
+    <div class="tkt"><i class="reg r1"></i><i class="reg r2"></i><i class="reg r3"></i><i class="reg r4"></i>
+     <div class="hh"><span>TICKET 0042</span><span>9:42</span></div><b class="t">Pago en un paso</b>
+     <div class="ld"><span>fusionado</span><span>main · 5e2a8b1</span></div>
+     <div class="stamp done" id="stamp">SELLADO</div></div>
    </div>
-   <i class="hb"></i></div></div><p class="cap">Hoja arriba del todo: el chat, con la oficina asomando</p></div>
+   <div class="dp"><span class="ph2">Habla con el jefe</span><span class="ci"><svg class="i s"><use href="#i-mic"/></svg></span></div>
+   <i class="hb"></i></div></div><p class="cap">Oficina desplegada, tramada; el ticket ya sellado</p></div>
  </div>
 </section>
 
 <!-- comunes -->
 <section>
  <div class="hd"><b>·</b><h2>Común a las tres</h2></div>
- <p class="why">Emparejar es lo primero que ves: la cámara apuntando al QR que enseña el escritorio. Las notificaciones traen el botón de aprobar, sin abrir la app. El menú lateral sigue a la app de Claude: buscar, nueva conversación, proyectos y recientes.</p>
+ <p class="why">El logo se construye al abrir. Emparejar es el código de 6 dígitos del escritorio: las cajas se funden en una píldora. La notificación lleva el glifo del empleado.</p>
+ <p class="refs">62 logo construido · 625 código · 655 loader</p>
  <div class="row">
-  <div><div class="ph"><div class="sc" style="background:oklch(.12 .005 250)"><i class="isl"></i>
+  <div><div class="ph"><div class="sc"><i class="isl"></i><canvas class="bg" data-field></canvas>
+   <div class="sb">&nbsp;<span></span></div>
+   <div class="spl"><div class="in"><span data-logo="big"></span><b data-scr="Singular|Conectando con tu escritorio|Singular"></b><div class="dm" data-dm="glyph" style="--z:28px;--g:2px"></div><small>v0.8 · red local</small></div></div>
+   <i class="hb"></i></div></div><p class="cap">Arranque: logo construido sobre campo tramado</p></div>
+
+  <div><div class="ph"><div class="sc"><i class="isl"></i>
    <div class="sb">9:41<span><svg class="i s"><use href="#i-wifi"/></svg><svg class="i s"><use href="#i-battery-medium"/></svg></span></div>
-   <div class="cam"><div class="scr"><div class="qr" id="qr"></div></div>
-    <div class="fr"><i></i><i></i><i></i><i></i><div class="scan"></div></div>
-    <div class="camt"><b>Empareja con tu escritorio</b><span>En Singular, abre Ajustes › Móvil y apunta aquí al código.</span><small>misma red wifi · cifrado de extremo a extremo</small></div>
-   </div>
-   <i class="hb"></i></div></div><p class="cap">Primer arranque: emparejar por QR</p></div>
+   <div class="pr"><b>Empareja con tu escritorio</b><p>Escribe el código que enseña Singular en Ajustes › Móvil.</p>
+    <div class="otp" id="otp"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div>
+    <small>misma red · cifrado de extremo a extremo</small>
+    <div class="dsk"><svg class="i"><use href="#i-monitor"/></svg><div>Escritorio de casa<small>visto en la red · 192.168.1.20</small></div></div></div>
+   <i class="hb"></i></div></div><p class="cap">Emparejar: el código se funde en «VÁLIDO»</p></div>
 
   <div><div class="ph"><div class="sc"><i class="isl"></i>
    <div class="sb">&nbsp;<span><svg class="i s"><use href="#i-wifi"/></svg><svg class="i s"><use href="#i-battery-medium"/></svg></span></div>
    <div class="lock"><p class="d">jueves, 17 de diciembre</p><p class="h">9:41</p>
-    <div class="nt"><div class="nh"><span class="lg">S</span>SINGULAR · tienda<time>ahora</time></div>
-     <b>Ana terminó «Pago en un paso»</b><p>18 de 18 pruebas en verde. Kai lo ha revisado.</p>
-     <div class="na"><span>Ver cambios</span><span>Aprobar</span></div></div>
-    <div class="nt2"><span class="lg">S</span>Kai va al 92 % de su límite de hoy</div>
+    <div class="nt"><div class="nh"><span class="ic"><span data-logo></span></span>SINGULAR · tienda<time>ahora</time></div>
+     <div class="bd"><div><b>Ana espera tu visto bueno</b><p>Pago en un paso · 18/18 pruebas</p></div><div class="dm w" data-dm="ring" style="--z:30px;--g:2px"></div></div>
+     <div class="na"><span>Ver</span><span>Aprobar</span></div></div>
    </div>
-   <i class="hb"></i></div></div><p class="cap">Pantalla de bloqueo: aprobar desde la notificación</p></div>
-  <div><div class="ph"><div class="sc"><i class="isl"></i>
-   <div class="sb">9:41<span><svg class="i s"><use href="#i-wifi"/></svg><svg class="i s"><use href="#i-battery-medium"/></svg></span></div>
-   <div class="tb2"><span class="ib"><svg class="i"><use href="#i-panel-left"/></svg></span><span class="tt">tienda<svg class="i s"><use href="#i-chevron-down"/></svg></span><span class="ib"><svg class="i"><use href="#i-pencil"/></svg></span></div>
-   <div class="th" style="justify-content:flex-start"><div class="msg"><div class="bub">Ana lo ha terminado y Kai lo ha revisado.</div></div></div>
-   <i class="dim"></i>
-   <div class="drw">
-    <div class="dsr"><svg class="i s"><use href="#i-search"/></svg>Buscar</div>
-    <div class="di"><svg class="i s"><use href="#i-pencil"/></svg>Nueva conversación</div>
-    <div class="di on"><svg class="i s"><use href="#i-list-checks"/></svg>Pendiente<em>3</em></div>
-    <div class="di"><svg class="i s"><use href="#i-message-square"/></svg>Chat con el jefe</div>
-    <div class="di"><svg class="i s"><use href="#i-users"/></svg>Oficina<em>3 activos</em></div>
-    <div class="di"><svg class="i s"><use href="#i-monitor"/></svg>Salas<em>4</em></div>
-    <p class="ey">Proyectos</p>
-    <div class="di sm"><i class="dot on"></i>tienda<em>2,10 €</em></div>
-    <div class="di sm"><i class="dot"></i>blog</div>
-    <p class="ey">Recientes</p>
-    <div class="di sm">Pago en un paso</div>
-    <div class="di sm">Cupones de Navidad</div>
-    <div class="di sm">Ficha de producto</div>
-    <div class="acc"><span class="av"><svg class="i s"><use href="#i-monitor"/></svg></span><div>Tu escritorio<small>conectado · red local</small></div></div>
-   </div>
-   <i class="hb"></i></div></div><p class="cap">Menú lateral: proyectos, salas y recientes</p></div>
+   <i class="hb"></i></div></div><p class="cap">Bloqueo: la notificación lleva el glifo del estado</p></div>
  </div>
 </section>
 
 <script>
-// iconos
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 fetch('vendor/lucide-sprite.svg').then(r=>r.text()).then(t=>document.body.insertAdjacentHTML('afterbegin','<div style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">'+t+'</div>'));
-// tonos
-const tg=document.getElementById('tone');tg.onclick=()=>{const on=document.body.classList.toggle('tone');tg.setAttribute('aria-pressed',on)};
-// QR falso, determinista
-(()=>{let s=7,h='';const f=(x,y)=>{const c=(a,b)=>x>=a&&x<a+7&&y>=b&&y<b+7;for(const[a,b]of[[0,0],[14,0],[0,14]])if(c(a,b)){const u=x-a,v=y-b;return u==0||v==0||u==6||v==6||(u>1&&u<5&&v>1&&v<5)}
- if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))return false;s=(s*1103515245+12345)&0x7fffffff;return s%100<48};
- for(let y=0;y<21;y++)for(let x=0;x<21;x++)h+=f(x,y)?'<i></i>':'<i class="o"></i>';document.getElementById('qr').innerHTML=h})();
-// barras de actividad
-document.querySelectorAll('[data-bars]').forEach(b=>b.innerHTML='<i></i>'.repeat(6));
-setInterval(()=>document.querySelectorAll('[data-bars] i').forEach(i=>{const v=20+Math.random()*80;i.style.height=v+'%';i.classList.toggle('p',v>55)}),500);
-// mascotas animadas
-const ANIM=new WeakMap(),M=[...document.querySelectorAll('.masc')];
+const tg=$('#tone');tg.onclick=()=>tg.setAttribute('aria-pressed',document.body.classList.toggle('tone'));
+const COL=()=>getComputedStyle(document.body).color;
+
+/* logo «S con punto» */
+const LOGO=c=>`<svg class="logo ${c}" viewBox="0 0 116.48 116.48" fill="currentColor"><rect x="34.93" y="6.24" width="46.63" height="16" rx="4"/><rect x="18.93" y="22.24" width="16" height="24" rx="4"/><rect x="46.24" y="46.24" width="24" height="24" rx="4"/><rect x="81.56" y="70.24" width="16" height="24" rx="4"/><rect x="34.93" y="94.24" width="46.63" height="16" rx="4"/></svg>`;
+$$('[data-logo]').forEach(e=>e.innerHTML=LOGO('build'));
+setInterval(()=>$$('[data-logo=big]').forEach(e=>e.innerHTML=LOGO('build')),4200);
+
+/* matrices 7×7 */
+const GL=['0001000001110001111100011100001000000000000000','0111110100000110000011000001100000110000010111110','1000001010001000101000001000001010001000101000001','0011100010001010000010100000101000100011100000000','1111111100000110000011000001100000110000011111111','0001000000100000010001111111000100000010000001000'];
+const PAUSE='0000000011011001101100110110011011001101100000000';
+const DMS=$$('[data-dm]').map(el=>{el.innerHTML='<i></i>'.repeat(49);return{el,m:el.dataset.dm,c:[...el.children]}});
+function dmTick(t){t/=1000;DMS.forEach(({m,c})=>c.forEach((e,i)=>{const r=i/7|0,k=i%7,d=Math.hypot(r-3,k-3);let o;
+ if(m=='wave')o=Math.pow(Math.max(0,Math.cos(d*1.3-t*4)),2);
+ else if(m=='ring'){const R=(t*2.2)%4.6;o=Math.exp(-Math.pow(d-R,2)*2.2)}
+ else if(m=='scan'){const p=(t*7)%16-2;o=Math.exp(-Math.pow(r+k-p,2)*.6)}
+ else if(m=='pause')o=PAUSE[i]=='1'?.9:0;
+ else o=GL[Math.floor(t*2.6)%GL.length].padEnd(49,'0')[i]=='1'?1:0;
+ e.style.opacity=(.1+o*.9).toFixed(2)}));requestAnimationFrame(dmTick)}
+requestAnimationFrame(dmTick);
+
+/* scramble */
+function scr(el,to){const CH='abcdefghijklmnopqrstuvwxyz0123456789';let f=0,N=20;(function fr(){el.textContent=to.split('').map((ch,i)=>/[\s·,.:]/.test(ch)?ch:(i<f/N*to.length?ch:CH[Math.random()*36|0])).join('');if(++f<=N)setTimeout(fr,32);else el.textContent=to})()}
+$$('[data-scr]').forEach(el=>{const L=el.dataset.scr.split('|');let k=0;const go=()=>{scr(el,L[k++%L.length])};go();setInterval(go,3400)});
+$$('[data-scr1]').forEach(el=>{const go=()=>scr(el,el.dataset.scr1);go();setInterval(go,7000)});
+setInterval(()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');$$('[data-clk]').forEach(e=>e.textContent=`09:41:${p(d.getSeconds())}`)},1000);
+
+/* A: pruebas y fusión */
+function tests(){const T=$('#tests');T.innerHTML=Array.from({length:18},(_,i)=>`<i style="animation-delay:${i*70}ms"></i>`).join('')}
+function fuse(){const F=$('#fuse'),y=F.querySelector('.yes');F.classList.remove('done');y.textContent='Aprobar';tests();
+ setTimeout(()=>{F.classList.add('done');scr(y,'APROBADO')},2600)}
+fuse();setInterval(fuse,6000);
+
+/* B: terminal y slider */
+const TL=['# Ana espera tu visto bueno','git diff --stat','  checkout/pay.ts   | 37 +++++--','  checkout/coupon.ts | 11 ++-','npm test pay','  ✓ 18 pruebas (1,9 s)','git push origin pago-un-paso'];let tk=0;
+setInterval(()=>{const T=$('#tty'),l=TL[tk++%TL.length];T.insertAdjacentHTML('beforeend',`<div class="${l.startsWith('#')?'n':l.startsWith(' ')?'':'c'}">${l}</div>`);while(T.children.length>5)T.firstChild.remove()},900);
+const SK=$('#sl .tk');SK.innerHTML='<i></i>'.repeat(34);
+(function sl(t){const p=Math.min(1,Math.max(0,((t/1000)%4.2-.6)/2.2)),th=$('#sl .th'),w=$('#sl').clientWidth-62;th.style.transform=`translateX(${p*w}px)`;
+ [...SK.children].forEach((e,i)=>e.classList.toggle('on',i/34<p));$('#sl .lb').style.opacity=1-p*1.6;requestAnimationFrame(sl)})(0);
+
+/* ASCII de fondo (608) */
+function ascii(cv,src){const x=cv.getContext('2d'),G=' .:-=+*#%@';
+ (function fr(t){const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+  x.font='300 9px "Martian Mono",monospace';x.fillStyle=COL();const S=10,tt=t/1000;
+  for(let yy=9;yy<h;yy+=S)for(let xx=3;xx<w;xx+=S*.8){const v=src(xx/w,yy/h,tt);const k=Math.max(0,Math.min(9,Math.floor(v*10)));if(k){x.globalAlpha=src.a(k);x.fillText(G[k],xx,yy)}}
+  x.globalAlpha=1;setTimeout(()=>requestAnimationFrame(fr),70)})(0)}
+const amb=(u,v,t)=>((Math.sin(u*9+t*.6)+Math.sin(v*14-t*.4)+Math.sin((u-v)*6+t*.3))/3+.35)*.7;amb.a=k=>.05+k*.018;
+$$('[data-ascii]').forEach(c=>ascii(c,amb));
+/* pantalla del IDE de Ana resuelta en ASCII */
+const scrn=(u,v,t)=>{let L=.04;
+ if(v<.09)L=.35;
+ else if(u<.2)L=(v*20|0)%3==0&&u>.03&&u<.16?.45:.12;
+ else{const row=(v-.09)*34|0,len=.35+.5*Math.abs(Math.sin(row*1.7)),ind=(row%4)*.03;if(u>.24+ind&&u<.24+ind+len*.7&&(v*34%1)>.3)L=row==11?.95:.5;
+  if(row==11&&u>.22)L=Math.max(L,.3);}
+ const cx=.32+((t*.6)%.5),cy=.09+11.5/34;if(Math.abs(u-cx)<.008&&Math.abs(v-cy)<.02)L=1;return L};scrn.a=k=>.12+k*.085;
+$$('[data-scrn]').forEach(c=>ascii(c,scrn));
+
+/* campo de puntos tramado (dither) */
+function field(cv,dens){const x=cv.getContext('2d');(function fr(t){const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.fillStyle=COL();const S=dens||12;
+ for(let yy=S/2;yy<h;yy+=S)for(let xx=S/2;xx<w;xx+=S){const n=(Math.sin(xx*.02+t*.0005)+Math.sin(yy*.025-t*.0004)+Math.sin((xx+yy)*.01+t*.0003))/3;if(n>.05){x.globalAlpha=Math.min(.55,.06+n*.3);const z=n*1.6;x.fillRect(xx-z,yy-z,z*2,z*2)}}
+ x.globalAlpha=1;setTimeout(()=>requestAnimationFrame(fr),40)})(0)}
+$$('[data-field]').forEach(c=>field(c,16));$$('[data-dith]').forEach(c=>field(c,9));
+
+/* banda de dictado (648) */
+function band(cv){const x=cv.getContext('2d');(function fr(t){const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);const tt=t/1000,S=4,tone=document.body.classList.contains('tone');
+ for(let xx=S/2;xx<w;xx+=S){const u=xx/w,a=.55+.45*Math.abs(Math.sin(tt*2.3)*Math.sin(tt*5.1+u*3)),bump=Math.exp(-Math.pow((u-.5-.2*Math.sin(tt*.9))/.2,2)),rip=(Math.sin(u*26-tt*7)*.5+.5),hh=3+a*(bump*16+rip*5);
+  x.fillStyle=tone?`oklch(.8 .15 ${(190+u*260+tt*30)%360})`:COL();
+  for(let yy=h-2;yy>h-hh&&yy>0;yy-=S){const k=(h-yy)/hh;x.globalAlpha=(1-k)*.9;x.beginPath();x.arc(xx,yy,Math.max(.5,1.5*(1-k*.7)),0,6.283);x.fill()}}
+ x.globalAlpha=1;requestAnimationFrame(fr)})(0)}
+$$('[data-band]').forEach(band);
+
+/* código de emparejado (625) */
+function otp(){const O=$('#otp'),B=[...O.children],code='482916';O.classList.remove('m');B.forEach(b=>{b.textContent='';b.classList.remove('cur')});let i=0;
+ const st=()=>{B.forEach((b,j)=>b.classList.toggle('cur',j==i))};st();
+ const iv=setInterval(()=>{if(i<6){B[i].textContent=code[i];i++;st()}else{clearInterval(iv);B.forEach(b=>b.classList.remove('cur'));O.classList.add('m');let f=0;const sc=setInterval(()=>{B.forEach((b,j)=>b.textContent=f>8+j*2?'VÁLIDO'[j]:'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789'[Math.random()*34|0]);if(++f>22)clearInterval(sc)},45)}},380)}
+otp();setInterval(otp,6500);
+
+/* mascotas */
+const ANIM=new WeakMap(),M=$$('.masc');
 function tick(t){M.forEach(el=>{const ch=Crew.chars[el.dataset.c];if(!ch)return;let A=ANIM.get(el);
  if(!A){A=Crew.animator(ch,{id:ch.id+Math.random()});A.set(el.dataset.st||'idle',t,0);ANIM.set(el,A)}
  el.innerHTML='<svg viewBox="0 -3 12 14">'+Crew.renderers.pixel(ch,A.pose(t))+'</svg>'});requestAnimationFrame(tick)}
