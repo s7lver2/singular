@@ -493,7 +493,7 @@ body.tone{--ok:oklch(.8 .14 155);--err:oklch(.72 .17 25);--warn:oklch(.84 .14 80
 .ptl .masc{width:22px;height:22px;flex:none}
 .ptl b{font-weight:400;color:var(--text-2);transition:color .4s}.pane.act .ptl b{color:var(--ag,var(--text))}
 .ptl em{margin-left:auto;font-style:normal;overflow:hidden;text-overflow:ellipsis}
-.pbuf{flex:1;min-height:0;overflow:auto;padding:10px 14px 12px;font:12px/1.65 var(--mono);color:var(--text-2);display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.pbuf{flex:1;min-height:0;overflow:auto;padding:10px 14px 12px;font:12px/1.65 var(--mono);color:var(--text-2);display:flex;flex-direction:column}
 .pq{margin-top:auto}
 .ln{white-space:pre-wrap;word-break:break-word}
 .ln.c{color:var(--text);margin-top:9px}.pin{display:flex;gap:7px;align-items:baseline;color:var(--text);margin-top:9px}
@@ -643,6 +643,15 @@ body.tone .ts0{background:var(--ok);color:oklch(.22 .05 150)}
 .embed .notes{display:none}.embed .crumb{display:none}
 .ach .ic{transform:rotate(180deg)}.acc.shut .ach .ic{transform:rotate(90deg)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* barra de scroll: fina, discreta y se aviva al pasar */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:oklch(1 0 0/.08);border-radius:8px;border:3px solid transparent;background-clip:padding-box;min-height:36px}
+:hover::-webkit-scrollbar-thumb{background-color:oklch(1 0 0/.16)}
+::-webkit-scrollbar-thumb:hover{background-color:oklch(1 0 0/.3);border-width:2px}
+::-webkit-scrollbar-thumb:active{background-color:oklch(1 0 0/.45)}
+::-webkit-scrollbar-button{display:none}
 </style></head><body>
 <div class="app">
  <header class="hdr"><div class="crumb"><span>tienda-web</span><span>/</span><b>Salas</b></div><span class="hsum" id="hsum"></span><span class="sp"></span><button class="btn sm" id="toneb" aria-pressed="false" title="Monocromo o con tonos"></button><button class="btn line sm" id="newb">Nueva sala</button></header>
