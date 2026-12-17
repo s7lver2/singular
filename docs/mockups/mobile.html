@@ -33,7 +33,7 @@ svg.i.s{width:13px;height:13px}svg.i.l{width:20px;height:20px}
 /* teléfono */
 .ph{width:375px;height:812px;border-radius:52px;border:1px solid var(--line-2);background:oklch(.12 .003 260);padding:10px;flex:none}
 .sc{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--base);isolation:isolate}
-.emb .cardx,.emb .tk,.emb .msg,.emb .me,.emb .tool,.emb .art,.emb .fchip,.emb .code span,.emb .qrc i{animation:none!important;opacity:1}
+.emb .oft,.emb .cvs,.emb .cardx,.emb .tk,.emb .msg,.emb .me,.emb .tool,.emb .art,.emb .fchip,.emb .code span,.emb .qrc i{animation:none!important;opacity:1}
 .emb .qrc i{opacity:.9}
 .sheet{z-index:32!important}.dim{z-index:31!important}.drw{z-index:33!important}
 .emb .call,.emb .scr,.emb .full,.emb .sheet,.emb .drw,.emb .dim,.emb .ban,.emb .la,.emb .nt,.emb .home,.emb .th{transition:none!important}
@@ -275,7 +275,7 @@ canvas.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 .cmp{padding:0 12px 26px;flex:none;position:relative;z-index:4}
 .box{position:relative;background:var(--raised);border-radius:22px;padding:12px 8px 8px 14px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .25s}
 .box:focus-within{box-shadow:0 0 0 1px var(--line-2),0 8px 30px oklch(0 0 0/.25)}
-.box textarea{width:100%;resize:none;background:none;border:0;outline:0;color:var(--text);font:15px/1.5 var(--sans);min-height:46px;max-height:110px;display:block;position:relative;z-index:1;padding-right:6px}
+.box textarea{width:100%;resize:none;background:none;border:0;outline:0;color:var(--text);font:15px/1.5 var(--sans);min-height:24px;max-height:110px;display:block;position:relative;z-index:1;padding-right:6px}
 .box .phd{position:absolute;left:14px;top:12px;right:14px;color:var(--text-3);font-size:15px;line-height:1.5;pointer-events:none;white-space:nowrap;overflow:hidden}
 .box .phd .car{height:16px;margin-left:1px}
 .box.has .phd,.box.rec .phd{opacity:0}
@@ -535,6 +535,106 @@ pre.src{font:11px/1.7 var(--mono);color:var(--text-2);white-space:pre-wrap}
 .ok2{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text-2)}
 .more{font:500 12px var(--sans);color:var(--text-3);margin-top:2px}
 .unl{margin-top:auto;margin-bottom:44px;font:500 13px var(--sans);color:var(--text-2);display:flex;flex-direction:column;align-items:center;gap:8px}
+
+/* lateral: proyectos en lista */
+.dsec{display:flex;justify-content:space-between;font:10px var(--mono);color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;padding:18px 10px 6px;flex:none}
+.pjr{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 10px;border-radius:12px;width:100%;font-size:15px;color:var(--text-2)}
+.pjr.on{color:var(--text);font-weight:500}
+.pjr em{margin-left:auto;font:10px var(--mono);font-style:normal;color:var(--text-4);font-weight:400}
+.cvs{display:grid;gap:1px;padding:0 0 8px 38px;position:relative;animation:in .35s var(--eo) both}
+.cvs::before{content:"";position:absolute;left:18px;top:0;bottom:12px;width:1px;background:var(--line-2)}
+.cvr{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border-radius:10px;font-size:13.5px;color:var(--text-3);width:100%}
+.cvr.on{background:var(--raised);color:var(--text)}
+.cvr span{margin-left:auto;font:10px var(--mono);color:var(--text-4)}
+.chip.boss{gap:6px;padding:0 8px 0 4px}
+/* oficina */
+.ofsum{font:10.5px/1.7 var(--mono);color:var(--text-3);margin:2px 0 0}
+.ofsum b{color:var(--text);font-weight:400}
+.seg .recd{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--text);margin-right:7px;vertical-align:1px;animation:bl 1.2s steps(2) infinite}
+.tone .seg .recd{background:oklch(.68 .2 25)}
+.ofg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.oft{border-radius:16px;background:var(--surface);overflow:hidden;width:100%;animation:in .4s var(--eo) both}
+.oft .ofs{position:relative;height:118px;background:oklch(.12 .003 260)}
+.oft canvas{position:absolute;inset:0;width:100%;height:100%}
+.ofz,.ofw{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:7px;font:9.5px var(--mono);color:var(--text-3)}
+.ofw{background:oklch(.12 .003 260/.65);color:var(--text-2)}
+.tag2{position:absolute;left:7px;top:7px;font:9px var(--mono);color:var(--text-3);background:var(--base);padding:1px 6px;border-radius:5px}
+.oft .ofb{display:flex;align-items:center;gap:8px;padding:8px 10px 10px}
+.oft .ofb .masc{width:26px;height:26px}
+.oft b{display:block;font-weight:500;font-size:13.5px}
+.oft small{display:block;font:9.5px var(--mono);color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* equipos */
+.eqc{display:grid;gap:14px;width:100%;padding:14px;border-radius:18px;background:var(--surface);margin-top:10px;transition:box-shadow .3s}
+.eqc.on{box-shadow:inset 0 0 0 1.5px var(--text)}
+.eqc.off{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.eqc .h{display:flex;align-items:center;gap:12px}
+.eqc .ico{width:40px;height:40px;border-radius:12px;background:var(--base);display:grid;place-items:center;position:relative;flex:none;color:var(--text-2)}
+.eqc .ico i{position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;background:var(--text-4);box-shadow:0 0 0 2px var(--surface)}
+.eqc .ico i.on{background:var(--ok)}
+.eqc .h>div{flex:1;min-width:0}
+.eqc .h b{font:500 13.5px var(--mono);display:block}
+.eqc .h small{font:10px var(--mono);color:var(--text-3)}
+.eqc em{font:9.5px var(--mono);font-style:normal;padding:2px 7px;border-radius:6px;background:var(--text);color:var(--inv)}
+.eqm{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;font:9.5px var(--mono);color:var(--text-3);letter-spacing:.04em}
+.eqm div{display:grid;gap:6px}
+.eqm b{font:400 13px var(--mono);color:var(--text);letter-spacing:0}
+.sl2{display:flex;gap:6px;align-items:center}
+.sl2 .masc{width:24px;height:24px}
+/* ajustes */
+.shd2{font-weight:500;font-size:30px;letter-spacing:-.02em;line-height:1.05;margin:8px 0 2px}
+.say{display:flex;gap:10px;align-items:flex-start;margin:12px 0 10px}
+.say .masc{width:30px;height:30px}
+.say p{flex:1;background:var(--raised);border-radius:4px 14px 14px 14px;padding:9px 13px;color:var(--text-2);font-size:13.5px;min-height:40px}
+.srow{display:flex;align-items:center;gap:13px;min-height:58px;padding:0 4px;width:100%;border-top:1px solid var(--line)}
+.srow:first-child{border-top:0}
+.srow .si{width:34px;height:34px;border-radius:10px;background:var(--surface);display:grid;place-items:center;color:var(--text-2)}
+.srow div{flex:1}.srow b{font-weight:500;font-size:15px}
+.srow em{font:10.5px var(--mono);font-style:normal;color:var(--text-3)}
+.srow>svg:last-child{color:var(--text-4)}
+.ver2{font:10px var(--mono);color:var(--text-4);text-align:center;margin-top:28px}
+.sg{padding:18px 0 4px;box-shadow:inset 0 1px 0 var(--line);margin-top:18px}
+.sg .lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.sg .lab b{font-weight:500;font-size:15px}.sg .lab span{font:10px var(--mono);color:var(--text-3)}
+.swr{display:flex;align-items:center;gap:14px;padding:12px 0;width:100%}
+.swr+.swr{border-top:1px solid var(--line)}
+.swr div{flex:1}.swr b{font-weight:500;display:block;font-size:14.5px}.swr small{font-size:12px;color:var(--text-3)}
+.npv{margin-top:6px}
+.npv .nt{margin:0}
+.who5{font:10px var(--mono);color:var(--text-3);margin-top:8px;text-align:center}
+.tyr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:11px 0;border-top:1px solid var(--line);width:100%}
+.lab+.tyr{border-top:0}
+.tyr b{font-weight:500;font-size:14.5px}.tyr small{grid-column:1;font-size:12px;color:var(--text-3)}
+.tyr.sel b{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--text-4)}
+.chn{grid-row:span 2;grid-column:2;display:flex;gap:4px}
+.chn i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--text-4);transition:background .2s,color .2s}
+.chn i.on{background:var(--text);color:var(--inv);box-shadow:none}
+.tone .chn i.on{background:var(--ok)}
+.dnd{position:relative;height:30px;border-radius:9px;background:var(--surface);margin:14px 0 5px;overflow:hidden}
+.dnd i{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--hover) 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 1px var(--line-2);transition:left .5s var(--eo),width .5s var(--eo)}
+.dnd .now{position:absolute;top:0;bottom:0;width:2px;background:var(--text);left:40.4%}
+.dndl{display:flex;justify-content:space-between;font:9px var(--mono);color:var(--text-4);margin-bottom:8px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{border-radius:16px;padding:8px;box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:8px;transition:box-shadow .25s}
+.pick.on{box-shadow:inset 0 0 0 1.5px var(--text)}
+.pick .cl{height:80px;border-radius:10px;background:var(--base);display:flex;justify-content:center;align-items:flex-end;padding-bottom:10px}
+.pick .cl .masc{width:32px;height:32px}
+.pick .cl.col .masc svg{filter:none!important}
+.pick .cl:not(.col) .masc svg{filter:grayscale(1)!important}
+.pick .pc{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:0 4px 2px}
+.pick .pc svg{opacity:0}.pick.on .pc svg{opacity:1}
+.vo{display:grid;grid-template-columns:34px 1fr 16px;gap:12px;align-items:center;padding:9px 6px;border-radius:12px;width:100%}
+.vo.on{background:var(--raised)}
+.vo .av3{width:34px;height:34px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font:500 13px var(--sans)}
+.vo.on .av3{background:var(--text);color:var(--inv)}
+.vo b{font-weight:500;display:block;font-size:14.5px}.vo small{font-size:12px;color:var(--text-3)}
+.vo>svg{opacity:0}.vo.on>svg{opacity:1}
+.vtest{display:flex;align-items:center;gap:10px;margin-top:12px;padding:6px 12px 6px 6px;border-radius:14px;background:var(--surface)}
+.vtest .vb{flex:1;display:flex;align-items:center;gap:2px;height:30px}
+.vtest .vb i{flex:1;height:3px;border-radius:1px;background:var(--text-2);transition:height .08s}
+.vtest small{font:10px var(--mono);color:var(--text-3)}
+.kv2 div{display:flex;justify-content:space-between;gap:12px;padding:13px 2px;border-top:1px solid var(--line);font-size:14px}
+.kv2 div:first-child{border-top:0}
+.kv2 span{color:var(--text-3)}.kv2 b{font:400 12px var(--mono);text-align:right}
 </style></head>
 <body>
 <div class="stage">
@@ -574,26 +674,21 @@ pre.src{font:11px/1.7 var(--mono);color:var(--text-2);white-space:pre-wrap}
 
   <section class="scr off" id="app">
    <div class="tb"><button class="ib" data-menu aria-label="Menú"><svg class="i l"><use href="#i-panel-left"/></svg></button>
-    <button class="ttl" data-proj><small id="tProj">tienda-web</small><b id="tTit">Nueva conversación<svg class="i s"><use href="#i-chevron-down"/></svg></b></button>
+    <button class="ttl" data-convs><small id="tProj">tienda-web</small><b id="tTit">Rediseño del checkout<svg class="i s"><use href="#i-chevron-down"/></svg></b></button>
+    <button class="ib" data-call aria-label="Llamar al jefe"><svg class="i l"><use href="#i-audio-lines"/></svg></button>
     <button class="wait" data-wait aria-label="Te esperan"><svg class="i"><use href="#i-hand"/></svg><em id="wN">3</em></button></div>
-   <div class="main" id="main">
-    <div class="home" id="home"></div>
+   <div class="main chat" id="main">
     <div class="th" id="th"></div>
    </div>
-   <button class="live" data-office id="live"></button>
-   <form class="cmp" id="cmp"><div class="box" id="box"><svg class="ultb"><rect x=".5" y=".5" rx="22" ry="22" style="width:calc(100% - 1px);height:calc(100% - 1px)"/></svg>
+      <form class="cmp" id="cmp"><div class="box" id="box"><svg class="ultb"><rect x=".5" y=".5" rx="22" ry="22" style="width:calc(100% - 1px);height:calc(100% - 1px)"/></svg>
     <div class="files" id="files"></div>
-    <textarea id="in" rows="2" aria-label="Mensaje para el jefe"></textarea><span class="phd" id="ph"></span><div class="vst"><div class="dm" data-dm="wave" style="--z:14px"></div><span id="vlab">Escuchando…</span></div>
+    <textarea id="in" rows="1" aria-label="Mensaje para el jefe"></textarea><span class="phd" id="ph">Escribe al jefe · @ para un empleado</span><div class="vst"><div class="dm" data-dm="wave" style="--z:14px"></div><span id="vlab">Escuchando…</span></div>
     <div class="cbar">
-     <button type="button" class="chip" data-att aria-label="Adjuntar"><svg class="i"><use href="#i-paperclip"/></svg></button>
-     <button type="button" class="chip" data-prjc aria-label="Proyecto"><svg class="i"><use href="#i-folder"/></svg></button>
-     <button type="button" class="chip mdc" data-mode aria-label="Modo" id="mdc"><svg class="i"><use href="#i-wand-sparkles"/></svg></button>
+     <button type="button" class="chip" data-att aria-label="Adjuntar"><svg class="i"><use href="#i-plus"/></svg></button>
+     <button type="button" class="chip boss" data-eff id="efc" aria-label="Jefe y esfuerzo"></button>
      <span class="sp"></span>
-     <button type="button" class="chip" data-model aria-label="Modelo del jefe"><span class="masc" data-c="opus" data-st="idle"></span><svg class="i s"><use href="#i-chevron-down"/></svg></button>
-     <button type="button" class="chip efc" data-eff id="efc" aria-label="Esfuerzo"></button>
      <button type="button" class="chip vx" data-vx aria-label="Cancelar dictado"><svg class="i"><use href="#i-x"/></svg></button>
      <button type="button" class="chip vmic" data-dict aria-label="Dictar"><svg class="i"><use href="#i-mic"/></svg></button>
-     <button type="button" class="chip vcall" data-call aria-label="Llamar al jefe"><svg class="i"><use href="#i-audio-lines"/></svg></button>
      <button class="send" id="send" disabled aria-label="Enviar"><svg class="i"><use href="#i-arrow-up"/></svg></button></div>
     <canvas class="vband" id="band"></canvas></div></form>
   </section>
@@ -647,9 +742,9 @@ const W={Jefe:{c:'opus',st:'think',s:'repartiendo el plan',i:'spin',m:'Kimi K3.1
  Kai:{c:'tensor',st:'nod',s:'espera tu respuesta',i:'wt',w:1,m:'Nemotron 3.5',room:'navegador'},
  Leo:{c:'qwen',st:'idle',s:'libre',i:'td',m:'Qwen 4',room:'biblioteca'}};
 const PROJ=[['tienda-web','wave','4 empleados · 12 chats','2,10 €'],['blog','pause','2 empleados · en pausa','0,30 €'],['investigación-llm','scan','1 empleado · leyendo papers','0,80 €']];
-const EQS=[['ESCRITORIO-PC','monitor','Windows 11 · 12 ms · 3 salas',1],['PORTÁTIL','monitor','macOS · dormido · hace 2 h',0],['SERVIDOR-CASA','server','Debian · por WireGuard · 2 salas',1]];
-const CONV=[['Rediseño del checkout','hoy'],['Cupones de Navidad','ayer'],['Ficha de producto','lun'],['Arreglo del login','12 dic']];
-let curProj='tienda-web',curEq='ESCRITORIO-PC';
+const EQS=[['ESCRITORIO-PC','monitor','Windows 11','conectado · 12 ms',46,62,['Ana','Kai','Leo'],1],['SERVIDOR-CASA','server','Debian 13','por WireGuard · 38 ms',12,30,['laboratorio','android'],1],['PORTÁTIL','monitor','macOS 26','dormido · hace 2 h',0,0,[],0]];
+const CONVS={'tienda-web':[['Rediseño del checkout','hoy'],['Cupones de Navidad','ayer'],['Ficha de producto','lun'],['Arreglo del login','12 dic']],'blog':[['Post de lanzamiento','ayer'],['SEO de la portada','10 dic']],'investigación-llm':[['Resumen de papers','hoy'],['Comparativa de modelos','3 dic']]},CV=()=>CONVS[curProj];
+let curProj='tienda-web',curEq='ESCRITORIO-PC',curConv='Rediseño del checkout';
 
 /* ---------- arranque (copia del escritorio) ---------- */
 let BG=0;
@@ -674,22 +769,8 @@ const QRM=(()=>{let s=11,o=[];for(let y=0;y<15;y++)for(let x=0;x<15;x++){const f
 async function pairScan(g){g=g??++BG;show('scan');$('#qrc').innerHTML=QRM.map((v,k)=>`<i class="${v?'':'o'}" style="--k:${k}"></i>`).join('');if(Q)return;await wait(2800);if(g!==BG)return;pairVerify(g)}
 async function pairVerify(g){g=g??++BG;show('verify');$('#code').innerHTML='<span>482</span><span style="animation-delay:.12s">913</span>';const r=$('.fgc');r.style.animation='none';void r.offsetWidth;r.style.animation='';if(Q)return;await wait(3000);if(g!==BG)return;show('ready')}
 
-/* ---------- inicio (copia del escritorio) ---------- */
-function home(){const h=new Date().getHours();$('#home').innerHTML=`<canvas class="bg" id="hf"></canvas><p class="hi">${h<14?'Buenos días':h<21?'Buenas tardes':'Buenas noches'}</p><h2 id="hq"></h2>
- <div class="qk"><button data-say="Revisa el último commit">${I('git-branch','i')}Revisa el último commit</button><button data-office>${I('layout-grid','i')}Ver la oficina</button><button data-say="Resúmeme el día">${I('file-text','i')}Resúmeme el día</button></div>
- <div class="act"><p class="ey"><span>Actividad</span><span>diciembre</span></p><div class="big"><b id="tok">0</b><span>tokens este mes</span></div><p class="sub">${I('clock')}≈ 630 horas leyendo sin parar</p>
-  <div class="stats"><div>Racha<b>12 días</b></div><div>Día top<b>1,1 M</b></div><div>Aceptadas<b>48 de 53</b></div></div>
-  <div class="days">${Array.from({length:30},(_,i)=>`<i class="${i==29?'t':''}" style="height:${12+80*Math.abs(Math.sin(i*1.7)*Math.cos(i*.4))+(i%7==5?0:8)}%;animation-delay:${i*18}ms"></i>`).join('')}</div></div>
- <div class="rec"><p class="ey" style="margin-bottom:6px">Recientes en ${curProj}</p>${CONV.slice(0,3).map(([n,d],i)=>`<button class="rr" data-open="${n}">${n}<span>${d}</span><em>${i==0?DM('wave',14):''}</em></button>`).join('')}</div>`;
- field($('#hf'));scr($('#hq'),'¿Qué construimos hoy?');const tk=$('#tok');let v=0;const iv=setInterval(()=>{v=Math.min(12.4,v+.62);tk.textContent=v.toFixed(1).replace('.',',')+' M';if(v>=12.4)clearInterval(iv)},40)}
-/* texto que se escribe solo en el compositor */
-const IDEAS=['Monta un bot que resuma mis correos','Rediseña el checkout para pagar en un paso','Que Kai pruebe la web en un móvil viejo'];let phT;
-function phLoop(){clearTimeout(phT);const ph=$('#ph');let k=0,i=0,dir=1;(function step(){if(document.activeElement===$('#in')||$('#box').classList.contains('has')){ph.textContent='';phT=setTimeout(step,600);return}
- const s=IDEAS[k%IDEAS.length];i+=dir;ph.innerHTML=esc(s.slice(0,i))+'<span class="car"></span>';if(i>=s.length){dir=-1;phT=setTimeout(step,1600);return}if(i<=0){dir=1;k++}phT=setTimeout(step,dir>0?55:22)})()}
-
-/* ---------- franja de pensamiento en vivo ---------- */
-function live(){$('#live').innerHTML=`${DM('glyph',14)}`+Object.entries(W).map(([n,w])=>`<span class="lw ${w.w?'w':''}">${MZ(w.c,w.st)}${w.w?'<span class="wt"></span>':EQ(w.i!='spin')}</span>`).join('')+`<span class="gap"></span>${I('chevron-up')}`;
- const n=Object.values(W).filter(w=>w.w).length+1;$('#wN').textContent=n;$('#wN').classList.toggle('zero',!n);isl()}
+/* ---------- contador de te esperan ---------- */
+function live(){const n=Object.values(W).filter(w=>w.w).length+1;$('#wN').textContent=n;$('#wN').classList.toggle('zero',!n);isl();if(full.classList.contains('on')&&full.dataset.pg=='office')officePage(1)}
 
 /* ---------- hilo ---------- */
 const th=$('#th'),main=$('#main');
@@ -711,7 +792,7 @@ const DONE={};
 async function approve(id){const c=document.getElementById(id);if(!c||DONE[id])return;DONE[id]=1;pend--;const f=c.querySelector('.fuse'),y=f.querySelector('.yes');f.classList.add('done');scr(y,'APROBADO');
  const who=id=='ap1'?'Ana':'Leo';W[who].w=0;W[who].i='spin';W[who].st='type';W[who].s=who=='Ana'?'cupones de navidad':'ficha en móvil';live();await wait(700);await jefe(who=='Ana'?'Fusionado en <b>main</b>. Ana pasa a los cupones de Navidad.':'Fusionado. Leo sigue con la versión móvil.')}
 let busy=0;
-async function send(t){if(busy)return;busy=1;closeAll();openChat(t.length>26?t.slice(0,24)+'…':t,true);add(`<div class="me">${esc(t)}</div>`);
+async function send(t){if(busy)return;busy=1;closeAll();add(`<div class="me">${esc(t)}</div>`);
  if(/pago|pendiente/i.test(t)){await think(3,'Hay una entrega sin aprobar y Kai está esperando una respuesta. Primero lo que bloquea.');await tools([['list-checks','Revisó el <b>plan</b>','0,2 s'],['@Kai','Preguntó a <b>Kai</b>','1,1 s']]);
   await jefe('Ana ha terminado el pago en un paso y Kai lo ha revisado en el navegador. Falta tu visto bueno:');apCard('ap1','Ana','Pago en un paso',[['cambios','+42 −8 · 3 archivos'],['pruebas','18 / 18'],['revisión','Kai']])}
  else if(/resum|día/i.test(t)){await think(4,'Junto lo entregado, lo pendiente y el gasto.');await tools([['history','Leyó la actividad de <b>hoy</b>','0,4 s'],['file-text','Creó <b>Informe del día</b>','1,8 s']]);
@@ -719,19 +800,17 @@ async function send(t){if(busy)return;busy=1;closeAll();openChat(t.length>26?t.s
  else{await think(2,'Petición nueva; la reparto según la sala que hace falta.');const m=t.match(/@(Ana|Kai|Leo)/i),ww=m?m[1][0].toUpperCase()+m[1].slice(1).toLowerCase():'Leo';
   await tools([['@'+ww,`Delegó en <b>${ww}</b> · sala ${W[ww].room}`,'0,3 s']]);await jefe(`Hecho: se lo paso a <u>${ww}</u>${EFF==5?', y monto un segundo empleado en paralelo para revisarlo':''}.`);W[ww].i='spin';W[ww].st='type';W[ww].s=t.replace(/@\w+\s*/,'').toLowerCase();W[ww].w=0;live()}
  busy=0}
-function openChat(title,fresh){main.classList.add('chat');$('#tTit').innerHTML=esc(title)+I('chevron-down');if(fresh)th.innerHTML=''}
-function seedChat(){openChat('Rediseño del checkout',true);th.insertAdjacentHTML('beforeend',planCard()+teamCard()+`<div class="cardx" id="ct"><button class="call-t" data-ctog>${I('audio-lines','i')}<b>Llamada con el jefe</b><span>00:23 · transcrita</span><em>4 frases</em>${I('chevron-down')}</button><div class="tb3"><div><b>TÚ</b><span>¿Cómo va el pago?</span></div><div><b>JEFE</b><span>Ana está con él y Kai lo revisará al acabar.</span></div><div><b>TÚ</b><span>Que no se toque el cupón.</span></div><div><b>JEFE</b><span>Apuntado en el plan.</span></div></div></div><div class="cp">${I('flag')}punto de control 2 · 18:21 · 0 archivos</div>`);th.scrollTop=1e5}
+function openChat(title,fresh){main.classList.add('chat');$('#tProj').textContent=curProj;$('#tTit').innerHTML=esc(title)+I('chevron-down');if(fresh)th.innerHTML=''}
+function seedChat(){openChat(curConv,true);th.insertAdjacentHTML('beforeend',planCard()+teamCard()+`<div class="cardx" id="ct"><button class="call-t" data-ctog>${I('audio-lines','i')}<b>Llamada con el jefe</b><span>00:23 · transcrita</span><em>4 frases</em>${I('chevron-down')}</button><div class="tb3"><div><b>TÚ</b><span>¿Cómo va el pago?</span></div><div><b>JEFE</b><span>Ana está con él y Kai lo revisará al acabar.</span></div><div><b>TÚ</b><span>Que no se toque el cupón.</span></div><div><b>JEFE</b><span>Apuntado en el plan.</span></div></div></div><div class="cp">${I('flag')}punto de control 2 · 18:21 · 0 archivos</div>`);th.scrollTop=1e5}
 
 /* ---------- compositor ---------- */
 const cmp=$('#cmp'),inp=$('#in'),box=$('#box');
-const upd=()=>{const v=!!inp.value.trim();box.classList.toggle('has',v||!!$('#files').children.length);$('#send').disabled=!v;inp.style.height='46px';inp.style.height=Math.min(110,inp.scrollHeight)+'px'};
+const upd=()=>{const v=!!inp.value.trim();box.classList.toggle('has',v||!!$('#files').children.length);$('#send').disabled=!v;inp.style.height='24px';inp.style.height=Math.min(110,inp.scrollHeight)+'px'};
 inp.oninput=upd;inp.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();cmp.requestSubmit()}};
 cmp.onsubmit=e=>{e.preventDefault();const t=inp.value.trim();if(!t)return;inp.value='';$('#files').innerHTML='';upd();send(t)};
 let MOD='Kimi K3.1 Pro',EFF=2,FASTM=0,MODE=3;
 const EFFS=[['bajo','Responde enseguida, apenas razona','~0,5× tokens'],['medio','Equilibrado entre velocidad y calidad','1× tokens'],['alto','Piensa antes de actuar','~2× tokens'],['extra','Revisa su propio trabajo antes de entregar','~3× tokens'],['máx','Razonamiento máximo, más lento','~4× tokens'],['ultra','El jefe monta un equipo en paralelo y cada entrega pasa revisión cruzada','~10× tokens']];
-function effChip(){const u=EFF==5;$('#efc').className='chip efc'+(u?' ult':'');$('#efc').innerHTML=`<span class="effm ${u?'ult':''}">${[0,1,2,3].map(k=>`<i class="${u||k<=Math.min(3,EFF-(EFF>1?1:0))?'on':''}"></i>`).join('')}</span><span>${u?'ULTRA':EFFS[EFF][0]}</span>`;box.classList.toggle('ultra',u)}
-const MODES=[['ask','hand','Preguntar','Pide permiso antes de cada acción'],['edit','pencil','Aceptar ediciones','Edita solo; pregunta antes de comandos y red'],['plan','list-checks','Plan','Primero te enseña el plan; no toca nada hasta que lo apruebes'],['auto','wand-sparkles','Auto','Trabaja solo y pregunta únicamente lo arriesgado'],['yolo','zap','Sin permisos','Nunca pregunta. Solo en salas desechables']];
-function modeChip(){const m=MODES[MODE];$('#mdc').className='chip mdc '+m[0];$('#mdc').innerHTML=I(m[1],'i')}
+function effChip(){const u=EFF==5,c=$('#efc');c.className='chip boss efc'+(u?' ult':'');c.innerHTML=MZ('opus')+`<span class="effm ${u?'ult':''}">${[0,1,2,3].map(k=>`<i class="${u||k<=Math.min(3,EFF)?'on':''}"></i>`).join('')}</span><span>${u?'ULTRA':EFFS[EFF][0]}</span>`;box.classList.toggle('ultra',u)}
 /* dictado (648) */
 let dict=0;const SAY='Que Kai pruebe la ficha en un móvil pequeño';
 function dictate(stop){if(dict||stop){if(!dict)return;dict=0;box.classList.remove('rec');$('[data-dict]').innerHTML=I('mic','i');if(stop!=='x'){inp.value=SAY;upd()}return}
@@ -745,29 +824,39 @@ function band(){const cv=$('#band'),x=cv.getContext('2d');(function fr(t){if(!di
 const dim=$('#dim'),drw=$('#drw'),sheet=$('#sheet'),shc=$('#shc'),full=$('#full');let ttyT;
 function closeAll(){dim.classList.remove('on');drw.classList.remove('on');sheet.classList.remove('on','ultm');clearInterval(ttyT)}
 function openSheet(h){shc.innerHTML=h;sheet.classList.remove('ultm');dim.classList.add('on');sheet.classList.add('on')}
-let dTab=0;
-function menu(){drw.innerHTML=`<div class="top"><div class="dsr">${I('search','i')}Buscar</div></div>
- <button class="di" data-new>${I('pencil','i')}Nueva conversación</button>
- <button class="di" data-wait>${I('hand','i')}Te esperan<em class="n">${$('#wN').textContent}</em></button>
- <button class="di" data-office>${I('layout-grid','i')}Oficina<em>${Object.values(W).filter(w=>w.i=='spin').length} trabajando</em></button>
- <button class="di" data-conn>${I('plug','i')}Conectores<em>4</em></button>
- <button class="di" data-set>${I('settings','i')}Ajustes</button>
- <div class="seg ${dTab?'r':''}" id="dseg"><span class="th2"></span><button class="${dTab?'':'on'}" data-dtab="0">Proyectos</button><button class="${dTab?'on':''}" data-dtab="1">Equipos</button></div>
- <div class="dl2" id="dl2"></div>
- <div class="acc"><span class="lgx">${LOGO('')}</span><div>${curEq}<small>conectado · 12 ms</small></div><button class="ib" data-set aria-label="Ajustes">${I('bell','i')}</button></div>`;dList();dim.classList.add('on');drw.classList.add('on')}
-function dList(){$('#dl2').innerHTML=dTab?EQS.map(([n,ic,s,on])=>`<button class="eq ${n==curEq?'on':''}" data-eq="${n}"><span class="ico">${I(ic,'i')}<i class="${on?'on':''}"></i></span><b>${n}</b><span>${s}</span>${I('check','i')}</button>`).join('')+`<button class="add" data-x2="scan">${I('plus','i')}Añadir un equipo</button><p class="note" style="margin-top:12px">${I('info','i')}Cada equipo es un ordenador con Singular. El móvil puede asomarse a varios.</p>`
- :PROJ.map(([n,d,s,e])=>`<button class="pj2 ${n==curProj?'on':''}" data-pj="${n}">${DM(d,20)}<b>${n}</b><em>${e}</em><span>${s}</span></button>`).join('')+`<p class="note" style="margin:12px 6px 0">${I('monitor','i')}Los proyectos se crean en el escritorio.</p>`}
+function menu(){const n=$('#wN').textContent,tr=Object.values(W).filter(w=>w.i=='spin').length;
+ drw.innerHTML=`<div class="top"><div class="dsr">${I('search','i')}Buscar</div></div>
+ <button class="di" data-wait>${I('hand','i')}Te esperan<em class="n">${n}</em></button>
+ <button class="di" data-office>${I('layout-grid','i')}Oficina<em>${tr} trabajando</em></button>
+ <button class="di" data-eqs>${I('monitor','i')}Equipos<em>${EQS.filter(e=>e[7]).length} de ${EQS.length}</em></button>
+ <button class="di" data-conn>${I('plug','i')}Conectores<em>${CONN.filter(c=>c[3]).length}</em></button>
+ <p class="dsec"><span>Proyectos</span><span>${curEq}</span></p>
+ <div class="dl2">${PROJ.map(([p,d,s])=>`<button class="pjr ${p==curProj?'on':''}" data-pj="${p}">${DM(d,16)}<span>${p}</span><em>${p==curProj?I('chevron-right'):s.split(' · ')[1]}</em></button>${p==curProj?`<div class="cvs">${CV().map(([c,dd])=>`<button class="cvr ${c==curConv?'on':''}" data-conv="${c}">${c}<span>${dd}</span></button>`).join('')}</div>`:''}`).join('')}</div>
+ <div class="acc"><span class="lgx">${LOGO('')}</span><div>${curEq}<small>conectado · 12 ms</small></div><button class="ib" data-set aria-label="Ajustes">${I('settings','i')}</button></div>`;dim.classList.add('on');drw.classList.add('on')}
+const FH=(t,back='data-fx')=>`<div class="fh"><button class="ib" ${back} aria-label="Volver">${I('arrow-left','i l')}</button><b>${t}</b><span class="ib"></span></div>`;
+function eqPage(){full.dataset.pg='eq';full.innerHTML=FH('Equipos')+`<div class="fb"><p class="lead">Ordenadores con Singular a los que se asoma este móvil. Cada uno tiene sus proyectos y sus salas.</p>
+ ${EQS.map(([n,ic,os,st,cpu,ram,sl,on])=>`<button class="eqc ${n==curEq?'on':''} ${on?'':'off'}" data-eq="${n}"><div class="h"><span class="ico">${I(ic,'i')}<i class="${on?'on':''}"></i></span><div><b>${n}</b><small>${os} · ${st}</small></div>${n==curEq?'<em>en uso</em>':on?'':'<span class="btn sm">Despertar</span>'}</div>
+  ${on?`<div class="eqm"><div>CPU<span class="meter"><i style="width:${cpu}%"></i></span><b>${cpu} %</b></div><div>RAM<span class="meter"><i style="width:${ram}%"></i></span><b>${ram} %</b></div><div>SALAS<b>${sl.length}</b></div></div><div class="sl2">${sl.map(x=>W[x]?MZ(W[x].c,W[x].st):`<span class="badge">${x}</span>`).join('')}</div>`:''}</button>`).join('')}
+ <button class="add" data-x2="scan">${I('plus','i')}Añadir un equipo</button></div>`;closeAll();full.classList.add('on')}
+let oTab=0;
+function officePage(keep){full.dataset.pg='office';const ws=Object.values(W),tr=ws.filter(w=>w.i=='spin').length,wt=ws.filter(w=>w.w).length;
+ full.innerHTML=FH('Oficina')+`<div class="fb"><p class="ofsum">${curProj} · ${curEq}<br><b>${tr} trabajando</b> · ${wt} te espera${wt==1?'':'n'} · 2,10 € hoy</p>
+ <div class="seg ${oTab?'r':''}" id="oseg"><span class="th2"></span><button class="${oTab?'':'on'}" data-otab="0">Lista</button><button class="${oTab?'on':''}" data-otab="1">${oTab?'<span class="recd"></span>':''}En directo</button></div>
+ <div id="olist"></div><p class="note">${I('info','i')}${oTab?'Sus pantallas tal cual, en tiempo real. Toca una para entrar en la sala.':'En directo enseña sus pantallas en tiempo real; gasta algo más de batería.'}</p></div>`;
+ const el=$('#olist');
+ if(!oTab)el.innerHTML=Object.entries(W).map(([n,w])=>`<button class="emp" data-room="${n}"><span class="${w.i}"></span>${MZ(w.c,w.st)}<div style="min-width:0"><b>${n}</b><span>${esc(w.s)}${w.room?' · '+w.room:''}</span></div>${w.w?I('flag','i'):EQ(w.i!='spin')}</button>`).join('');
+ else{el.innerHTML=`<div class="ofg">${Object.entries(W).map(([n,w],k)=>{const off=w.i=='td'||w.i=='pz';return `<button class="oft" data-room="${n}" style="animation-delay:${k*60}ms"><div class="ofs">${off?`<span class="ofz">${DM('pause',22)}${w.i=='pz'?'en pausa':'libre'}</span>`:`<canvas data-src="${n}"></canvas>`}${w.w?`<span class="ofw">${DM('ring',22,'w')}te espera</span>`:''}<span class="tag2">${w.room||'despacho'}</span></div><div class="ofb">${MZ(w.c,w.st)}<div style="min-width:0"><b>${n}</b><small>${esc(w.s)}</small></div></div></button>`}).join('')}</div>`;
+  $$('#olist canvas').forEach(c=>ascii(c,c.dataset.src=='Kai'?WEB:c.dataset.src=='Jefe'?TRM:IDE))}
+ if(!keep){closeAll();full.classList.add('on')}}
 /* adjuntar (sin búsqueda web ni pensamiento: eso vive en el esfuerzo y el modo) */
-function attach(){openSheet(`<div class="sh-t">Adjuntar</div><div class="att"><button data-file="captura.png">${I('camera','i')}Cámara</button><button data-file="IMG_2041.jpg">${I('image','i')}Fotos</button><button data-file="factura.pdf">${I('paperclip','i')}Archivos</button></div>
- <p class="grp">DESDE UN CONECTOR</p>${[['git-branch','GitHub','tienda-web · rama main'],['cloud','Google Drive','Diseño / ficha-producto'],['database','Postgres','tienda · tablas']].map(([ic,b,s])=>`<button class="opt" data-conn>${I(ic,'i')}<div><b>${b}</b><span>${s}</span></div>${I('chevron-right')}</button>`).join('')}`)}
+function attach(){openSheet(`<div class="sh-t">Adjuntar</div><div class="att"><button data-file="captura.png">${I('camera','i')}Cámara</button><button data-file="IMG_2041.jpg">${I('image','i')}Fotos</button><button data-file="factura.pdf">${I('paperclip','i')}Archivos</button></div>`)}
 function addFile(n){$('#files').insertAdjacentHTML('beforeend',`<span class="fchip"><span class="ft">${n.split('.').pop().toUpperCase()}</span><span>${n}<small>${n.endsWith('pdf')?'84 kB':'1,2 MB'}</small></span></span>`);upd();closeAll()}
-function projSheet(){openSheet(`<div class="sh-t">Proyecto<small>los nuevos, en el escritorio</small></div>${PROJ.map(([n,d,s])=>`<button class="mrow ${n==curProj?'on':''}" data-pj="${n}"><span class="mi">${DM(d,16)}</span><span><b>${n}</b><small>${s}</small></span>${I('check','i')}</button>`).join('')}
- <button class="opt" data-pjopen style="margin-top:8px">${I('folder','i')}<div><b>Abrir ${curProj}</b><span>Conversaciones, equipo e instrucciones</span></div>${I('chevron-right')}</button>`)}
-function modeSheet(){openSheet(`<div class="sh-t">Modo</div>${MODES.map(([k,ic,n,d],i)=>`<button class="mrow ${i==MODE?'on':''} ${k=='yolo'?'danger':''}" data-md="${i}"><span class="mi">${I(ic)}</span><span><b>${n}</b><small>${d}</small></span>${I('check','i')}</button>`).join('')}<p class="mfoot">Igual que en el escritorio: cambia el modo de toda la conversación.</p>`)}
+function convSheet(){openSheet(`<div class="sh-t">${curProj}<small>${CV().length} conversaciones</small></div>${CV().map(([n,d],i)=>`<button class="mrow ${n==curConv?'on':''}" data-conv="${n}"><span class="mi">${DM(i==0?'wave':'pause',14)}</span><span><b>${n}</b><small>${d}${i==0?' · el equipo trabaja aquí':''}</small></span>${I('check','i')}</button>`).join('')}
+ <button class="opt" data-pjopen style="margin-top:8px">${I('folder','i')}<div><b>Abrir ${curProj}</b><span>Equipo e instrucciones</span></div>${I('chevron-right')}</button><p class="mfoot">Las conversaciones nuevas se empiezan en el ordenador.</p>`)}
 const MODELS=[['MOONSHOT',[['Kimi K3.1 Pro','opus','0,60 € / M','queda 12 %']]],['MINIMAX',[['MiniMax M4','mini','0,30 € / M'],['MiniMax M4 Lite','mini','0,08 € / M']]],['NVIDIA NIM',[['Nemotron 3.5 Super','tensor','gratis']]],['ALIBABA',[['Qwen 4','qwen','0 € · local']]],['ANTHROPIC',[['Claude Sonnet 5.5','opus','en tu plan']]],['NOUS',[['Solar Pro 4','qwen','sin saldo','',1]]]];
 function modelSheet(){openSheet(`<div class="sh-t">Modelo del jefe<small>@ para hablar con otro</small></div>${MODELS.map(([p,ms])=>`<p class="grp">${p}</p>`+ms.map(([n,c,pr,q,dis])=>`<button class="mo ${n==MOD?'on':''} ${dis?'dis':''}" data-mod="${n}">${MZ(c)}<span>${n}${q?`<span class="qb">${q}</span>`:''}</span><small>${pr}</small>${I('check','i')}</button>`).join('')).join('')}`)}
 /* esfuerzo: pista del escritorio, ultra al final */
-function effSheet(){const NT=44,EN=5,US=Math.round(NT*(EN-.5)/EN);openSheet(`<div class="effh"><b>Esfuerzo</b><span id="effx"></span></div>
+function effSheet(){const NT=44,EN=5,US=Math.round(NT*(EN-.5)/EN);openSheet(`<button class="opt" data-model style="border:0;margin:-6px 0 8px">${MZ('opus')}<div><b>Modelo del jefe</b><span>${MOD}</span></div>${I('chevron-right')}</button><div class="effh"><b>Esfuerzo</b><span id="effx"></span></div>
  <div class="trk" id="trk"><div class="ticks">${Array.from({length:NT},(_,k)=>`<i class="${k>=US?'u':''}" style="animation-delay:${-k*.07}s"></i>`).join('')}</div><span class="thumb"></span><span class="bdg"></span><div class="lbls">${EFFS.map((e,i)=>`<span style="left:${i/EN*100}%">${e[0]}</span>`).join('')}</div></div>
  <p class="effd" id="effd"></p><div class="fast">${I('zap','i')}<div><b>Modo rápido</b><span>La misma respuesta, antes. Cuesta más.</span></div><button class="tgl ${FASTM?'on':''}" data-fastm aria-label="Modo rápido"></button></div>`);
  const trk=$('#trk'),ticks=[...trk.querySelectorAll('.ticks i')],thb=trk.querySelector('.thumb'),bdg=trk.querySelector('.bdg'),lb=[...trk.querySelectorAll('.lbls span')];
@@ -785,7 +874,6 @@ function waiting(){openSheet(`<div class="sh-t">Te esperan<small>${$('#wN').text
  <div class="wi">${MZ('mini','nod')}<b>Ana entregó</b><p>Pago en un paso · +42 −8 · 18/18 pruebas</p><div class="na"><button class="btn sm" data-diff="ap1">Ver cambios</button><button class="btn sm" data-goap>Ir a la entrega</button></div></div>
  <div class="wi">${MZ('opus','think')}<b>Límite de uso</b><p>El jefe va al 88 % de su cuota de hoy en Moonshot.</p><div class="na"><button class="btn sm" data-model>Cambiar modelo</button></div></div>`)}
 /* oficina y salas */
-function office(){openSheet(`<div class="sh-t">Oficina<small>${curProj} · ${curEq}</small></div>${Object.entries(W).map(([n,w])=>`<button class="emp" data-room="${n}"><span class="${w.i}"></span>${MZ(w.c,w.st)}<div style="min-width:0"><b>${n}</b><span>${esc(w.s)}${w.room?' · '+w.room:''}</span></div>${w.w?I('flag','i'):EQ(w.i!='spin')}</button>`).join('')}`)}
 const LOG={Jefe:['# reparte el plan','singular task ls --open','singular task assign pay-tests kai'],Ana:['rg -n TIMEOUT checkout/','sed -i s/3000/8000/ checkout/pay.ts','npm test pay','  ✓ 18 pruebas (1,9 s)'],Kai:['open https://tienda.local/checkout','screenshot --viewport 375','# espera tu respuesta'],Leo:['# libre']};
 function room(n){const w=W[n];let k=0;openSheet(`<div class="sh-t">${MZ(w.c,w.st)}<div><div>${n}</div><div style="font:10px var(--mono);color:var(--text-3)">sala ${w.room||'despacho'} · 10.42.0.1${'1234'['JefeAnaKaiLeo'.indexOf(n)%4]}</div></div><small style="align-self:flex-start"><span class="${w.i}" style="display:inline-block"></span></small></div>
  <div class="scrn"><span class="tag">pantalla en vivo · ascii</span><canvas id="scrn"></canvas></div><div class="tty" id="tty"></div>
@@ -794,6 +882,7 @@ function room(n){const w=W[n];let k=0;openSheet(`<div class="sh-t">${MZ(w.c,w.st
 function ascii(cv,src){const x=cv.getContext('2d'),G=' .:-=+*#%@';(function fr(t){if(!cv.isConnected)return;const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.font='300 9px "Martian Mono",monospace';x.fillStyle=COL();
  for(let yy=9;yy<h;yy+=10)for(let xx=3;xx<w;xx+=8){const v=src(xx/w,yy/h,t/1000),k=Math.max(0,Math.min(9,Math.floor(v*10)));if(k){x.globalAlpha=.12+k*.085;x.fillText(G[k],xx,yy)}}x.globalAlpha=1;setTimeout(()=>requestAnimationFrame(fr),80)})(0)}
 const IDE=(u,v,t)=>{let L=.04;if(v<.09)L=.35;else if(u<.2)L=(v*20|0)%3==0&&u>.03&&u<.16?.45:.12;else{const row=(v-.09)*24|0,len=.35+.5*Math.abs(Math.sin(row*1.7)),ind=(row%4)*.03;if(u>.24+ind&&u<.24+ind+len*.7&&(v*24%1)>.3)L=row==8?.95:.5}const cx=.3+((t*.5)%.5);if(Math.abs(u-cx)<.01&&Math.abs(v-(.09+8.6/24))<.025)L=1;return L};
+const TRM=(u,v,t)=>{const y=v*16+t*1.5,r=Math.floor(y),len=.25+.65*Math.abs(Math.sin(r*2.1));return u>.05&&u<len&&y%1>.35?(r%5==0?.9:.45):.03};
 const WEB=(u,v,t)=>{let L=.04;if(v<.1)L=.3;else if(u>.06&&u<.5&&v>.18&&v<.7)L=.25+.2*Math.sin(u*30+v*20);else if(u>.56&&u<.94){if(v>.2&&v<.26)L=.9;else if(v>.32&&v<.36)L=.5;else if(v>.42&&v<.52)L=.7}const cx=.6+.3*Math.sin(t*.7),cy=.47+.1*Math.cos(t*.9);if(Math.abs(u-cx)<.012&&Math.abs(v-cy)<.025)L=1;return L};
 const DIFF={ap1:{t:'Pago en un paso',who:'Ana',br:'pago-un-paso → main',f:[['checkout/pay.ts','+31 −6',[['d','const TIMEOUT = 3000'],['a','const TIMEOUT = 8000'],['',''],['a','export async function payOnce(cart) {'],['a','  const intent = await psp.intent(cart.total)'],['a','  return psp.confirm(intent, { retry: 2 })'],['a','}']]],['checkout/coupon.ts','+9 −2',[['d','if (c.expired) return'],['a','if (c.expired) throw new HttpError(400)']]]]},
  ap2:{t:'Ficha de producto',who:'Leo',br:'ficha-42 → main',f:[['web/producto.css','+14 −3',[['d','.precio{font-size:18px}'],['a','.precio{font-size:22px}']]]]}};
@@ -802,35 +891,46 @@ function diff(id){const d=DIFF[id];openSheet(`<div class="sh-t">${MZ(W[d.who].c,
  ${DONE[id]?'':`<div class="two"><button class="btn" data-at="${d.who}">Devolver</button><button class="btn solid" data-ok="${id}">${I('check','i')}Aprobar</button></div>`}`)}
 /* ajustes */
 const AVI={ent:1,pre:1,lim:1,fin:0,res:1,live:1};
-function settings(){openSheet(`<div class="sh-t">Ajustes<small>este móvil</small></div><p class="grp">AVISOS</p>
- ${[['ent','package','Entregas','Aprobar o devolver desde la notificación'],['pre','message-circle','Preguntas del equipo','Responder sin abrir la app'],['lim','gauge','Límites de uso','Al llegar al 80 % y al 100 %'],['fin','check','Tareas terminadas','Cada vez que alguien acaba algo'],['res','scroll-text','Resumen del día','A las 20:00, con el gasto'],['live','activity','Actividad en vivo','En la pantalla de bloqueo y en la isla']].map(([k,ic,b,s])=>`<button class="opt ${AVI[k]?'on':''}" data-avi="${k}">${I(ic,'i')}<div><b>${b}</b><span>${s}</span></div><i class="tgl"></i></button>`).join('')}
- <button class="opt">${I('moon','i')}<div><b>No molestar</b><span>Solo entregas urgentes</span></div><em>23:00 a 8:00${I('chevron-right')}</em></button>
- <p class="grp">APARIENCIA</p><button class="opt ${document.body.classList.contains('tone')?'on':''}" data-tonet>${I('palette','i')}<div><b>Mascotas y estados en color</b><span>Si no, todo en blanco y negro</span></div><i class="tgl"></i></button>
- <p class="grp">ESTE MÓVIL</p><button class="opt" data-x2="scan">${I('qr-code','i')}<div><b>Añadir otro equipo</b><span>Escanea el código de otro ordenador</span></div>${I('chevron-right')}</button><button class="opt">${I('log-in','i')}<div><b>Desemparejar</b><span>El móvil deja de asomarse a ${curEq}</span></div></button>`)}
+const NTYPES=[['Entregas','Aprobar o devolver sin abrir la app','mini','Ana entregó checkout/pay.ts','4 archivos · 18 de 18 pruebas',['Aprobar','Ver'],[1,1,1]],['Preguntas','Responder desde el aviso','tensor','Kai pregunta','¿Stripe o Redsys?',['Stripe','Redsys'],[1,1,0]],['Límites de uso','Al 80 % y al 100 %','opus','Límite de uso','El jefe va al 88 % de su cuota de hoy',['Seguir','Cambiar'],[1,0,1]],['Tareas terminadas','Cada vez que alguien acaba','qwen','Leo terminó','Ficha de producto en 375 px',['Ver'],[0,0,1]],['Resumen del día','A las 20:00, con el gasto','opus','Resumen de hoy','2 cerradas · 1 pendiente · 2,10 €',['Abrir'],[1,0,0]]];
+const CH=[['smartphone','teléfono'],['bell','sonido'],['activity','isla']],VOCES=[['Lucía','cálida · ElevenLabs'],['Mateo','grave · ElevenLabs'],['Sistema','la voz del teléfono']];
+const SETS=[['avisos','bell','Avisos'],['look','palette','Apariencia'],['voz','audio-lines','Voz del jefe'],['eqs','monitor','Equipos'],['conn','plug','Conectores'],['movil','smartphone','Este móvil']];
+let VOZ=0,VRATE=1,DND=1,NTY=0,tyG=0;
+function typeIt(p,txt){const my=++tyG;let k=0;(function ty(){if(my!==tyG||!p.isConnected)return;p.textContent=txt.slice(0,k);if(k++<txt.length)setTimeout(ty,FAST?0:16)})()}
+function setPage(sec){full.dataset.pg='set';const tone=document.body.classList.contains('tone');
+ const T={'':['Ajustes','Aquí ajustas lo que el móvil te enseña. Lo demás vive en el ordenador.'],avisos:['Avisos','Elige qué te llega y por dónde. Toca un tipo para ver cómo se ve.'],look:['Apariencia','Por defecto todo va en blanco y negro; los tonos dan color a mascotas y estados.'],voz:['Voz del jefe','Con esta voz te habla en las llamadas y cuando lees en voz alta.'],movil:['Este móvil','El móvil no guarda nada: todo pasa por un túnel cifrado hasta tu ordenador.']}[sec];
+ const V={avisos:NTYPES.filter(x=>x[6].some(Boolean)).length+' de '+NTYPES.length,look:tone?'Tonos':'Blanco y negro',voz:VOCES[VOZ][0]+' · '+String(VRATE).replace('.',',')+'×',eqs:curEq,conn:CONN.filter(c=>c[3]).length+' activos',movil:'iPhone 16 Pro'};
+ let B='';
+ if(!sec)B=`<div>${SETS.map(([k,ic,n])=>`<button class="srow" data-sec="${k}"><span class="si">${I(ic,'i')}</span><div><b>${n}</b></div><em>${V[k]}</em>${I('chevron-right')}</button>`).join('')}</div><p class="ver2">Singular 0.1 · móvil · emparejado con ${curEq}</p>`;
+ if(sec=='avisos')B=`<div class="npv" id="npv"></div>
+  <div class="sg"><div class="lab"><b>Qué te llega</b><span>teléfono · sonido · isla</span></div>${NTYPES.map(([n,d,,,,,ch],i)=>`<button class="tyr" data-nty="${i}"><b>${n}</b><span class="chn">${CH.map(([ic],k)=>`<i class="${ch[k]?'on':''}" data-ch="${i}:${k}">${I(ic)}</i>`).join('')}</span><small>${d}</small></button>`).join('')}</div>
+  <div class="sg"><div class="lab"><b>No molestar</b><span id="dndt"></span></div><div class="seg3" id="dnds" style="display:flex">${['Nunca','Por la noche','Siempre'].map((x,k)=>`<button style="flex:1" class="${k==DND?'on':''}" data-dnd="${k}">${x}</button>`).join('')}</div><div class="dnd"><i id="dnd1"></i><i id="dnd2"></i><span class="now"></span></div><div class="dndl"><span>0 h</span><span>6</span><span>12</span><span>18</span><span>24 h</span></div>
+   <button class="swr on" data-tg><div><b>Las entregas urgentes pasan</b><small>Aunque esté activo No molestar</small></div><i class="tgl"></i></button></div>
+  <div class="sg"><button class="swr ${AVI.live?'on':''}" data-avi="live"><div><b>Actividad en vivo</b><small>El progreso del equipo en la isla y en la pantalla de bloqueo</small></div><i class="tgl"></i></button></div>`;
+ if(sec=='look')B=`<div class="picks">${[['Blanco y negro',0],['Tonos',1]].map(([n,c])=>`<button class="pick ${tone==!!c?'on':''}" data-look="${c}"><span class="cl ${c?'col':''}">${['opus','mini','tensor','qwen'].map(x=>MZ(x)).join('')}</span><span class="pc">${n}${I('check')}</span></button>`).join('')}</div>
+  <div class="sg"><button class="swr" data-tg><div><b>Reducir movimiento</b><small>Menos animación en mascotas y transiciones</small></div><i class="tgl"></i></button><div class="swr"><div><b>Tamaño del texto</b></div><span class="seg3"><button class="on" data-s3>Normal</button><button data-s3>Grande</button></span></div></div>`;
+ if(sec=='voz')B=`<div>${VOCES.map(([n,d],i)=>`<button class="vo ${i==VOZ?'on':''}" data-voz="${i}"><span class="av3">${n[0]}</span><span><b>${n}</b><small>${d}</small></span>${I('check')}</button>`).join('')}</div>
+  <div class="sg"><div class="swr"><div><b>Velocidad</b></div><span class="seg3">${[.9,1,1.15].map(v=>`<button class="${v==VRATE?'on':''}" data-rate="${v}">${String(v).replace('.',',')}×</button>`).join('')}</span></div>
+  <div class="vtest"><button class="ib" data-vtest aria-label="Probar la voz">${I('play','i')}</button><span class="vb" id="vb">${'<i></i>'.repeat(34)}</span><small>«Ana ha terminado»</small></div></div>`;
+ if(sec=='movil')B=`<div class="kv2">${[['Dispositivo','iPhone 16 Pro · iOS 26'],['Emparejado con',EQS.filter(e=>e[7]).map(e=>e[0]).join(', ')],['Conexión','relé cifrado · 12 ms'],['Desde','15 dic · 18:02']].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+  <div class="two" style="grid-template-columns:1fr 1fr"><button class="btn" data-x2="scan">${I('qr-code','i')}Añadir equipo</button><button class="btn">${I('x','i')}Desemparejar</button></div>`;
+ full.innerHTML=FH(sec?'':'Ajustes',sec?'data-sec=""':'data-fx')+`<div class="fb">${sec?`<h2 class="shd2">${T[0]}</h2>`:''}<div class="say">${MZ('opus','idle')}<p id="sayp"></p></div>${B}</div>`;
+ typeIt($('#sayp'),T[1]);if(sec=='avisos'){npv(NTY);dndSet()}closeAll();full.classList.add('on')}
+function npv(i){const [,,c,t,d,a,ch]=NTYPES[i];$$('.tyr').forEach((r,k)=>r.classList.toggle('sel',k==i));
+ $('#npv').innerHTML=`<div class="nt on"><span class="av">${MZ(c,'nod')}<span class="bd2">${LOGO('')}</span></span><div class="hd"><b>${t}</b><time>ahora</time></div><p>${d}</p><div class="na" style="grid-template-columns:repeat(${a.length},1fr)">${a.map(x=>`<button>${x}</button>`).join('')}</div></div><p class="who5">${ch.some(Boolean)?'te llega por '+CH.filter((_,k)=>ch[k]).map(x=>x[1]).join(' · '):'esto no te avisa por ningún lado'}</p>`}
+function dndSet(){const R=[[[0,0],[0,0]],[[0,8],[23,1]],[[0,24],[0,0]]][DND];[$('#dnd1'),$('#dnd2')].forEach((b,k)=>{b.style.left=R[k][0]/24*100+'%';b.style.width=R[k][1]/24*100+'%'});$('#dndt').textContent=['apagado','23:00 a 8:00','todo el día'][DND]}
+function vtest(b){const bars=$$('#vb i');b.innerHTML=I('pause','i');const t0=performance.now();const iv=setInterval(()=>{const t=(performance.now()-t0)/1000;if(t>2.6||!b.isConnected){clearInterval(iv);bars.forEach(x=>x.style.height='3px');b.innerHTML=I('play','i');return}bars.forEach((x,k)=>x.style.height=(3+Math.abs(Math.sin(t*3*VRATE+k*.35)*Math.sin(t*1.3+k*.11))*24)+'px')},70)}
 /* páginas completas */
-function project(){full.innerHTML=`<div class="fh"><button class="ib" data-fx aria-label="Volver">${I('arrow-left','i l')}</button><b>${curProj}</b><button class="ib" data-pjsheet aria-label="Cambiar">${I('chevron-down','i l')}</button></div>
- <div class="fb"><p class="lead">Tienda online de la familia. El jefe reparte entre programación, navegador y laboratorio.</p>
-  <div class="blk"><p class="ey"><span>Conversaciones</span><span>12</span></p>${CONV.map(([n,d],i)=>`<button class="fil" data-open="${n}">${I('message-square','i')}${n}<small>${d}</small></button>`).join('')}</div>
+function project(){full.dataset.pg='pj';full.innerHTML=FH(curProj)+`<div class="fb"><p class="lead">Tienda online de la familia. El jefe reparte entre programación, navegador y biblioteca.</p>
+  <div class="blk"><p class="ey"><span>Conversaciones</span><span>${CV().length}</span></p>${CV().map(([n,d])=>`<button class="fil" data-conv="${n}">${I('message-square','i')}${n}<small>${d}</small></button>`).join('')}</div>
   <div class="blk"><p class="ey"><span>Equipo</span><span>4</span></p><div class="crew">${Object.entries(W).map(([n,w])=>`<div>${MZ(w.c,w.st)}${n}</div>`).join('')}</div></div>
   <div class="blk"><p class="ey"><span>Instrucciones</span><span>solo lectura</span></p><div class="ins">Cambios pequeños y verificables. Toda entrega lleva el comando que la prueba. Nada se fusiona sin tu visto bueno.</div></div>
-  <div class="blk"><p class="ey"><span>Conocimiento</span><span>4</span></p>${[['file-text','architecture.md','12 kB'],['file-text','REF.md','1 kB'],['folder','checkout/','14 archivos'],['image','diseño-ficha.png','480 kB']].map(([ic,n,s])=>`<div class="fil">${I(ic,'i')}${n}<small>${s}</small></div>`).join('')}</div>
-  <button class="btn solid" data-new style="width:100%;margin-top:22px">${I('pencil','i')}Nueva conversación en ${curProj}</button></div>`;closeAll();full.classList.add('on')}
+  <p class="note">${I('monitor','i')}Las conversaciones nuevas y los proyectos se crean en el ordenador.</p></div>`;closeAll();full.classList.add('on')}
 const CONN=[['git-branch','GitHub','3 repos · 18 herramientas',1],['cloud','Google Drive','2 carpetas · solo lectura',1],['database','Postgres','MCP local · sala programación',1],['list-checks','Linear','hay que volver a entrar',0,1],['globe','Navegador','integrado · sala navegador',1]];
-const MORE=[['message-circle','Slack','avisos y resúmenes'],['book-open','Notion','documentos del proyecto'],['palette','Figma','leer diseños'],['bug','Sentry','errores en producción']];
-let cTab=0;
-function conns(){full.innerHTML=`<div class="fh"><button class="ib" data-fx aria-label="Volver">${I('arrow-left','i l')}</button><b>Conectores</b><span class="ib"></span></div>
- <div class="fb"><p class="lead">Lo que el equipo puede tocar fuera de sus salas. Viven en ${curEq}: el móvil solo los enciende, apaga y ajusta.</p>
- <div class="seg ${cTab?'r':''}" id="cseg"><span class="th2"></span><button class="${cTab?'':'on'}" data-ctab="0">Conectados · ${CONN.length}</button><button class="${cTab?'on':''}" data-ctab="1">Explorar</button></div>
- <div id="clist"></div></div>`;cList();closeAll();full.classList.add('on')}
-function cList(){$('#clist').innerHTML=cTab?MORE.map(([ic,n,s])=>`<div class="cn"><span class="ico">${I(ic,'i')}</span><b>${n}</b><button class="btn sm">Conectar</button><span>${s}</span></div>`).join('')+`<p class="note">${I('monitor','i')}Conectar pide iniciar sesión en el servicio; se termina en el ordenador si hace falta una clave.</p>`
- :CONN.map(([ic,n,s,on,err],i)=>`<button class="cn ${err?'err':''}" data-cn="${i}"><span class="ico">${I(ic,'i')}</span><b>${n}${err?'<span class="badge">revisar</span>':''}</b><i class="tgl ${on?'on':''}" data-cnt="${i}"></i><span>${s}</span></button>`).join('')}
-function connSheet(i){const [ic,n,s]=CONN[i];openSheet(`<div class="sh-t"><span class="cico">${I(ic,'i')}</span><div><div>${n}</div><div style="font:10px var(--mono);color:var(--text-3)">${s}</div></div></div>
- <p class="grp">QUÉ PUEDE HACER</p>${[['Leer','repos, issues, ramas'],['Escribir','abrir PR y comentar'],['Borrar','ramas y etiquetas']].map(([a,b],k)=>`<div class="perm"><div>${a}<small>${b}</small></div><div class="seg3"><button class="${k<2?'':'on'}">No</button><button class="${k==1?'on':''}">Preguntar</button><button class="${k==0?'on':''}">Sí</button></div></div>`).join('')}
- <p class="grp">QUIÉN LO USA</p><div class="whos">${Object.entries(W).map(([nn,w],k)=>`<button class="${k<3?'on':''}" data-who2>${MZ(w.c)}${nn}</button>`).join('')}</div>`)}
-function artifact(){full.innerHTML=`<div class="fh"><button class="ib" data-fx aria-label="Cerrar">${I('x','i l')}</button><b>Informe del día</b><button class="ib" aria-label="Compartir">${I('external-link','i l')}</button></div>
- <div class="seg" id="aseg" style="margin:4px 16px 12px"><span class="th2"></span><button class="on" data-at2="0">Vista</button><button data-at2="1">Código</button></div><div class="fb" id="afb"></div>`;artTab(0);closeAll();full.classList.add('on')}
-function artTab(i){$('#aseg').classList.toggle('r',!!i);$$('#aseg button').forEach((b,k)=>b.classList.toggle('on',k==i));$('#afb').innerHTML=i?`<pre class="src"># Informe del día\n\n| cerradas | pendiente | gasto |\n|---|---|---|\n| 2 | 1 | 2,10 € |\n\nEl pago en un paso está listo y revisado.\nKai prueba la pasarela y Leo ajusta la ficha.</pre>`
- :`<div class="doc"><p class="meta">TIENDA-WEB · 17 DIC · GENERADO POR EL JEFE</p><h3>Informe del día</h3><div class="kpi"><div><b>2</b>cerradas</div><div><b>1</b>pendiente</div><div><b>2,10</b>€ hoy</div></div><p class="ey">Gasto por hora</p><div class="bars">${[18,30,22,64,48,80,52,36,70,44].map((h,i)=>`<i style="height:${h}%;animation-delay:${i*40}ms"></i>`).join('')}</div><p>El pago en un paso está listo y revisado. Kai prueba la pasarela y Leo ajusta la ficha de producto para móvil.</p></div>`}
+function conns(){full.dataset.pg='conn';full.innerHTML=FH('Conectores')+`<div class="fb"><p class="lead">Lo que el equipo puede tocar fuera de sus salas. Viven en ${curEq}: desde aquí solo los enciendes o los apagas.</p>
+ ${CONN.map(([ic,n,s,on,err],i)=>`<div class="cn ${err?'err':''}"><span class="ico">${I(ic,'i')}</span><b>${n}${err?'<span class="badge">revisar</span>':''}</b><i class="tgl ${on?'on':''}" data-cnt="${i}"></i><span>${s}</span></div>`).join('')}
+ <p class="note">${I('monitor','i')}Para añadir uno nuevo o volver a entrar en Linear, hazlo en el ordenador.</p></div>`;closeAll();full.classList.add('on')}
+function artifact(){full.dataset.pg='art';full.innerHTML=`<div class="fh"><button class="ib" data-fx aria-label="Cerrar">${I('x','i l')}</button><b>Informe del día</b><span class="ib"></span></div>
+ <div class="fb"><div class="doc"><p class="meta">TIENDA-WEB · 17 DIC · GENERADO POR EL JEFE</p><h3>Informe del día</h3><div class="kpi"><div><b>2</b>cerradas</div><div><b>1</b>pendiente</div><div><b>2,10</b>€ hoy</div></div><p class="ey">Gasto por hora</p><div class="bars">${[18,30,22,64,48,80,52,36,70,44].map((h,i)=>`<i style="height:${h}%;animation-delay:${i*40}ms"></i>`).join('')}</div><p>El pago en un paso está listo y revisado. Kai prueba la pasarela y Leo ajusta la ficha de producto para móvil.</p></div></div>`;closeAll();full.classList.add('on')}
 
 /* ---------- llamada (copia del escritorio) ---------- */
 const CALL=[['tú','¿Cómo va el pago?'],['Jefe','Ana lo ha terminado y Kai lo ha revisado. Falta tu visto bueno.'],['tú','Apruébalo y que Ana siga con los cupones.'],['Jefe','Hecho. Fusionado en main; Ana empieza ahora.']];
@@ -868,36 +968,42 @@ async function unlock(v){show('app');await wait(450);down();if(v)diff('ap2')}
 
 /* ---------- pantallas ---------- */
 const show=id=>{$$('.scr').forEach(s=>s.classList.toggle('off',s.id!=id));if(id=='app')isl();else $('.isl').classList.remove('live')};
-function fresh(){main.classList.remove('chat');th.innerHTML='';$('#tTit').innerHTML='Nueva conversación'+I('chevron-down');$('#tProj').textContent=curProj;home();phLoop()}
-function toApp(){show('app');fresh();live();effChip();modeChip()}
+function toApp(){show('app');seedChat();live();effChip()}
 
 /* ---------- eventos ---------- */
-sc.addEventListener('click',e=>{const t=e.target.closest('button,.dim');if(!t)return;const d=t.dataset;
+sc.addEventListener('click',e=>{const t=e.target.closest('[data-ch],button,.dim');if(!t)return;const d=t.dataset;
  if(t===dim)return closeAll();
- if(d.x2){BG++;if(d.x2=='app')return toApp();closeAll();if(d.x2=='scan')return pairScan();if(d.x2=='verify')return pairVerify()}
+ if(d.ch){const [i,k]=d.ch.split(':').map(Number);NTYPES[i][6][k]^=1;t.classList.toggle('on');NTY=i;return npv(i)}
+ if('nty'in d){NTY=+d.nty;return npv(NTY)}
+ if(d.x2){BG++;if(d.x2=='app')return toApp();closeAll();full.classList.remove('on');if(d.x2=='scan')return pairScan();if(d.x2=='verify')return pairVerify()}
  if('menu'in d)return menu();
- if(d.dtab){dTab=+d.dtab;$('#dseg').classList.toggle('r',!!dTab);$$('#dseg button').forEach((b,k)=>b.classList.toggle('on',k==dTab));return dList()}
- if(d.pj){curProj=d.pj;closeAll();full.classList.remove('on');return fresh()}
- if(d.eq){curEq=d.eq;return menu()}
- if('proj'in d||'pjopen'in d)return project();
- if('pjsheet'in d||'prjc'in d)return projSheet();
+ if(d.pj){if(d.pj==curProj)return project();curProj=d.pj;curConv=CV()[0][0];seedChat();return menu()}
+ if(d.conv){curConv=d.conv;closeAll();full.classList.remove('on');return seedChat()}
+ if('convs'in d)return convSheet();
+ if('pjopen'in d)return project();
  if('wait'in d)return waiting();
- if('office'in d)return office();
+ if('office'in d)return officePage();
+ if('otab'in d){oTab=+d.otab;return officePage(1)}
+ if('eqs'in d)return eqPage();
+ if(d.eq){const q=EQS.find(x=>x[0]==d.eq);if(!q[7]){q[7]=1;q[3]='recién despertado · 20 ms';q[4]=9;q[5]=24}else curEq=d.eq;return eqPage()}
  if(d.room)return room(d.room);
  if(d.pause){const w=W[d.pause];w.i=w.i=='pz'?'spin':'pz';live();return room(d.pause)}
- if(d.at){closeAll();inp.value='@'+d.at+' ';upd();return inp.focus()}
+ if(d.at){closeAll();full.classList.remove('on');inp.value='@'+d.at+' ';upd();return inp.focus()}
  if('conn'in d)return conns();
- if(d.ctab){cTab=+d.ctab;$('#cseg').classList.toggle('r',!!cTab);$$('#cseg button').forEach((b,k)=>b.classList.toggle('on',k==cTab));return cList()}
- if(d.cn&&!e.target.closest('.tgl'))return connSheet(+d.cn);
- if('set'in d)return settings();
+ if('set'in d)return setPage('');
+ if('sec'in d){if(d.sec=='eqs')return eqPage();if(d.sec=='conn')return conns();return setPage(d.sec)}
  if(d.avi){AVI[d.avi]^=1;return t.classList.toggle('on')}
- if('tonet'in d){t.classList.toggle('on');document.body.classList.toggle('tone');return}
+ if('tg'in d)return t.classList.toggle('on');
+ if('s3'in d){[...t.parentElement.children].forEach(b=>b.classList.toggle('on',b===t));return}
+ if('dnd'in d){DND=+d.dnd;$$('#dnds button').forEach((b,k)=>b.classList.toggle('on',k==DND));return dndSet()}
+ if('look'in d){document.body.classList.toggle('tone',d.look=='1');$('[data-x="tone"]').setAttribute('aria-pressed',d.look=='1');return setPage('look')}
+ if('voz'in d){VOZ=+d.voz;$$('.vo').forEach((b,k)=>b.classList.toggle('on',k==VOZ));return}
+ if(d.rate){VRATE=+d.rate;[...t.parentElement.children].forEach(b=>b.classList.toggle('on',b===t));return}
+ if('vtest'in d)return vtest(t);
  if('att'in d)return attach();
  if(d.file)return addFile(d.file);
- if('mode'in d)return modeSheet();
- if(d.md){MODE=+d.md;modeChip();return closeAll()}
  if('model'in d)return modelSheet();
- if(d.mod){if(t.classList.contains('dis'))return;MOD=d.mod;return closeAll()}
+ if(d.mod){if(t.classList.contains('dis'))return;MOD=d.mod;return effSheet()}
  if('eff'in d)return effSheet();
  if('fastm'in d){FASTM^=1;return t.classList.toggle('on')}
  if('dict'in d)return dictate();
@@ -912,21 +1018,17 @@ sc.addEventListener('click',e=>{const t=e.target.closest('button,.dim');if(!t)re
  if(d.ok){closeAll();return approve(d.ok)}
  if('goap'in d){closeAll();if(!$('#ap1'))send('¿Qué tengo pendiente?');else $('#ap1').scrollIntoView({behavior:'smooth',block:'center'});return}
  if(d.wa){closeAll();W.Kai.w=0;W.Kai.i='spin';W.Kai.st='type';W.Kai.s='prueba la pasarela · '+d.wa;live();return banner('Kai','Respuesta enviada a Kai',d.wa)}
- if(d.say)return send(d.say);
- if(d.open){closeAll();full.classList.remove('on');return seedChat()}
  if('art'in d)return artifact();
- if(d.at2)return artTab(+d.at2);
  if('fx'in d)return full.classList.remove('on');
- if('new'in d){closeAll();full.classList.remove('on');return fresh()}
  if('unlock'in d)return unlock();
  if('nview'in d)return unlock(1);
  if('nok'in d){nDone('n1','Ficha de producto aprobada');return approve('ap2')}
  if(d.nans){nDone('n2','Respondido: '+d.nans);W.Kai.w=0;W.Kai.i='spin';live();return}
  if(d.nlim){nDone('n3',d.nlim=='1'?'El jefe pasa a Nemotron 3.5 Super':'El jefe sigue con Kimi');if(d.nlim=='1')MOD='Nemotron 3.5 Super';return}
 });
-sc.addEventListener('click',e=>{const tg=e.target.closest('[data-cnt]');if(tg){e.stopPropagation();tg.classList.toggle('on')}},true);
+sc.addEventListener('click',e=>{const tg=e.target.closest('[data-cnt]');if(tg){e.stopPropagation();tg.classList.toggle('on');CONN[+tg.dataset.cnt][3]=+tg.classList.contains('on')}},true);
 $('.ctl').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;BG++;
- if(x=='boot')boot();if(x=='lock')lock();if(x=='chat'){toApp();seedChat()}if(x=='call'){toApp();seedChat();callOn()}
+ if(x=='boot')boot();if(x=='lock')lock();if(x=='chat')toApp();if(x=='call'){toApp();callOn()}
  if(x=='tone')b.setAttribute('aria-pressed',document.body.classList.toggle('tone'))});
 addEventListener('keydown',e=>{if(e.key=='Escape'){closeAll();full.classList.remove('on');callOff()}});
 
@@ -946,35 +1048,35 @@ async function route(q){FAST=1;toApp();const pend1=()=>send('¿Cómo va el pago?
   case 'scan':BG++;pairScan();break;
   case 'verify':BG++;pairVerify();break;
   case 'ready':show('ready');break;
-  case 'chat':seedChat();break;
   case 'thinking':FAST=0;send('Resúmeme el día');break;
   case 'delivery':await pend1();break;
   case 'approved':await pend1();await approve('ap1');break;
   case 'artifactcard':await send('Resúmeme el día');break;
   case 'dictation':dictate();break;
   case 'ultra':EFF=5;effChip();break;
-  case 'attach':attach();break;
   case 'files':addFile('captura.png');addFile('factura.pdf');inp.value='Mira esta factura y la captura';upd();break;
-  case 'project-sheet':projSheet();break;
-  case 'mode':modeSheet();break;
-  case 'model':modelSheet();break;
+  case 'attach':attach();break;
+  case 'convs':convSheet();break;
   case 'effort':effSheet();break;
   case 'effort-ultra':EFF=5;effChip();effSheet();break;
+  case 'model':modelSheet();break;
+  case 'call':FAST=0;callOn();break;
+  case 'callcard':th.querySelector('#ct').classList.add('open');break;
   case 'waiting':waiting();break;
-  case 'office':office();break;
+  case 'office':officePage();break;
+  case 'office-live':oTab=1;officePage();break;
   case 'room':room('Ana');break;
   case 'diff':await pend1();diff('ap1');break;
   case 'drawer':menu();break;
-  case 'teams':dTab=1;menu();break;
+  case 'teams':eqPage();break;
   case 'project':project();break;
   case 'connectors':conns();break;
-  case 'connector':conns();connSheet(0);break;
-  case 'explore':cTab=1;conns();break;
   case 'artifact':await send('Resúmeme el día');artifact();break;
-  case 'call':seedChat();FAST=0;callOn();break;
-  case 'callcard':seedChat();th.querySelector('#ct').classList.add('open');break;
-  case 'settings':settings();break;
-  case 'banner':seedChat();banner('Ana','Ana terminó las pruebas','18 de 18 en verde · 1,9 s',null,['Abrir sala','Vale'],1);break;
+  case 'settings':setPage('');break;
+  case 'set-avisos':setPage('avisos');break;
+  case 'set-look':setPage('look');break;
+  case 'set-voz':setPage('voz');break;
+  case 'banner':banner('Ana','Ana terminó las pruebas','18 de 18 en verde · 1,9 s',null,['Abrir sala','Vale'],1);break;
   case 'lock':await lock();break;
  }FAST=0;isl()}
 if(Q){document.body.classList.add('emb');route(Q)}else boot();
