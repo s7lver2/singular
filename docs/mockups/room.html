@@ -644,6 +644,25 @@ body.tone .ts0{background:var(--ok);color:oklch(.22 .05 150)}
 .ach .ic{transform:rotate(180deg)}.acc.shut .ach .ic{transform:rotate(90deg)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+/* deslizador por pasos, el mismo de Ajustes */
+.bud{padding:14px 0}.sgrp .bud:first-of-type{padding-top:0}
+.bud+.bud,.bud+.swrow{box-shadow:inset 0 1px 0 var(--line)}
+.bud .bl{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px;font-size:13px}
+.bud .bl .t3{display:block;font-size:12px;color:var(--text-3)}
+.bud .bv{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bud .bv.bump{animation:bump .35s var(--eo)}
+@keyframes bump{40%{transform:translateY(-2px)}}
+.btr{position:relative;height:22px;margin:0 11px;cursor:pointer;touch-action:none;--u:.3;outline:none}
+.btr::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:var(--line-2)}
+.btr>i:not(.bfill){position:absolute;top:8px;width:2px;height:6px;margin-left:-1px;border-radius:1px;background:var(--text-4);pointer-events:none}
+.bfill{position:absolute;left:0;top:9px;height:4px;width:100%;border-radius:2px;background:var(--text);transform:scaleX(var(--u));transform-origin:left;transition:transform .3s var(--eo)}
+.bth{position:absolute;top:0;left:0;width:22px;height:22px;margin-left:-11px;border-radius:11px;background:var(--text);box-shadow:0 0 0 4px var(--raised);transform:translateX(calc(var(--u)*var(--w,600px)));transition:transform .3s var(--eo),scale .2s var(--eo)}
+.btr:hover .bth{scale:1.08}.btr.drag .bth{scale:.9}
+.btr:focus-visible .bth{box-shadow:0 0 0 4px var(--raised),0 0 0 6px var(--text-3)}
+.bsc{position:relative;height:14px;margin:8px 11px 0}
+.bsc span{position:absolute;transform:translateX(-50%);font:9.5px var(--mono);color:var(--text-4);transition:color var(--t1)}
+.bsc span.on{color:var(--text)}
+
 /* barra de scroll: fina, discreta y se aviva al pasar */
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
@@ -1004,7 +1023,17 @@ const tg=(k,on)=>`<button class="tgl ${on?'on':''}" data-tg="${k}" role="switch"
 const sg=(k,opts,cur)=>`<div class="seg wrap" data-sg="${k}"><span class="th"></span>${opts.map(([v,l,lg])=>`<button data-v="${v}" class="${String(v)===String(cur)?'on':''}">${lg?LG('os-'+lg):''}${l}</button>`).join('')}</div>`;
 let NOPEN=new Set();
 const OSZ={debian:'120 MB',ubuntu:'78 MB',arch:'160 MB',alpine:'8 MB',kali:'1,9 GB',android:'6,1 GB'};
-const RAMV=[1,2,4,8,16,32];
+const RAMV=[1,2,4,8,16,32],CPUS=[1,2,4,6,8,12,16];
+const near=(st,v)=>st.reduce((b,x,i)=>Math.abs(x-v)<Math.abs(st[b]-v)?i:b,0);
+const bud=(k,l,d,st,v,fmt)=>`<div class="bud" data-bud="${k}" data-st='${JSON.stringify(st)}' data-v="${near(st,v)}"><div class="bl"><span>${l}<span class="t3">${d}</span></span><span class="bv" data-bv>${fmt(st[near(st,v)])}</span></div><div class="btr" tabindex="0" role="slider" aria-label="${l}" aria-valuemin="${st[0]}" aria-valuemax="${st.at(-1)}"><i class="bfill"></i>${st.map((_,j)=>`<i style="left:${j/(st.length-1)*100}%"></i>`).join('')}<span class="bth"></span></div><div class="bsc">${st.map((x,j)=>`<span style="left:${j/(st.length-1)*100}%">${x}</span>`).join('')}</div></div>`;
+function budWire(el){const k=el.dataset.bud,st=JSON.parse(el.dataset.st),n=st.length,tr=$('.btr',el),fmt=v=>k==='cpu'?v+' núcleos':v+' GB';
+ const w=()=>tr.style.setProperty('--w',tr.clientWidth+'px');w();new ResizeObserver(w).observe(tr);
+ const set=(i,init)=>{if(i===el._i)return;el._i=i;tr.style.setProperty('--u',i/(n-1));$('[data-bv]',el).textContent=fmt(st[i]);$$('.bsc span',el).forEach((x,j)=>x.classList.toggle('on',j===i));tr.setAttribute('aria-valuenow',st[i]);tr.setAttribute('aria-valuetext',fmt(st[i]));if(!init){NC[k]=st[i];const b=$('[data-bv]',el);b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');status()}};
+ const at=e=>{const r=tr.getBoundingClientRect();return Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*(n-1))};
+ tr.onpointerdown=e=>{tr.setPointerCapture(e.pointerId);tr.classList.add('drag');set(at(e));tr.onpointermove=ev=>set(at(ev))};
+ tr.onpointerup=tr.onpointercancel=()=>{tr.onpointermove=null;tr.classList.remove('drag')};
+ tr.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();set(Math.min(n-1,el._i+1))}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();set(Math.max(0,el._i-1))}};
+ tr.style.transition='none';set(+el.dataset.v,1);requestAnimationFrame(()=>tr.style.transition='')}
 const grp=(i,l,h,body)=>`<div class="sgrp" style="--i:${i}"><div class="lab2"><b>${l}</b>${h?`<span class="t3">${h}</span>`:''}</div>${body}</div>`;
 const swt=(k,n,d,on)=>`<div class="swrow"><div>${n}${d?`<div class="t3">${d}</div>`:''}</div>${tg(k,on)}</div>`;
 const sgn=(k,opts,cur)=>`<div class="seg" data-sg="${k}"><span class="th"></span>${opts.map(([v,l])=>`<button data-v="${v}" class="${String(v)===String(cur)?'on':''}">${l}</button>`).join('')}</div>`;
@@ -1017,14 +1046,14 @@ function formHTML(c){const dev=c.pre==='android'?'mob':c.esc?'desk':'term';
   ${c.modo==='lista-blanca'?`<div class="chips">${c.perm.map((h,i)=>`<span>${esc(h)}<button data-rm="${i}" aria-label="Quitar ${esc(h)}">${I('x','s')}</button></span>`).join('')}<input data-add placeholder="añadir dominio y Enter"></div>`:''}
   ${swt('ipOwn','IP propia',c.ipOwn?`<span class="ipv">${c.ip}</span> en la subred aislada 10.42.0.0/24`:'La asigna Singular al arrancar.',c.ipOwn)}${swt('wg','Cifrar el tráfico','WireGuard entre esta sala y las demás.',c.wg)}`)}
  ${grp(4,'Disco y código','',`${swt('disco','Cifrar el disco','LUKS2; la clave vive en el llavero de tu equipo.',c.disco)}<div class="swrow"><div>Código del proyecto<div class="t3">Qué ve la sala de tu repositorio.</div></div>${sgn('cod',CODS,c.cod)}</div>`)}
- ${grp(5,'Recursos','',`<div class="swrow" style="padding-top:0"><div>CPU</div><div class="sld"><input type="range" min="1" max="16" value="${c.cpu}" data-rg="cpu" aria-label="CPU"><span class="m">${c.cpu} núcleos</span></div></div><div class="swrow"><div>Memoria</div><div class="sld"><input type="range" min="0" max="${RAMV.length-1}" value="${Math.max(0,RAMV.indexOf(c.ram))}" data-rg="ram" aria-label="Memoria"><span class="m">${c.ram} GB</span></div></div>${swt('gpu','GPU','Para diseño, vídeo o modelos locales.',c.gpu)}`)}
+ ${grp(5,'Recursos','Se reservan solo mientras la sala está encendida.',`${bud('cpu','CPU','Núcleos para compilar, probar o renderizar.',CPUS,c.cpu,v=>v+' núcleos')}${bud('ram','Memoria','Lo que puede usar a la vez.',RAMV,c.ram,v=>v+' GB')}${swt('gpu','GPU','Para diseño, vídeo o modelos locales.',c.gpu)}`)}
  ${grp(6,'Pantalla','',`${swt('esc','Escritorio en directo','Sin escritorio, la sala es solo terminal.',c.esc)}${swt('tmp','Desechable','Se borra al terminar la tarea.',c.tmp)}`)}`}
 function nsRender(){const d=$('#nsd'),c=NC,y=($('.nsc',d)||{}).scrollTop||0;
  d.innerHTML=`<div class="nsb" role="dialog" aria-modal="true" aria-labelledby="nst"><div class="nsh"><b id="nst">Nueva sala</b><span class="mono">${NMODE?`rooms/${slug(c.nombre)}.toml`:""}</span><span class="sp"></span><div class="seg" id="nsm"><span class="th"></span><button class="${NMODE?'':'on'}">Formulario</button><button class="${NMODE?'on':''}">Archivo</button></div><button class="btn" data-x aria-label="Cerrar">${I('x','s')}</button></div>
   <div class="nsc ${NFRESH?'fresh':''}">${NMODE?`<div class="ced"><div class="gut" data-gut></div><div class="wr"><pre data-hl></pre><textarea data-src spellcheck="false" aria-label="rooms/${slug(c.nombre)}.toml"></textarea></div></div><p class="fhint">Es el mismo archivo que se guarda en el proyecto. Lo que cambies aquí aparece en el formulario.</p>`:formHTML(c)}</div>
   <div class="nsf"><span class="dst" data-dst></span><span class="sp"></span><button class="btn" data-x>Cancelar</button><button class="btn solid" data-ok>${I('plus','s')}Crear sala</button></div></div>`;
  requestAnimationFrame(()=>$$('.seg',d).forEach(sgm=>segSet(sgm,sgm.querySelector('button.on'))));
- $('.nsc',d).scrollTop=y;NFRESH=0;if(NMODE){const ta=$('[data-src]',d);ta.value=toToml(c);edSync()}else status()}
+ $$('[data-bud]',d).forEach(budWire);$('.nsc',d).scrollTop=y;NFRESH=0;if(NMODE){const ta=$('[data-src]',d);ta.value=toToml(c);edSync()}else status()}
 function status(){const s=$('[data-dst]');if(!s)return;s.classList.toggle('bad',!!NERR);s.innerHTML=NERR?`${I('x','s')}línea ${NERR.line+1}: ${esc(NERR.err)}`:`${I('check','s')}válido · ${NC.ip} · ${MODOS.find(m=>m[0]===NC.modo)[1].toLowerCase()}${NC.wg?' · cifrada':''}`;$('[data-ok]').disabled=!!NERR}
 function edSync(){const d=$('#nsd'),ta=$('[data-src]',d);const r=parseToml(ta.value);NERR=r.err?r:null;if(r.c)NC=r.c;
  $('[data-hl]',d).innerHTML=hl(ta.value,NERR?NERR.line:-1);$('[data-gut]',d).innerHTML=ta.value.split('\n').map((_,i)=>`<i class="${NERR&&NERR.line===i?'bad':''}">${i+1}</i>`).join('');$('.nsh .mono',d).textContent='rooms/'+slug(NC.nombre)+'.toml';status()}
