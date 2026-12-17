@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Singular · Móvil · todas las pantallas (0.8)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600&family=Martian+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--base:oklch(.155 .003 260);--text:oklch(.93 .003 260);--text-2:oklch(.70 .003 260);--text-3:oklch(.52 .003 260);--text-4:oklch(.38 .003 260);--line:oklch(1 0 0/.07);--line-2:oklch(1 0 0/.14);--sans:"Funnel Sans",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+body{background:var(--base);color:var(--text);font:14px/1.45 var(--sans);padding:40px 48px 90px}
+h1{font-weight:500;font-size:22px;letter-spacing:-.01em}
+.sub{color:var(--text-3);font:11px var(--mono);margin-top:6px}
+.sub a{color:var(--text-2)}
+h2{font:400 10.5px var(--mono);color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin:48px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.g{display:flex;flex-wrap:wrap;gap:30px 26px}
+figure{width:244px}
+.f{width:244px;height:528px;border-radius:34px;border:1px solid var(--line-2);background:oklch(.12 .003 260);padding:6px;overflow:hidden}
+.f>div{width:232px;height:516px;border-radius:28px;overflow:hidden;position:relative}
+iframe{border:0;width:375px;height:834px;transform:scale(.6187);transform-origin:0 0;position:absolute;left:0;top:0}
+figcaption{margin-top:10px;display:grid;gap:2px}
+figcaption b{font-weight:500;font-size:13.5px;display:flex;gap:8px;align-items:baseline}
+figcaption b i{font:400 10px var(--mono);font-style:normal;color:var(--text-4)}
+figcaption span{font-size:12px;color:var(--text-3);line-height:1.4}
+figcaption a{font:10px var(--mono);color:var(--text-4);text-decoration:none}
+figcaption a:hover{color:var(--text-2)}
+</style></head>
+<body>
+<h1>Móvil · todas las pantallas</h1>
+<p class="sub">0.8 · cada pantalla es el mockup interactivo en un estado concreto · <a href="mobile.html">abrir el mockup completo</a></p>
+<div id="out"></div>
+<script>
+const S=[
+ ['Arranque',[
+  ['splash','Arranque','El logo se construye sobre el campo tramado.'],
+  ['pair','Emparejar','Código de 6 dígitos del escritorio, caret fino.'],
+  ['paired','Emparejado','Las cajas se funden en una píldora: VÁLIDO.']]],
+ ['Conversación',[
+  ['home','Inicio','Saludo con scramble y sugerencias con su dato.'],
+  ['temporal','Conversación temporal','No se guarda ni entra en la memoria del jefe.'],
+  ['thinking','Pensando','Matriz 7×7 y estado con scramble.'],
+  ['chat','Respuesta con entrega','Pensamiento plegado, herramientas, ticket.'],
+  ['approved','Aprobado','Aprobar se come a Devolver: APROBADO.'],
+  ['task','Tarea delegada','El jefe reparte y la tarea late con su glifo.'],
+  ['artifactcard','Artefacto en el hilo','El informe del día como tarjeta.'],
+  ['dictation','Dictado','Borde inferior vivo de puntos.']]],
+ ['Hojas y pantallas completas',[
+  ['plus','Adjuntos y herramientas','Cámara, fotos, archivos; web, pensamiento, Ultracode, sala.'],
+  ['selector','Con quién hablas','Jefe o empleado, y esfuerzo con el peine.'],
+  ['diff','Ver cambios','El diff de la entrega, con Devolver y Aprobar.'],
+  ['artifact','Artefacto','Informe del día, vista y código.'],
+  ['voice','Modo voz','La matriz escucha en anillo y habla en pulsos.']]],
+ ['Equipo y salas',[
+  ['office','Oficina','Cada empleado con su estado en glifo.'],
+  ['room','Sala en vivo','Pantalla en ASCII, terminal y control.'],
+  ['island','Actividad en la isla','Las pruebas de Kai en la isla dinámica.']]],
+ ['Navegación',[
+  ['drawer','Menú lateral','Chats, proyectos, artefactos y la parte de Singular.'],
+  ['projects','Proyectos','Solo los existentes: se crean en el escritorio.'],
+  ['project','Proyecto','Equipo, instrucciones de solo lectura, conocimiento.']]],
+ ['Avisos',[
+  ['banner','Aviso dentro de la app','Mascota con insignia y acciones.'],
+  ['lock','Pantalla de bloqueo','Actividad en vivo, entrega, pregunta y límite.'],
+  ['avisos','Ajustes de avisos','Qué te llega, no molestar y actividad en vivo.']]]];
+let n=0;document.getElementById('out').innerHTML=S.map(([h,L])=>`<h2>${h}</h2><div class="g">${L.map(([k,t,d])=>`<figure><div class="f"><div><iframe loading="lazy" src="mobile.html?s=${k}" title="${t}"></iframe></div></div><figcaption><b>${t}<i>${String(++n).padStart(2,'0')}</i></b><span>${d}</span><a href="mobile.html?s=${k}" target="_blank">?s=${k}</a></figcaption></figure>`).join('')}</div>`).join('');
+</script>
+</body></html>
