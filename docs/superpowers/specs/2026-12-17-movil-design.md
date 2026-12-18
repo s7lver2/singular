@@ -1,6 +1,6 @@
 # Móvil de Singular · diseño (fase 0.8, desde cero)
 
-Estado: aprobado (2026-12-17); mockup construido, pendiente de tu visto bueno. «◦» = propuesta de Claude que el usuario vio en la lista y no tachó.
+Estado: aprobado (2026-12-17); mockup aprobado (2026-12-18). «◦» = propuesta de Claude que el usuario vio en la lista y no tachó.
 
 ## Cambios pedidos tras el primer mockup (2026-12-17)
 Mandan sobre lo que digan las secciones de abajo.

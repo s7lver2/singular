@@ -94,7 +94,8 @@ Fuente: respuestas a `PREGUNTAS.md` (2026-12-15). "Config." = configurable; el v
 - Verifican el propio agente, el jefe u otro agente de la sala. Versionado, tamaños y qué hacer con un fallo: config.
 
 ## Superficie
-- **App**: Tauri (webview). Un daemon y varios clientes. Sin CLI/TUI y sin integración con IDEs.
+- **App**: Tauri (webview). Un daemon y varios clientes. Sin integración con IDEs. ~~Sin CLI/TUI~~: revocado el
+  2026-12-18, habrá CLI (ver «CLI» al final).
   - Paleta de comandos, atajos y slash commands.
   - Varias vistas, con la oficina como parte de la interfaz.
 - **Navegador**: tanto para mí como para los agentes, con el mismo enfoque que el navegador de Claude.
@@ -201,3 +202,20 @@ en SQLite.
 - Repo nuevo `E:\singular`. No hay que cerrar nada de Claudussy antes.
 - **Construcción con subagentes Hermes** (MiniMax M4, Nemotron 3.5 Super, Solar) en lugar de Sonnet, con planes,
   instrucciones detalladas y control de calidad. Si fallan, se pregunta al usuario. Skill: `hermes-crew`.
+
+## CLI (2026-12-18)
+- Revoca «Sin CLI/TUI» de Superficie: **Singular tendrá un CLI**, otro cliente más del daemon, junto al escritorio,
+  el móvil y la web.
+- **Forma**: TUI + comandos, como Claude Code. `singular` a secas abre la TUI para hablar con el jefe; los subcomandos
+  sueltos sirven para scripts.
+- **Alcance completo e independiente**: funciona sin la app de escritorio, de principio a fin.
+- **Daemon, en dos modos**: `singular` se conecta al daemon si está corriendo y, si no, lo arranca en segundo plano
+  (comparte daemon y datos con el escritorio). `singular serve` lo corre headless en un servidor.
+- **Lo visual**: terminal de sala en vivo dentro del CLI (entrar y tomar el control, como `tmux attach`). Lo que no
+  cabe en texto (escritorio en vivo, oficina 3D, pizarra, documentos) se abre en el navegador con un enlace local.
+- **Configuración completa**: proveedores, empleados, salas y ajustes por subcomandos y por los TOML de la «empresa
+  como código». La TUI añade asistentes para el alta y el emparejamiento del móvil (QR en la terminal).
+- **Estética**: basada en Claude Code, adaptada al lenguaje de diseño de Singular. Tres direcciones en
+  `docs/design/cli.md`.
+- **Lenguaje**: Rust, en el mismo workspace que el daemon.
+- **Roadmap**: diseño en F0 (0.11) y fase de construcción propia (F13).
